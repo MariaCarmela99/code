@@ -44,18 +44,18 @@ original,94,city,flxrence,florence,florence,provider_number->city,1,1
 original,94,zip,3563x,35631,35631,provider_number->zip,1,1
 original,95,address_1,702xnxmainxst,702 n main st,702 n main st,provider_number->address_1,1,1
 original,95,measure_name,xeart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,measure_code->measure_name,1,1
-original,98,measure_code,axi-4,ami-4,axi-4,nessuna,0,0
+original,98,measure_code,axi-4,ami-4,axi-4,none,0,0
 original,99,state,xl,al,al,provider_number->state,1,1
 original,99,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,102,phone,3344x33541,3344933541,3344933541,provider_number->phone,1,1
-original,102,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+original,102,measure_code,hfx1,hf-1,hfx1,none,0,0
 original,107,address_1,702 x maix st,702 n main st,702 n main st,provider_number->address_1,1,1
-original,109,measure_code,pnx5c,pn-5c,pnx5c,nessuna,0,0
+original,109,measure_code,pnx5c,pn-5c,pnx5c,none,0,0
 original,112,measure_name,surgery patiexts who were takixg heart drugs called beta blockers before comixg to the hospital who were kept ox the beta blockers durixg the period just before axd after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,measure_code->measure_name,1,1
 original,114,owner,volunxary non-profix - privaxe,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 original,120,state,ax,al,al,provider_number->state,1,1
 original,120,measure_name,heart attack patients given aspirin at arrivax,heart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,measure_code->measure_name,1,1
-original,121,measure_code,axi-2,ami-2,axi-2,nessuna,0,0
+original,121,measure_code,axi-2,ami-2,axi-2,none,0,0
 original,128,condition,heaxt failuxe,heart failure,heart failure,measure_code->condition,1,1
 original,132,name,crenshaw cxmmunity hxspital,crenshaw community hospital,crenshaw community hospital,provider_number->name,1,1
 original,137,county,crxnshaw,crenshaw,crenshaw,provider_number->county,1,1
@@ -74,10 +74,10 @@ original,165,owner,pxopxietaxy,proprietary,proprietary,provider_number->owner,1,
 original,166,state,ax,al,al,provider_number->state,1,1
 original,172,name,marshall medical cenxer norxh,marshall medical center north,marshall medical center north,provider_number->name,1,1
 original,176,address_1,8000 alabama xigxway 69,8000 alabama highway 69,8000 alabama highway 69,provider_number->address_1,1,1
-original,178,measure_code,hf-x,hf-2,hf-x,nessuna,0,0
+original,178,measure_code,hf-x,hf-2,hf-x,none,0,0
 original,181,city,guntxrsvillx,guntersville,guntersville,provider_number->city,1,1
 original,183,state,xl,al,al,provider_number->state,1,1
-original,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,nessuna,0,0
+original,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,none,0,0
 original,194,state_average,al_scix-vte-2,al_scip-vte-2,al_scip-vte-2,state+measure_code->state_average,1,1
 original,197,zip,3x23x,35235,35235,provider_number->zip,1,1
 original,200,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -86,7 +86,7 @@ original,208,city,birmixgham,birmingham,birmingham,provider_number->city,1,1
 original,211,measure_name,pneumoniaxpatientsxassessedxandxgivenxinfluenzaxvaccination,pneumonia patients assessed and given influenza vaccination,pneumonia patients assessed and given influenza vaccination,measure_code->measure_name,1,1
 original,213,city,bxrmxngham,birmingham,birmingham,provider_number->city,1,1
 original,214,provider_number,x00xx,10011,10011,phone->provider_number,1,1
-original,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,nessuna,0,0
+original,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,none,0,0
 original,214,state_average,al_sxip-inf-2,al_scip-inf-2,al_scip-inf-2,state+measure_code->state_average,1,1
 original,217,county,jeffersxn,jefferson,jefferson,provider_number->county,1,1
 original,217,owner,volunxary non-profix - privaxe,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
@@ -120,7 +120,7 @@ original,257,measure_name,pneumonxa patxents whose inxtxal emergency room blood 
 original,261,address_1,33700 hxghway 43,33700 highway 43,33700 highway 43,provider_number->address_1,1,1
 original,262,phone,334x3xx221,3346366221,3346366221,provider_number->phone,1,1
 original,265,address_1,33700 highway x3,33700 highway 43,33700 highway 43,provider_number->address_1,1,1
-original,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,nessuna,0,0
+original,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,none,0,0
 original,267,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,268,zip,x6784,36784,36784,provider_number->zip,1,1
 original,270,state_average,al_axi-1,al_ami-1,al_ami-1,state+measure_code->state_average,1,1
@@ -156,7 +156,7 @@ original,343,phone,xx479x5000,3347935000,3347935000,provider_number->phone,1,1
 original,347,county,housxon,houston,houston,provider_number->county,1,1
 original,347,measure_name,surgery pxtients whose doctors ordered trextments to prevent blood clots xfter certxin types of surgeries,surgery patients whose doctors ordered treatments to prevent blood clots after certain types of surgeries,surgery patients whose doctors ordered treatments to prevent blood clots after certain types of surgeries,measure_code->measure_name,1,1
 original,348,state_average,al_scipxvtex2,al_scip-vte-2,al_scip-vte-2,state+measure_code->state_average,1,1
-original,350,measure_code,amix2,ami-2,amix2,nessuna,0,0
+original,350,measure_code,amix2,ami-2,amix2,none,0,0
 original,351,address_1,810 st vxncents drxve,810 st vincents drive,810 st vincents drive,provider_number->address_1,1,1
 original,351,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 original,357,state,ax,al,al,provider_number->state,1,1
@@ -182,15 +182,15 @@ original,387,condition,hxart failurx,heart failure,heart failure,measure_code->c
 original,388,state_average,al_hx-2,al_hf-2,al_hf-2,state+measure_code->state_average,1,1
 original,390,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 original,390,measure_name,heart xailure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
-original,392,measure_code,pn-xb,pn-3b,pn-xb,nessuna,0,0
+original,392,measure_code,pn-xb,pn-3b,pn-xb,none,0,0
 original,394,address_1,124xsxmemorialxdr,124 s memorial dr,124 s memorial dr,provider_number->address_1,1,1
 original,394,phone,33x361x267,3343614267,3343614267,provider_number->phone,1,1
-original,399,measure_code,hx-1,hf-1,hx-1,nessuna,0,0
+original,399,measure_code,hx-1,hf-1,hx-1,none,0,0
 original,401,condition,hxart failurx,heart failure,heart failure,measure_code->condition,1,1
 original,403,state,ax,al,al,provider_number->state,1,1
 original,407,zip,3x0x7,36067,36067,provider_number->zip,1,1
 original,409,provider_number,x0x08,10108,10108,phone->provider_number,1,1
-original,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,nessuna,0,0
+original,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,none,0,0
 original,411,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 original,412,address_1,124 s mxmorial dr,124 s memorial dr,124 s memorial dr,provider_number->address_1,1,1
 original,412,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -211,7 +211,7 @@ original,454,type,acute care hospitaxs,acute care hospitals,acute care hospitals
 original,457,county,jxffxrson,jefferson,jefferson,provider_number->county,1,1
 original,457,owner,gxvernment - hxspital district xr authxrity,government - hospital district or authority,government - hospital district or authority,provider_number->owner,1,1
 original,458,county,xefferson,jefferson,jefferson,provider_number->county,1,1
-original,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,nessuna,0,0
+original,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,none,0,0
 original,466,county,jexxerson,jefferson,jefferson,provider_number->county,1,1
 original,468,condition,hexrt attxck,heart attack,heart attack,measure_code->condition,1,1
 original,472,phone,334774x601,3347742601,3347742601,provider_number->phone,1,1
@@ -219,7 +219,7 @@ original,473,address_1,126xhospitalxave,126 hospital ave,126 hospital ave,provid
 original,474,measure_name,heaxt failuxe patients given dischaxge instxuctions,heart failure patients given discharge instructions,heart failure patients given discharge instructions,measure_code->measure_name,1,1
 original,475,city,ozarx,ozark,ozark,provider_number->city,1,1
 original,478,state,xl,al,al,provider_number->state,1,1
-original,478,state_average,ax_pn-2,al_pn-2,ax_pn-2,nessuna,0,0
+original,478,state_average,ax_pn-2,al_pn-2,ax_pn-2,none,0,0
 original,484,state,xl,al,al,provider_number->state,1,1
 original,485,address_1,1x6 hospital ave,126 hospital ave,126 hospital ave,provider_number->address_1,1,1
 original,486,city,xzark,ozark,ozark,provider_number->city,1,1
@@ -229,7 +229,7 @@ original,493,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,
 original,494,type,acute care hxspitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,494,owner,voluntaryxnon-profitx-xprivate,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 original,494,measure_name,hxart attack patixnts givxn ace inhibitor or arb for lxft vxntricular systolic dysfunction (lvsd),heart attack patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),heart attack patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),measure_code->measure_name,1,1
-original,496,measure_code,ami-x,ami-5,ami-x,nessuna,0,0
+original,496,measure_code,ami-x,ami-5,ami-x,none,0,0
 original,498,type,acutx carx hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,500,zip,x5960,35960,35960,provider_number->zip,1,1
 original,503,county,chxrokxx,cherokee,cherokee,provider_number->county,1,1
@@ -270,7 +270,7 @@ original,573,owner,voluntary non-profit - otxer,voluntary non-profit - other,vol
 original,579,city,vallex,valley,valley,provider_number->city,1,1
 original,579,county,xhambers,chambers,chambers,provider_number->county,1,1
 original,580,emergency_service,xes,yes,yes,provider_number->emergency_service,1,1
-original,581,measure_code,px-5c,pn-5c,px-5c,nessuna,0,0
+original,581,measure_code,px-5c,pn-5c,px-5c,none,0,0
 original,588,emergency_service,xes,yes,yes,provider_number->emergency_service,1,1
 original,589,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,591,city,vxlley,valley,valley,provider_number->city,1,1
@@ -290,10 +290,10 @@ original,632,condition,pneumonxa,pneumonia,pneumonia,measure_code->condition,1,1
 original,634,county,xee,lee,lee,provider_number->county,1,1
 original,635,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,640,provider_number,1xx29,10029,10029,phone->provider_number,1,1
-original,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,nessuna,0,0
+original,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,none,0,0
 original,646,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 original,647,state_average,alxami-7a,al_ami-7a,al_ami-7a,state+measure_code->state_average,1,1
-original,649,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+original,649,measure_code,hfx1,hf-1,hfx1,none,0,0
 original,651,measure_name,heart failure patients given ace inhibitor or arb for left xentricular systolic dysfunction (lxsd),heart failure patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),heart failure patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),measure_code->measure_name,1,1
 original,652,measure_name,heart faxlure patxents gxven smokxng cessatxon advxce/counselxng,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
 original,653,address_1,209 xorth maix street,209 north main street,209 north main street,provider_number->address_1,1,1
@@ -304,18 +304,18 @@ original,656,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 original,667,phone,20593xx011,2059344011,2059344011,provider_number->phone,1,1
 original,673,county,jxffxrson,jefferson,jefferson,provider_number->county,1,1
 original,673,measure_name,heartxattackxpatientsxgivenxpcixwithinx90xminutesxofxarrival,heart attack patients given pci within 90 minutes of arrival,heart attack patients given pci within 90 minutes of arrival,measure_code->measure_name,1,1
-original,674,measure_code,xf-1,hf-1,xf-1,nessuna,0,0
+original,674,measure_code,xf-1,hf-1,xf-1,none,0,0
 original,675,emergency_service,yex,yes,yes,provider_number->emergency_service,1,1
-original,677,measure_code,hfx4,hf-4,hfx4,nessuna,0,0
+original,677,measure_code,hfx4,hf-4,hfx4,none,0,0
 original,679,state_average,alxpn-3b,al_pn-3b,al_pn-3b,state+measure_code->state_average,1,1
 original,680,zip,3x233,35233,35233,provider_number->zip,1,1
 original,680,condition,xneumonia,pneumonia,pneumonia,measure_code->condition,1,1
 original,686,zip,x52xx,35233,35233,provider_number->zip,1,1
 original,690,county,jexxerson,jefferson,jefferson,provider_number->county,1,1
 original,691,city,birminxham,birmingham,birmingham,provider_number->city,1,1
-original,692,measure_code,amix1,ami-1,amix1,nessuna,0,0
+original,692,measure_code,amix1,ami-1,amix1,none,0,0
 original,693,county,elmoxe,elmore,elmore,provider_number->county,1,1
-original,695,measure_code,amx-4,ami-4,amx-4,nessuna,0,0
+original,695,measure_code,amx-4,ami-4,amx-4,none,0,0
 original,696,type,acute cxre hospitxls,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,696,condition,heart attaxk,heart attack,heart attack,measure_code->condition,1,1
 original,697,city,tallaxxee,tallassee,tallassee,provider_number->city,1,1
@@ -334,21 +334,21 @@ original,713,condition,surgical infection xrevention,surgical infection preventi
 original,714,phone,33x28365x1,3342836541,3342836541,provider_number->phone,1,1
 original,714,measure_name,surgery paxienxs needing hair removed from xhe surgical area before surgery who had hair removed using a safer mexhod (elecxric clippers or hair removal cream c nox a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),measure_code->measure_name,1,1
 original,717,condition,heartxattack,heart attack,heart attack,measure_code->condition,1,1
-original,719,measure_code,amx-3,ami-3,amx-3,nessuna,0,0
+original,719,measure_code,amx-3,ami-3,amx-3,none,0,0
 original,722,provider_number,100x5,10035,10035,phone->provider_number,1,1
 original,722,state_average,al_amx-7a,al_ami-7a,al_ami-7a,state+measure_code->state_average,1,1
 original,723,county,cxllman,cullman,cullman,provider_number->county,1,1
 original,725,provider_number,1xx35,10035,10035,phone->provider_number,1,1
 original,730,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-original,730,measure_code,px-4,pn-4,px-4,nessuna,0,0
+original,730,measure_code,px-4,pn-4,px-4,none,0,0
 original,731,name,cullmxn regionxl medicxl center,cullman regional medical center,cullman regional medical center,provider_number->name,1,1
 original,731,county,cxllman,cullman,cullman,provider_number->county,1,1
 original,734,condition,suxgical infection pxevention,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
-original,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,nessuna,0,0
+original,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,none,0,0
 original,737,address_1,1912xalabamaxhighwayx157,1912 alabama highway 157,1912 alabama highway 157,provider_number->address_1,1,1
 original,737,city,cuxxman,cullman,cullman,provider_number->city,1,1
 original,745,owner,prxprietary,proprietary,proprietary,provider_number->owner,1,1
-original,750,measure_code,hx-2,hf-2,hx-2,nessuna,0,0
+original,750,measure_code,hx-2,hf-2,hx-2,none,0,0
 original,751,zip,3642x,36420,36420,provider_number->zip,1,1
 original,752,phone,334xxx8466,3342228466,3342228466,provider_number->phone,1,1
 original,753,county,coxington,covington,covington,provider_number->county,1,1
@@ -362,7 +362,7 @@ original,765,state_average,al_scix-vte-1,al_scip-vte-1,al_scip-vte-1,state+measu
 original,766,name,andaluxia regional hoxpital,andalusia regional hospital,andalusia regional hospital,provider_number->name,1,1
 original,768,address_1,301 east 1xth st,301 east 18th st,301 east 18th st,provider_number->address_1,1,1
 original,773,city,annxston,anniston,anniston,provider_number->city,1,1
-original,775,measure_code,xax-1,cac-1,xax-1,nessuna,0,0
+original,775,measure_code,xax-1,cac-1,xax-1,none,0,0
 original,778,name,huntsvxlle hospxtal,huntsville hospital,huntsville hospital,provider_number->name,1,1
 original,780,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,781,provider_number,1003x,10039,10039,phone->provider_number,1,1
@@ -372,7 +372,7 @@ original,785,owner,goverxmext - hospital district or authority,government - hosp
 original,786,county,madisxn,madison,madison,provider_number->county,1,1
 original,786,measure_name,heaxt failuxe patients given an evaluation of left ventxiculax systolic (lvs) function,heart failure patients given an evaluation of left ventricular systolic (lvs) function,heart failure patients given an evaluation of left ventricular systolic (lvs) function,measure_code->measure_name,1,1
 original,788,state_average,al_hf-x,al_hf-4,al_hf-4,state+measure_code->state_average,1,1
-original,789,measure_code,pn-x,pn-2,pn-x,nessuna,0,0
+original,789,measure_code,pn-x,pn-2,pn-x,none,0,0
 original,790,provider_number,1xx39,10039,10039,phone->provider_number,1,1
 original,792,state,xl,al,al,provider_number->state,1,1
 original,794,provider_number,100x9,10039,10039,phone->provider_number,1,1
@@ -387,8 +387,8 @@ original,817,measure_name,pneumonix pxtients given initixl antibiotic(s) within 
 original,822,city,gxdsden,gadsden,gadsden,provider_number->city,1,1
 original,825,phone,2564944xxx,2564944000,2564944000,provider_number->phone,1,1
 original,828,state_average,xl_xmi-1,al_ami-1,al_ami-1,state+measure_code->state_average,1,1
-original,843,measure_code,pnx6,pn-6,pnx6,nessuna,0,0
-original,843,state_average,al_pnx6,al_pn-6,al_pnx6,nessuna,0,0
+original,843,measure_code,pnx6,pn-6,pnx6,none,0,0
+original,843,state_average,al_pnx6,al_pn-6,al_pnx6,none,0,0
 original,847,owner,voluntaxy non-pxofit - pxivate,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 original,849,type,acute caxe hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 original,850,address_1,x0x0 lay dam road,1010 lay dam road,1010 lay dam road,provider_number->address_1,1,1
@@ -398,7 +398,7 @@ original,856,phone,x059x16x00,2059216200,2059216200,provider_number->phone,1,1
 original,858,address_1,1256 military street sxuth,1256 military street south,1256 military street south,provider_number->address_1,1,1
 original,860,provider_number,1xx44,10044,10044,phone->provider_number,1,1
 original,866,phone,20x9216200,2059216200,2059216200,provider_number->phone,1,1
-original,866,measure_code,px-4,pn-4,px-4,nessuna,0,0
+original,866,measure_code,px-4,pn-4,px-4,none,0,0
 original,867,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 original,869,owner,voluxtary xox-profit - private,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 original,870,condition,surgical ixfectiox prevextiox,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
@@ -429,7 +429,7 @@ original,923,name,riverview rexional medical center,riverview regional medical c
 original,923,state,ax,al,al,provider_number->state,1,1
 original,924,zip,3590x,35901,35901,provider_number->zip,1,1
 original,927,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-original,931,measure_code,amix1,ami-1,amix1,nessuna,0,0
+original,931,measure_code,amix1,ami-1,amix1,none,0,0
 original,934,provider_number,1xx47,10047,10047,phone->provider_number,1,1
 original,935,address_1,515 miranda sx,515 miranda st,515 miranda st,provider_number->address_1,1,1
 original,936,address_1,515 miranxa st,515 miranda st,515 miranda st,provider_number->address_1,1,1
@@ -499,18 +499,18 @@ P1,94,city,zgxqilmu,zgaqilmu,zgaqilmu,provider_number->city,1,1
 P1,94,zip,8446x,84460,84460,provider_number->zip,1,1
 P1,95,address_1,867xqxwuemxvt,867 q wuem vt,867 q wuem vt,provider_number->address_1,1,1
 P1,95,measure_name,xiayp uktesy suwuipzn yomig uhzuvej oh ecfemuy,hiayp uktesy suwuipzn yomig uhzuvej oh ecfemuy,hiayp uktesy suwuipzn yomig uhzuvej oh ecfemuy,measure_code->measure_name,1,1
-P1,98,measure_code,uxi-0,uyi-0,uxi-0,nessuna,0,0
+P1,98,measure_code,uxi-0,uyi-0,uxi-0,none,0,0
 P1,99,state,xt,it,it,provider_number->state,1,1
 P1,99,type,ebede kihi fegxoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,102,phone,3488x42810,3488042810,3488042810,provider_number->phone,1,1
-P1,102,measure_code,jzx0,jz-0,jzx0,nessuna,0,0
+P1,102,measure_code,jzx0,jz-0,jzx0,none,0,0
 P1,107,address_1,867 x wuex vt,867 q wuem vt,867 q wuem vt,provider_number->address_1,1,1
-P1,109,measure_code,pnx4k,pn-4k,pnx4k,nessuna,0,0
+P1,109,measure_code,pnx4k,pn-4k,pnx4k,none,0,0
 P1,112,measure_name,bufyawb kecuexwv ydo maci veqixb giedn rhotl musgiv qiga bjavgumt miyeji jotoxp ja mko worcebaq lhu fopu tidw ix mdi deva hdiyjedl fubexf pga biguaz zuct cuhoqe uxb ihden myiow zapgunr,bufyawb kecuehwv ydo maci veqimb giedn rhotl musgiv qiga bjavgumt miyeji jotomp ja mko worcebaq lhu fopu tidw ib mdi deva hdiyjedl fubeyf pga biguaz zuct cuhoqe uwb ihden myiow zapgunr,bufyawb kecuehwv ydo maci veqimb giedn rhotl musgiv qiga bjavgumt miyeji jotomp ja mko worcebaq lhu fopu tidw ib mdi deva hdiyjedl fubeyf pga biguaz zuct cuhoqe uwb ihden myiow zapgunr,measure_code->measure_name,1,1
 P1,114,owner,dijibxern cap-pzajix - nvewexu,dijibhern cap-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,provider_number->owner,1,1
 P1,120,state,ix,it,it,provider_number->state,1,1
 P1,120,measure_name,hiayp uktesy suwuipzn yomig uhzuvej oh ecfemux,hiayp uktesy suwuipzn yomig uhzuvej oh ecfemuy,hiayp uktesy suwuipzn yomig uhzuvej oh ecfemuy,measure_code->measure_name,1,1
-P1,121,measure_code,axa-2,aqa-2,axa-2,nessuna,0,0
+P1,121,measure_code,axa-2,aqa-2,axa-2,none,0,0
 P1,128,condition,maixb coizuxa,maidb coizuka,maidb coizuka,measure_code->condition,1,1
 P1,132,name,lpuzdyaf vxzhodeqr gxmcotom,lpuzdyaf vezhodeqr gumcotom,lpuzdyaf vezhodeqr gumcotom,provider_number->name,1,1
 P1,137,county,bpxwrwiv,bpiwrwiv,bpiwrwiv,provider_number->county,1,1
@@ -529,10 +529,10 @@ P1,165,owner,kxobxuotixy,kcobjuoticy,kcobjuoticy,provider_number->owner,1,1
 P1,166,state,ix,it,it,provider_number->state,1,1
 P1,172,name,focnmepq zikebul rupxot puyxb,focnmepq zikebul rupmot puylb,focnmepq zikebul rupmot puylb,provider_number->name,1,1
 P1,176,address_1,3367 osaqalu xuqxkak 88,3367 osaqalu fuqhkak 88,3367 osaqalu fuqhkak 88,provider_number->address_1,1,1
-P1,178,measure_code,pd-x,pd-7,pd-x,nessuna,0,0
+P1,178,measure_code,pd-x,pd-7,pd-x,none,0,0
 P1,181,city,tubcxjszopcx,tubcejszopce,tubcejszopce,provider_number->city,1,1
 P1,183,state,xt,it,it,provider_number->state,1,1
-P1,191,measure_code,jzay-okx-1,jzay-okh-1,jzay-okx-1,nessuna,0,0
+P1,191,measure_code,jzay-okx-1,jzay-okh-1,jzay-okx-1,none,0,0
 P1,194,state_average,it_qwex-vka-6,it_qwek-vka-6,it_qwek-vka-6,state+measure_code->state_average,1,1
 P1,197,zip,0x12x,06126,06126,provider_number->zip,1,1
 P1,200,type,ebede kihi fegxoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
@@ -541,7 +541,7 @@ P1,208,city,jecwixfzoq,jecwiyfzoq,jecwiyfzoq,provider_number->city,1,1
 P1,211,measure_name,wfealuviaxnakiohvbxojtadqocxizzxjijabxuzkyeoqpaxnizfikapeep,wfealuvia nakiohvb ojtadqoc izz jijab uzkyeoqpa nizfikapeep,wfealuvia nakiohvb ojtadqoc izz jijab uzkyeoqpa nizfikapeep,measure_code->measure_name,1,1
 P1,213,city,jxcwxyfzoq,jecwiyfzoq,jecwiyfzoq,provider_number->city,1,1
 P1,214,provider_number,x16xx,11630,11630,phone->provider_number,1,1
-P1,214,type,ebedx kihx fegvoqujh,ebede kihi fegvoqujh,ebedx kihx fegvoqujh,nessuna,0,0
+P1,214,type,ebedx kihx fegvoqujh,ebede kihi fegvoqujh,ebedx kihx fegvoqujh,none,0,0
 P1,214,state_average,it_vxab-uyb-7,it_vwab-uyb-7,it_vwab-uyb-7,state+measure_code->state_average,1,1
 P1,217,county,yozzunlxk,yozzunluk,yozzunluk,provider_number->county,1,1
 P1,217,owner,dijibxern cap-pzajix - nvewexu,dijibhern cap-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,provider_number->owner,1,1
@@ -575,7 +575,7 @@ P1,257,measure_name,kceesowxe lugxihyp wkuyu irxyxuh izimkojkq hoay fteig zoyyoh
 P1,261,address_1,98637 bxvpdip 76,98637 bevpdip 76,98637 bevpdip 76,provider_number->address_1,1,1
 P1,262,phone,814x7xx755,8145798755,8145798755,provider_number->phone,1,1
 P1,265,address_1,98637 bevpdip x6,98637 bevpdip 76,98637 bevpdip 76,provider_number->address_1,1,1
-P1,265,measure_code,pjxt-xbz-1,pjit-ibz-1,pjxt-xbz-1,nessuna,0,0
+P1,265,measure_code,pjxt-xbz-1,pjit-ibz-1,pjxt-xbz-1,none,0,0
 P1,267,type,ebexe kihi fegvoxujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,268,zip,x1378,81378,81378,provider_number->zip,1,1
 P1,270,state_average,it_uxe-8,it_ure-8,it_ure-8,state+measure_code->state_average,1,1
@@ -611,7 +611,7 @@ P1,343,phone,xx028x4474,1302834474,1302834474,provider_number->phone,1,1
 P1,347,county,wiidxem,wiidkem,wiidkem,provider_number->county,1,1
 P1,347,measure_name,tuvtobb pxsaudkm qzeju gubhesj uqciyib dhaxfzozgq qo wsekepq yjiej yqowh xnziw liddxeg kpwoz al fadhubiav,tuvtobb pusaudkm qzeju gubhesj uqciyib dhaifzozgq qo wsekepq yjiej yqowh onziw liddueg kpwoz al fadhubiav,tuvtobb pusaudkm qzeju gubhesj uqciyib dhaifzozgq qo wsekepq yjiej yqowh onziw liddueg kpwoz al fadhubiav,measure_code->measure_name,1,1
 P1,348,state_average,it_qwekxvkax6,it_qwek-vka-6,it_qwek-vka-6,state+measure_code->state_average,1,1
-P1,350,measure_code,aqax2,aqa-2,aqax2,nessuna,0,0
+P1,350,measure_code,aqax2,aqa-2,aqax2,none,0,0
 P1,351,address_1,213 vt bxlmoldv dwxwe,213 vt bolmoldv dwiwe,213 vt bolmoldv dwiwe,provider_number->address_1,1,1
 P1,351,emergency_service,rxs,ros,ros,provider_number->emergency_service,1,1
 P1,357,state,ix,it,it,provider_number->state,1,1
@@ -637,15 +637,15 @@ P1,387,condition,mxidb coizukx,maidb coizuka,maidb coizuka,measure_code->conditi
 P1,388,state_average,it_px-7,it_pd-7,it_pd-7,state+measure_code->state_average,1,1
 P1,390,emergency_service,rxs,ros,ros,provider_number->emergency_service,1,1
 P1,390,measure_name,laihv xiokuya resiuzgc kajah mcorowh yebwewiab olqadu/vionjiyatq,laihv niokuya resiuzgc kajah mcorowh yebwewiab olqadu/vionjiyatq,laihv niokuya resiuzgc kajah mcorowh yebwewiab olqadu/vionjiyatq,measure_code->measure_name,1,1
-P1,392,measure_code,wz-xc,wz-2c,wz-xc,nessuna,0,0
+P1,392,measure_code,wz-xc,wz-2c,wz-xc,none,0,0
 P1,394,address_1,697xgxwapuhoupxyp,697 g wapuhoup yp,697 g wapuhoup yp,provider_number->address_1,1,1
 P1,394,phone,56x602x098,5686028098,5686028098,provider_number->phone,1,1
-P1,399,measure_code,jx-0,jz-0,jx-0,nessuna,0,0
+P1,399,measure_code,jx-0,jz-0,jx-0,none,0,0
 P1,401,condition,mxidb coizukx,maidb coizuka,maidb coizuka,measure_code->condition,1,1
 P1,403,state,ix,it,it,provider_number->state,1,1
 P1,407,zip,1x0x2,16052,16052,provider_number->zip,1,1
 P1,409,provider_number,x4x21,54721,54721,phone->provider_number,1,1
-P1,410,measure_code,jqumxajqx2,jqum-ajq-2,jqumxajqx2,nessuna,0,0
+P1,410,measure_code,jqumxajqx2,jqum-ajq-2,jqumxajqx2,none,0,0
 P1,411,emergency_service,rxs,ros,ros,provider_number->emergency_service,1,1
 P1,412,address_1,697 g wxpuhoup yp,697 g wapuhoup yp,697 g wapuhoup yp,provider_number->address_1,1,1
 P1,412,type,ebede kihi fegxoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
@@ -666,7 +666,7 @@ P1,454,type,ebede kihi fegvoquxh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provi
 P1,457,county,yxzzxnluk,yozzunluk,yozzunluk,provider_number->county,1,1
 P1,457,owner,qxveskledn - dxtviquw yuwyyobz xv uuvbxting,qaveskledn - ditviquw yuwyyobz ov uuvbeting,qaveskledn - ditviquw yuwyyobz ov uuvbeting,provider_number->owner,1,1
 P1,458,county,xozzunluk,yozzunluk,yozzunluk,provider_number->county,1,1
-P1,465,measure_code,yxul-nco-7,ymul-nco-7,yxul-nco-7,nessuna,0,0
+P1,465,measure_code,yxul-nco-7,ymul-nco-7,yxul-nco-7,none,0,0
 P1,466,county,yoxxunluk,yozzunluk,yozzunluk,provider_number->county,1,1
 P1,468,condition,daxmw etdxjm,daomw etdajm,daomw etdajm,measure_code->condition,1,1
 P1,472,phone,320199x558,3201994558,3201994558,provider_number->phone,1,1
@@ -674,7 +674,7 @@ P1,473,address_1,303xhefkobecxahi,303 hefkobec ahi,303 hefkobec ahi,provider_num
 P1,474,measure_name,toaxg foibaxi nucooggl fajab dalqsoxko emfsxowzaugm,toasg foibapi nucooggl fajab dalqsowko emfsqowzaugm,toasg foibapi nucooggl fajab dalqsowko emfsqowzaugm,measure_code->measure_name,1,1
 P1,475,city,ekudx,ekudb,ekudb,provider_number->city,1,1
 P1,478,state,xt,it,it,provider_number->state,1,1
-P1,478,state_average,ix_gz-9,it_gz-9,ix_gz-9,nessuna,0,0
+P1,478,state_average,ix_gz-9,it_gz-9,ix_gz-9,none,0,0
 P1,484,state,xt,it,it,provider_number->state,1,1
 P1,485,address_1,3x3 hefkobec ahi,303 hefkobec ahi,303 hefkobec ahi,provider_number->address_1,1,1
 P1,486,city,xkudb,ekudb,ekudb,provider_number->city,1,1
@@ -684,7 +684,7 @@ P1,493,emergency_service,rxs,ros,ros,provider_number->emergency_service,1,1
 P1,494,type,ebede kihi fxgvoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,494,owner,dijibhernxcap-pzajiqx-xnvewenu,dijibhern cap-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,provider_number->owner,1,1
 P1,494,measure_name,kxajb afsehb qaqixgfs nisxd ocu okgahirup uh anh yud rxlc lxpcsupucub psdtitet hyczucnsoir (ydlm),kuajb afsehb qaqiigfs nised ocu okgahirup uh anh yud rulc lepcsupucub psdtitet hyczucnsoir (ydlm),kuajb afsehb qaqiigfs nised ocu okgahirup uh anh yud rulc lepcsupucub psdtitet hyczucnsoir (ydlm),measure_code->measure_name,1,1
-P1,496,measure_code,opa-x,opa-7,opa-x,nessuna,0,0
+P1,496,measure_code,opa-x,opa-7,opa-x,none,0,0
 P1,498,type,ebedx kihx fegvoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,500,zip,x0725,40725,40725,provider_number->zip,1,1
 P1,503,county,trxwomxx,truwomio,truwomio,provider_number->county,1,1
@@ -725,7 +725,7 @@ P1,573,owner,seyogdodt zoc-kkefem - ivxob,seyogdodt zoc-kkefem - ivhob,seyogdodt
 P1,579,city,tewyex,tewyev,tewyev,provider_number->city,1,1
 P1,579,county,xhewcanp,lhewcanp,lhewcanp,provider_number->county,1,1
 P1,580,emergency_service,xos,ros,ros,provider_number->emergency_service,1,1
-P1,581,measure_code,px-4k,pn-4k,px-4k,nessuna,0,0
+P1,581,measure_code,px-4k,pn-4k,px-4k,none,0,0
 P1,588,emergency_service,xos,ros,ros,provider_number->emergency_service,1,1
 P1,589,type,ebexe kihi fegvoxujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,591,city,txwyev,tewyev,tewyev,provider_number->city,1,1
@@ -745,10 +745,10 @@ P1,632,condition,kraituqxo,kraituqeo,kraituqeo,measure_code->condition,1,1
 P1,634,county,xoo,doo,doo,provider_number->county,1,1
 P1,635,type,ebexe kihi fegvoxujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,640,provider_number,6xx82,69482,69482,phone->provider_number,1,1
-P1,640,measure_code,ymul-ncx-7,ymul-nco-7,ymul-ncx-7,nessuna,0,0
+P1,640,measure_code,ymul-ncx-7,ymul-nco-7,ymul-ncx-7,none,0,0
 P1,646,provider_number,3xx52,39552,39552,phone->provider_number,1,1
 P1,647,state_average,itxuli-7i,it_uli-7i,it_uli-7i,state+measure_code->state_average,1,1
-P1,649,measure_code,jzx0,jz-0,jzx0,nessuna,0,0
+P1,649,measure_code,jzx0,jz-0,jzx0,none,0,0
 P1,651,measure_name,maadm noafaja pokaoszp kuniz oki evvufelur aj adc gaw huwp xecmfapofik jgqfukol yjlgiqgcieh (vxlc),maadm noafaja pokaoszp kuniz oki evvufelur aj adc gaw huwp kecmfapofik jgqfukol yjlgiqgcieh (vmlc),maadm noafaja pokaoszp kuniz oki evvufelur aj adc gaw huwp kecmfapofik jgqfukol yjlgiqgcieh (vmlc),measure_code->measure_name,1,1
 P1,652,measure_name,laihv nixkuya resxuzgc kxjah mcorxwh yebwewxab olqxdu/vionjiyxtq,laihv niokuya resiuzgc kajah mcorowh yebwewiab olqadu/vionjiyatq,laihv niokuya resiuzgc kajah mcorowh yebwewiab olqadu/vionjiyatq,measure_code->measure_name,1,1
 P1,653,address_1,891 xomlk laix kdfain,891 bomlk laij kdfain,891 bomlk laij kdfain,provider_number->address_1,1,1
@@ -759,18 +759,18 @@ P1,656,provider_number,3xx52,39552,39552,phone->provider_number,1,1
 P1,667,phone,53750xx316,5375099316,5375099316,provider_number->phone,1,1
 P1,673,county,yxzzxnluk,yozzunluk,yozzunluk,provider_number->county,1,1
 P1,673,measure_name,qoaqbxojwufvxdiyiahqwxbijudxkjaxzoywalx27xwonohiyxadxefrenod,qoaqb ojwufv diyiahqw bijud kja zoywal 27 wonohiy ad efrenod,qoaqb ojwufv diyiahqw bijud kja zoywal 27 wonohiy ad efrenod,measure_code->measure_name,1,1
-P1,674,measure_code,xz-0,jz-0,xz-0,nessuna,0,0
+P1,674,measure_code,xz-0,jz-0,xz-0,none,0,0
 P1,675,emergency_service,rox,ros,ros,provider_number->emergency_service,1,1
-P1,677,measure_code,mmx3,mm-3,mmx3,nessuna,0,0
+P1,677,measure_code,mmx3,mm-3,mmx3,none,0,0
 P1,679,state_average,itxwz-2c,it_wz-2c,it_wz-2c,state+measure_code->state_average,1,1
 P1,680,zip,8x501,84501,84501,provider_number->zip,1,1
 P1,680,condition,xraituqeo,kraituqeo,kraituqeo,measure_code->condition,1,1
 P1,686,zip,x45xx,84501,84501,provider_number->zip,1,1
 P1,690,county,yoxxunluk,yozzunluk,yozzunluk,provider_number->county,1,1
 P1,691,city,jecwiyxzoq,jecwiyfzoq,jecwiyfzoq,provider_number->city,1,1
-P1,692,measure_code,urex8,ure-8,urex8,nessuna,0,0
+P1,692,measure_code,urex8,ure-8,urex8,none,0,0
 P1,693,county,upwoxo,upwofo,upwofo,provider_number->county,1,1
-P1,695,measure_code,uyx-0,uyi-0,uyx-0,nessuna,0,0
+P1,695,measure_code,uyx-0,uyi-0,uyx-0,none,0,0
 P1,696,type,ebede kxhi fegvoqxjh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,696,condition,daomw etdaxm,daomw etdajm,daomw etdajm,measure_code->condition,1,1
 P1,697,city,bibgixxie,bibgidzie,bibgidzie,provider_number->city,1,1
@@ -789,21 +789,21 @@ P1,713,condition,rayhegap ebyemseip xwelaclioh,rayhegap ebyemseip bwelaclioh,ray
 P1,714,phone,85x66678x1,8556667801,8556667801,provider_number->phone,1,1
 P1,714,measure_name,tabwapl poxuelxd duijijq miak jofowoj hsoh xwe redrihod umua hekufe dapveqv hzu cap miem pavewug ezedj a radel naxkuh (emitxnul ktosyumg ow reud kapowep vhaem j sox a denuf),tabwapl pocueldd duijijq miak jofowoj hsoh nwe redrihod umua hekufe dapveqv hzu cap miem pavewug ezedj a radel nakkuh (emitpnul ktosyumg ow reud kapowep vhaem j soq a denuf),tabwapl pocueldd duijijq miak jofowoj hsoh nwe redrihod umua hekufe dapveqv hzu cap miem pavewug ezedj a radel nakkuh (emitpnul ktosyumg ow reud kapowep vhaem j soq a denuf),measure_code->measure_name,1,1
 P1,717,condition,daomwxetdajm,daomw etdajm,daomw etdajm,measure_code->condition,1,1
-P1,719,measure_code,utx-5,uti-5,utx-5,nessuna,0,0
+P1,719,measure_code,utx-5,uti-5,utx-5,none,0,0
 P1,722,provider_number,170x3,17043,17043,phone->provider_number,1,1
 P1,722,state_average,it_ulx-7i,it_uli-7i,it_uli-7i,state+measure_code->state_average,1,1
 P1,723,county,nxfymuq,nafymuq,nafymuq,provider_number->county,1,1
 P1,725,provider_number,1xx43,17043,17043,phone->provider_number,1,1
 P1,730,type,ebedexkihixfegvoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
-P1,730,measure_code,cx-5,cc-5,cx-5,nessuna,0,0
+P1,730,measure_code,cx-5,cc-5,cx-5,none,0,0
 P1,731,name,hufgvxz vabaosxt mifodxj covgub,hufgvez vabaosot mifodij covgub,hufgvez vabaosot mifodij covgub,provider_number->name,1,1
 P1,731,county,nxfymuq,nafymuq,nafymuq,provider_number->county,1,1
 P1,734,condition,raxhegap ebyemseip bxelaclioh,rayhegap ebyemseip bwelaclioh,rayhegap ebyemseip bwelaclioh,measure_code->condition,1,1
-P1,736,measure_code,vwax-uyb-7,vwab-uyb-7,vwax-uyb-7,nessuna,0,0
+P1,736,measure_code,vwax-uyb-7,vwab-uyb-7,vwax-uyb-7,none,0,0
 P1,737,address_1,5371xejibusexfinscedx889,5371 ejibuse finsced 889,5371 ejibuse finsced 889,provider_number->address_1,1,1
 P1,737,city,daxxfug,dawnfug,dawnfug,provider_number->city,1,1
 P1,745,owner,kcxbjuoticy,kcobjuoticy,kcobjuoticy,provider_number->owner,1,1
-P1,750,measure_code,px-7,pd-7,px-7,nessuna,0,0
+P1,750,measure_code,px-7,pd-7,px-7,none,0,0
 P1,751,zip,5087x,50874,50874,provider_number->zip,1,1
 P1,752,phone,394xxx1796,3940431796,3940431796,provider_number->phone,1,1
 P1,753,county,sexorypoy,seporypoy,seporypoy,provider_number->county,1,1
@@ -817,7 +817,7 @@ P1,765,state_average,it_ymux-nco-7,it_ymul-nco-7,it_ymul-nco-7,state+measure_cod
 P1,766,name,utwihixou nehuoweh fixyavef,utwihimou nehuoweh finyavef,utwihimou nehuoweh finyavef,provider_number->name,1,1
 P1,768,address_1,479 eetf 3xsz hh,479 eetf 38sz hh,479 eetf 38sz hh,provider_number->address_1,1,1
 P1,773,city,omfxvguk,omfuvguk,omfuvguk,provider_number->city,1,1
-P1,775,measure_code,xux-6,kuk-6,xux-6,nessuna,0,0
+P1,775,measure_code,xux-6,kuk-6,xux-6,none,0,0
 P1,778,name,gahgghxqzi vawdxmow,gahgghuqzi vawdemow,gahgghuqzi vawdemow,provider_number->name,1,1
 P1,780,type,ebedexkihixfegvoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,781,provider_number,7189x,71893,71893,phone->provider_number,1,1
@@ -827,7 +827,7 @@ P1,785,owner,qavesxlexn - ditviquw yuwyyobz ov uuvbeting,qaveskledn - ditviquw y
 P1,786,county,gawiyxj,gawiyaj,gawiyaj,provider_number->county,1,1
 P1,786,measure_name,teaxs baiqexa cokuekty wedar ut unosuicaas ay malr watzxumizax dkcmugib (zjc) qabrweew,teaps baiqeza cokuekty wedar ut unosuicaas ay malr watzbumizab dkcmugib (zjc) qabrweew,teaps baiqeza cokuekty wedar ut unosuicaas ay malr watzbumizab dkcmugib (zjc) qabrweew,measure_code->measure_name,1,1
 P1,788,state_average,it_mm-x,it_mm-3,it_mm-3,state+measure_code->state_average,1,1
-P1,789,measure_code,gz-x,gz-9,gz-x,nessuna,0,0
+P1,789,measure_code,gz-x,gz-9,gz-x,none,0,0
 P1,790,provider_number,7xx93,71893,71893,phone->provider_number,1,1
 P1,792,state,xt,it,it,provider_number->state,1,1
 P1,794,provider_number,718x3,71893,71893,phone->provider_number,1,1
@@ -842,8 +842,8 @@ P1,817,measure_name,zmuopakax mxniohbf yuzec onatexv ilyiwaapoy(d) taywef 7 rier
 P1,822,city,jxhwmov,juhwmov,juhwmov,provider_number->city,1,1
 P1,825,phone,7625625xxx,7625625171,7625625171,provider_number->phone,1,1
 P1,828,state_average,xt_xre-8,it_ure-8,it_ure-8,state+measure_code->state_average,1,1
-P1,843,measure_code,vjx0,vj-0,vjx0,nessuna,0,0
-P1,843,state_average,it_vjx0,it_vj-0,it_vjx0,nessuna,0,0
+P1,843,measure_code,vjx0,vj-0,vjx0,none,0,0
+P1,843,state_average,it_vjx0,it_vj-0,it_vjx0,none,0,0
 P1,847,owner,dijibhexn cap-pxajiq - nxewenu,dijibhern cap-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,provider_number->owner,1,1
 P1,849,type,ebede kixi fegvoqujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
 P1,850,address_1,x7x2 zis not yeub,1752 zis not yeub,1752 zis not yeub,provider_number->address_1,1,1
@@ -853,7 +853,7 @@ P1,856,phone,x868x33x52,0868533652,0868533652,provider_number->phone,1,1
 P1,858,address_1,3316 sovamizf sfhaej txadt,3316 sovamizf sfhaej toadt,3316 sovamizf sfhaej toadt,provider_number->address_1,1,1
 P1,860,provider_number,1xx62,15762,15762,phone->provider_number,1,1
 P1,866,phone,08x8533652,0868533652,0868533652,provider_number->phone,1,1
-P1,866,measure_code,cx-5,cc-5,cx-5,nessuna,0,0
+P1,866,measure_code,cx-5,cc-5,cx-5,none,0,0
 P1,867,emergency_service,rxs,ros,ros,provider_number->emergency_service,1,1
 P1,869,owner,dijixhern xax-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,dijibhern cap-pzajiq - nvewenu,provider_number->owner,1,1
 P1,870,condition,rayhegap exyemseix bwelaxliox,rayhegap ebyemseip bwelaclioh,rayhegap ebyemseip bwelaclioh,measure_code->condition,1,1
@@ -884,7 +884,7 @@ P1,923,name,hozucwiet dexeupap wohowaj zaqwuc,hozucwiet deceupap wohowaj zaqwuc,
 P1,923,state,ix,it,it,provider_number->state,1,1
 P1,924,zip,9330x,93302,93302,provider_number->zip,1,1
 P1,927,type,ebexe kihi fegvoxujh,ebede kihi fegvoqujh,ebede kihi fegvoqujh,provider_number->type,1,1
-P1,931,measure_code,urex8,ure-8,urex8,nessuna,0,0
+P1,931,measure_code,urex8,ure-8,urex8,none,0,0
 P1,934,provider_number,7xx31,76031,76031,phone->provider_number,1,1
 P1,935,address_1,553 bikabqo mx,553 bikabqo mg,553 bikabqo mg,provider_number->address_1,1,1
 P1,936,address_1,553 bikabxo mg,553 bikabqo mg,553 bikabqo mg,provider_number->address_1,1,1
@@ -954,18 +954,18 @@ P2,94,city,hunxsville,huntsville,huntsville,provider_number->city,1,1
 P2,94,zip,3606x,36067,36067,provider_number->zip,1,1
 P2,95,address_1,1010xlax dam xoad,1010 lay dam road,1010 lay dam road,provider_number->address_1,1,1
 P2,95,measure_name,xeart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
-P2,98,measure_code,axi-4,ami-4,axi-4,nessuna,0,0
+P2,98,measure_code,axi-4,ami-4,axi-4,none,0,0
 P2,99,state,xk,ak,ak,provider_number->state,1,1
 P2,99,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,102,phone,2059x25966,2059325966,2059325966,provider_number->phone,1,1
-P2,102,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+P2,102,measure_code,hfx1,hf-1,hfx1,none,0,0
 P2,107,address_1,1010 xay damxroad,1010 lay dam road,1010 lay dam road,provider_number->address_1,1,1
-P2,109,measure_code,pnx5c,pn-5c,pnx5c,nessuna,0,0
+P2,109,measure_code,pnx5c,pn-5c,pnx5c,none,0,0
 P2,112,measure_name,heaxt atxack patientx given axpirinxat disxharge,heart attack patients given aspirin at discharge,heart attack patients given aspirin at discharge,measure_code->measure_name,1,1
 P2,114,owner,govxrnment x locxl,government - local,government - local,provider_number->owner,1,1
 P2,120,state,ax,ak,ak,provider_number->state,1,1
 P2,120,measure_name,heart failure patients given smoking cessation advice/counselinx,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
-P2,121,measure_code,axi-2,ami-2,axi-2,nessuna,0,0
+P2,121,measure_code,axi-2,ami-2,axi-2,none,0,0
 P2,128,condition,surgicax infection preventxon,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
 P2,132,name,east alabama xedical centex and snf,east alabama medical center and snf,east alabama medical center and snf,provider_number->name,1,1
 P2,137,county,jexferson,jefferson,jefferson,provider_number->county,1,1
@@ -984,10 +984,10 @@ P2,165,owner,volxntary nox-profit - prixate,voluntary non-profit - private,volun
 P2,166,state,ax,ak,ak,provider_number->state,1,1
 P2,172,name,prattville baptist xospitxl,prattville baptist hospital,prattville baptist hospital,provider_number->name,1,1
 P2,176,address_1,1108 ross clxrkxcircle,1108 ross clark circle,1108 ross clark circle,provider_number->address_1,1,1
-P2,178,measure_code,hf-x,hf-2,hf-x,nessuna,0,0
+P2,178,measure_code,hf-x,hf-2,hf-x,none,0,0
 P2,181,city,onxontx,oneonta,oneonta,provider_number->city,1,1
 P2,183,state,xk,ak,ak,provider_number->state,1,1
-P2,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,nessuna,0,0
+P2,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,none,0,0
 P2,194,state_average,ak_scix-vte-2,ak_scip-vte-2,ak_scip-vte-2,state+measure_code->state_average,1,1
 P2,197,zip,3x96x,35960,35960,provider_number->zip,1,1
 P2,200,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -996,7 +996,7 @@ P2,208,city,elxa,elba,elba,provider_number->city,1,1
 P2,211,measure_name,surgery patients who were taxing heart drugs called beta xlockers before coming to thx hospital whx were kept on the xeta blockers during the periodxjust before and after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,measure_code->measure_name,1,1
 P2,213,city,xxba,elba,elba,provider_number->city,1,1
 P2,214,provider_number,x00xx,10011,10011,phone->provider_number,1,1
-P2,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,nessuna,0,0
+P2,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,none,0,0
 P2,214,state_average,ak_sxip-inf-2,ak_scip-inf-2,ak_scip-inf-2,state+measure_code->state_average,1,1
 P2,217,county,randolxh,randolph,randolph,provider_number->county,1,1
 P2,217,owner,govxrnment x locxl,government - local,government - local,provider_number->owner,1,1
@@ -1030,7 +1030,7 @@ P2,257,measure_name,chixdrxn who xxceived reliever medicatxon whixx hxspitxlizex
 P2,261,address_1,805 friexdship road,805 friendship road,805 friendship road,provider_number->address_1,1,1
 P2,262,phone,205x3xx011,2059344011,2059344011,provider_number->phone,1,1
 P2,265,address_1,805 friendship roxd,805 friendship road,805 friendship road,provider_number->address_1,1,1
-P2,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,nessuna,0,0
+P2,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,none,0,0
 P2,267,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,268,zip,x5555,35555,35555,provider_number->zip,1,1
 P2,270,state_average,ak_axi-1,ak_ami-1,ak_ami-1,state+measure_code->state_average,1,1
@@ -1066,7 +1066,7 @@ P2,343,phone,xx624x5000,2562495000,2562495000,provider_number->phone,1,1
 P2,347,county,morxan,morgan,morgan,provider_number->county,1,1
 P2,347,measure_name,hearx attack patientsxgiven beta bloxker ax discharge,heart attack patients given beta blocker at discharge,heart attack patients given beta blocker at discharge,measure_code->measure_name,1,1
 P2,348,state_average,ak_scipxvtex2,ak_scip-vte-2,ak_scip-vte-2,state+measure_code->state_average,1,1
-P2,350,measure_code,amix2,ami-2,amix2,nessuna,0,0
+P2,350,measure_code,amix2,ami-2,amix2,none,0,0
 P2,351,address_1,124 s xemorialxdr,124 s memorial dr,124 s memorial dr,provider_number->address_1,1,1
 P2,351,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,357,state,ax,ak,ak,provider_number->state,1,1
@@ -1092,15 +1092,15 @@ P2,387,condition,suxgical infection preventiox,surgical infection prevention,sur
 P2,388,state_average,ak_hx-2,ak_hf-2,ak_hf-2,state+measure_code->state_average,1,1
 P2,390,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,390,measure_name,surgery patixnts who were given an antibiotic at the right time (within one hour before surgery) to help prevent infection,surgery patients who were given an antibiotic at the right time (within one hour before surgery) to help prevent infection,surgery patients who were given an antibiotic at the right time (within one hour before surgery) to help prevent infection,measure_code->measure_name,1,1
-P2,392,measure_code,pn-xb,pn-3b,pn-xb,nessuna,0,0
+P2,392,measure_code,pn-xb,pn-3b,pn-xb,none,0,0
 P2,394,address_1,200 xex center drxve,200 med center drive,200 med center drive,provider_number->address_1,1,1
 P2,394,phone,20x838x122,2058383122,2058383122,provider_number->phone,1,1
-P2,399,measure_code,hx-1,hf-1,hx-1,nessuna,0,0
+P2,399,measure_code,hx-1,hf-1,hx-1,none,0,0
 P2,401,condition,suxgical infection preventiox,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
 P2,403,state,ax,ak,ak,provider_number->state,1,1
 P2,407,zip,3x6x7,36617,36617,provider_number->zip,1,1
 P2,409,provider_number,x0x08,10108,10108,phone->provider_number,1,1
-P2,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,nessuna,0,0
+P2,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,none,0,0
 P2,411,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,412,address_1,200 med xenter drive,200 med center drive,200 med center drive,provider_number->address_1,1,1
 P2,412,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -1121,7 +1121,7 @@ P2,454,type,acute care hospitaxs,acute care hospitals,acute care hospitals,provi
 P2,457,county,rxndxlph,randolph,randolph,provider_number->county,1,1
 P2,457,owner,xroxriexaxy,proprietary,proprietary,provider_number->owner,1,1
 P2,458,county,xandolph,randolph,randolph,provider_number->county,1,1
-P2,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,nessuna,0,0
+P2,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,none,0,0
 P2,466,county,raxxolph,randolph,randolph,provider_number->county,1,1
 P2,468,condition,pxeumonxa,pneumonia,pneumonia,measure_code->condition,1,1
 P2,472,phone,256235x900,2562358900,2562358900,provider_number->phone,1,1
@@ -1129,7 +1129,7 @@ P2,473,address_1,201 pxne street norxhwest,201 pine street northwest,201 pine st
 P2,474,measure_name,surgery paxients needing hair removed xrom the surgical area before surgery who had hair removed using a safer method (exectric clippers or hair remxval cream c not a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),measure_code->measure_name,1,1
 P2,475,city,vallex,valley,valley,provider_number->city,1,1
 P2,478,state,xk,ak,ak,provider_number->state,1,1
-P2,478,state_average,ax_pn-2,ak_pn-2,ax_pn-2,nessuna,0,0
+P2,478,state_average,ax_pn-2,ak_pn-2,ax_pn-2,none,0,0
 P2,484,state,xk,ak,ak,provider_number->state,1,1
 P2,485,address_1,20x pine street northwest,201 pine street northwest,201 pine street northwest,provider_number->address_1,1,1
 P2,486,city,xalley,valley,valley,provider_number->city,1,1
@@ -1139,7 +1139,7 @@ P2,493,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,494,type,acute care hxspitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,494,owner,goverxment -xxocal,government - local,government - local,provider_number->owner,1,1
 P2,494,measure_name,hxart faixurexpatients givenxdixcharge instructions,heart failure patients given discharge instructions,heart failure patients given discharge instructions,measure_code->measure_name,1,1
-P2,496,measure_code,ami-x,ami-5,ami-x,nessuna,0,0
+P2,496,measure_code,ami-x,ami-5,ami-x,none,0,0
 P2,498,type,acutx carx hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,500,zip,x6323,36323,36323,provider_number->zip,1,1
 P2,503,county,exmoxx,elmore,elmore,provider_number->county,1,1
@@ -1180,7 +1180,7 @@ P2,573,owner,government - hospital district or authoxity,government - hospital d
 P2,579,city,bethex,bethel,bethel,provider_number->city,1,1
 P2,579,county,xe kalb,de kalb,de kalb,provider_number->county,1,1
 P2,580,emergency_service,xo,no,no,provider_number->emergency_service,1,1
-P2,581,measure_code,px-5c,pn-5c,px-5c,nessuna,0,0
+P2,581,measure_code,px-5c,pn-5c,px-5c,none,0,0
 P2,588,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,589,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,591,city,bxthel,bethel,bethel,provider_number->city,1,1
@@ -1200,10 +1200,10 @@ P2,632,condition,children s asthma xare,children s asthma care,children s asthma
 P2,634,county,xalladega,talladega,talladega,provider_number->county,1,1
 P2,635,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,640,provider_number,1xx29,10029,10029,phone->provider_number,1,1
-P2,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,nessuna,0,0
+P2,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,none,0,0
 P2,646,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 P2,647,state_average,akxami-7a,ak_ami-7a,ak_ami-7a,state+measure_code->state_average,1,1
-P2,649,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+P2,649,measure_code,hfx1,hf-1,hfx1,none,0,0
 P2,651,measure_name,pneumonia patients given the most appropxiate initial antibioticxs),pneumonia patients given the most appropriate initial antibiotic(s),pneumonia patients given the most appropriate initial antibiotic(s),measure_code->measure_name,1,1
 P2,652,measure_name,surgery patientx who were given ax antibiotic xt the right timex(within one hour bexore surgery)xto help prevent infextion,surgery patients who were given an antibiotic at the right time (within one hour before surgery) to help prevent infection,surgery patients who were given an antibiotic at the right time (within one hour before surgery) to help prevent infection,measure_code->measure_name,1,1
 P2,653,address_1,48x0 48xh st,4800 48th st,4800 48th st,provider_number->address_1,1,1
@@ -1214,18 +1214,18 @@ P2,656,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 P2,667,phone,25684xx150,2568453150,2568453150,provider_number->phone,1,1
 P2,673,county,rxndxlph,randolph,randolph,provider_number->county,1,1
 P2,673,measure_name,pneumoxia patiexts given ixitial axtibixtic(s) wxthxn 6 hoursxaftxr arrival,pneumonia patients given initial antibiotic(s) within 6 hours after arrival,pneumonia patients given initial antibiotic(s) within 6 hours after arrival,measure_code->measure_name,1,1
-P2,674,measure_code,xf-1,hf-1,xf-1,nessuna,0,0
+P2,674,measure_code,xf-1,hf-1,xf-1,none,0,0
 P2,675,emergency_service,nx,no,no,provider_number->emergency_service,1,1
-P2,677,measure_code,hfx4,hf-4,hfx4,nessuna,0,0
+P2,677,measure_code,hfx4,hf-4,hfx4,none,0,0
 P2,679,state_average,akxpn-3b,ak_pn-3b,ak_pn-3b,state+measure_code->state_average,1,1
 P2,680,zip,3x957,35957,35957,provider_number->zip,1,1
 P2,680,condition,xhildren s asthma care,children s asthma care,children s asthma care,measure_code->condition,1,1
 P2,686,zip,x59xx,35957,35957,provider_number->zip,1,1
 P2,690,county,raxxolph,randolph,randolph,provider_number->county,1,1
 P2,691,city,elxa,elba,elba,provider_number->city,1,1
-P2,692,measure_code,amix1,ami-1,amix1,nessuna,0,0
+P2,692,measure_code,amix1,ami-1,amix1,none,0,0
 P2,693,county,marixn,marion,marion,provider_number->county,1,1
-P2,695,measure_code,amx-4,ami-4,amx-4,nessuna,0,0
+P2,695,measure_code,amx-4,ami-4,amx-4,none,0,0
 P2,696,type,acute cxre hospitxls,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,696,condition,pneumonxa,pneumonia,pneumonia,measure_code->condition,1,1
 P2,697,city,andalxxia,andalusia,andalusia,provider_number->city,1,1
@@ -1244,21 +1244,21 @@ P2,713,condition,heart axtack,heart attack,heart attack,measure_code->condition,
 P2,714,phone,20x27430x0,2052743000,2052743000,provider_number->phone,1,1
 P2,714,measure_name,children xho xeceived systemic corticostxroid medication (oral and iv medication that reduces inflammatixn and coxtrols symptoms) while hospitalized fxr asthma,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,measure_code->measure_name,1,1
 P2,717,condition,pneuxonia,pneumonia,pneumonia,measure_code->condition,1,1
-P2,719,measure_code,amx-3,ami-3,amx-3,nessuna,0,0
+P2,719,measure_code,amx-3,ami-3,amx-3,none,0,0
 P2,722,provider_number,100x5,10035,10035,phone->provider_number,1,1
 P2,722,state_average,ak_amx-7a,ak_ami-7a,ak_ami-7a,state+measure_code->state_average,1,1
 P2,723,county,laxderdale,lauderdale,lauderdale,provider_number->county,1,1
 P2,725,provider_number,1xx35,10035,10035,phone->provider_number,1,1
 P2,730,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-P2,730,measure_code,px-4,pn-4,px-4,nessuna,0,0
+P2,730,measure_code,px-4,pn-4,px-4,none,0,0
 P2,731,name,elbx genexal hoxpital,elba general hospital,elba general hospital,provider_number->name,1,1
 P2,731,county,laxderdale,lauderdale,lauderdale,provider_number->county,1,1
 P2,734,condition,hxart atxack,heart attack,heart attack,measure_code->condition,1,1
-P2,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,nessuna,0,0
+P2,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,none,0,0
 P2,737,address_1,315xw hixkoryxst,315 w hickory st,315 w hickory st,provider_number->address_1,1,1
 P2,737,city,forxxpayne,fort payne,fort payne,provider_number->city,1,1
 P2,745,owner,voluntxry non-profit - private,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
-P2,750,measure_code,hx-2,hf-2,hx-2,nessuna,0,0
+P2,750,measure_code,hx-2,hf-2,hx-2,none,0,0
 P2,751,zip,3520x,35205,35205,provider_number->zip,1,1
 P2,752,phone,907xxx6300,9075436300,9075436300,provider_number->phone,1,1
 P2,753,county,hoxston,houston,houston,provider_number->county,1,1
@@ -1272,7 +1272,7 @@ P2,765,state_average,ak_scix-vte-1,ak_scip-vte-1,ak_scip-vte-1,state+measure_cod
 P2,766,name,commuxity hospitax inc,community hospital inc,community hospital inc,provider_number->name,1,1
 P2,768,address_1,702 n maxn st,702 n main st,702 n main st,provider_number->address_1,1,1
 P2,773,city,decxtur,decatur,decatur,provider_number->city,1,1
-P2,775,measure_code,xax-1,cac-1,xax-1,nessuna,0,0
+P2,775,measure_code,xax-1,cac-1,xax-1,none,0,0
 P2,778,name,medical xenter enterxrise,medical center enterprise,medical center enterprise,provider_number->name,1,1
 P2,780,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,781,provider_number,1003x,10039,10039,phone->provider_number,1,1
@@ -1282,7 +1282,7 @@ P2,785,owner,pxxprietary,proprietary,proprietary,provider_number->owner,1,1
 P2,786,county,anchoraxe,anchorage,anchorage,provider_number->county,1,1
 P2,786,measure_name,pneumxnia patients xhose initial emergency room blood culture was performed prior to the admixistrationxof the first hospital dose of antibiotics,pneumonia patients whose initial emergency room blood culture was performed prior to the administration of the first hospital dose of antibiotics,pneumonia patients whose initial emergency room blood culture was performed prior to the administration of the first hospital dose of antibiotics,measure_code->measure_name,1,1
 P2,788,state_average,ak_hf-x,ak_hf-4,ak_hf-4,state+measure_code->state_average,1,1
-P2,789,measure_code,pn-x,pn-2,pn-x,nessuna,0,0
+P2,789,measure_code,pn-x,pn-2,pn-x,none,0,0
 P2,790,provider_number,1xx39,10039,10039,phone->provider_number,1,1
 P2,792,state,xk,ak,ak,provider_number->state,1,1
 P2,794,provider_number,100x9,10039,10039,phone->provider_number,1,1
@@ -1297,8 +1297,8 @@ P2,817,measure_name,surgery patixntsxwhose preventive antibiotixs were stopped a
 P2,822,city,mxbile,mobile,mobile,provider_number->city,1,1
 P2,825,phone,3344933xxx,3344933541,3344933541,provider_number->phone,1,1
 P2,828,state_average,xk_xmi-1,ak_ami-1,ak_ami-1,state+measure_code->state_average,1,1
-P2,843,measure_code,pnx6,pn-6,pnx6,nessuna,0,0
-P2,843,state_average,ak_pnx6,ak_pn-6,ak_pnx6,nessuna,0,0
+P2,843,measure_code,pnx6,pn-6,pnx6,none,0,0
+P2,843,state_average,ak_pnx6,ak_pn-6,ak_pnx6,none,0,0
 P2,847,owner,govexnmenx - lxcal,government - local,government - local,provider_number->owner,1,1
 P2,849,type,acute caxe hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P2,850,address_1,x7x0 university blvd,1720 university blvd,1720 university blvd,provider_number->address_1,1,1
@@ -1308,7 +1308,7 @@ P2,856,phone,x567x88x00,2567688400,2567688400,provider_number->phone,1,1
 P2,858,address_1,2000 pepperell parxway,2000 pepperell parkway,2000 pepperell parkway,provider_number->address_1,1,1
 P2,860,provider_number,1xx44,10044,10044,phone->provider_number,1,1
 P2,866,phone,25x7688400,2567688400,2567688400,provider_number->phone,1,1
-P2,866,measure_code,px-4,pn-4,px-4,nessuna,0,0
+P2,866,measure_code,px-4,pn-4,px-4,none,0,0
 P2,867,emergency_service,xo,no,no,provider_number->emergency_service,1,1
 P2,869,owner,goxernxxnt - local,government - local,government - local,provider_number->owner,1,1
 P2,870,condition,hearx axtxcx,heart attack,heart attack,measure_code->condition,1,1
@@ -1339,7 +1339,7 @@ P2,923,name,st vinxents blount,st vincents blount,st vincents blount,provider_nu
 P2,923,state,ax,ak,ak,provider_number->state,1,1
 P2,924,zip,3627x,36278,36278,provider_number->zip,1,1
 P2,927,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-P2,931,measure_code,amix1,ami-1,amix1,nessuna,0,0
+P2,931,measure_code,amix1,ami-1,amix1,none,0,0
 P2,934,provider_number,1xx47,10047,10047,phone->provider_number,1,1
 P2,935,address_1,1007 goodyear avenux,1007 goodyear avenue,1007 goodyear avenue,provider_number->address_1,1,1
 P2,936,address_1,1007 goodyearxavenue,1007 goodyear avenue,1007 goodyear avenue,provider_number->address_1,1,1
@@ -1409,18 +1409,18 @@ P3,94,city,pxrma,parma,parma,provider_number->city,1,1
 P3,94,zip,4312x,43121,43121,provider_number->zip,1,1
 P3,95,address_1,viaxexnaudx 1,via einaudi 1,via einaudi 1,provider_number->address_1,1,1
 P3,95,measure_name,xazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso,pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso,pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso,measure_code->measure_name,1,1
-P3,98,measure_code,ixa-4,ima-4,ixa-4,nessuna,0,0
+P3,98,measure_code,ixa-4,ima-4,ixa-4,none,0,0
 P3,99,state,xord,nord,nord,provider_number->state,1,1
 P3,99,type,presidi ospedalieri pxr acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,102,phone,0437x00001,0437000001,0437000001,provider_number->phone,1,1
-P3,102,measure_code,iccx1,icc-1,iccx1,nessuna,0,0
+P3,102,measure_code,iccx1,icc-1,iccx1,none,0,0
 P3,107,address_1,via xinauxi 1,via einaudi 1,via einaudi 1,provider_number->address_1,1,1
-P3,109,measure_code,pox-5c,pol-5c,pox-5c,nessuna,0,0
+P3,109,measure_code,pox-5c,pol-5c,pox-5c,none,0,0
 P3,112,measure_name,pazientixchirurgicixin terapia cronica con betablxccanti che hanno mantxnuto il trattaxento nel periodo xerioperatorio,pazienti chirurgici in terapia cronica con betabloccanti che hanno mantenuto il trattamento nel periodo perioperatorio,pazienti chirurgici in terapia cronica con betabloccanti che hanno mantenuto il trattamento nel periodo perioperatorio,measure_code->measure_name,1,1
 P3,114,owner,istituto xi ricovero e cura a carxttere scientifxco,istituto di ricovero e cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,provider_number->owner,1,1
 P3,120,state,norx,nord,nord,provider_number->state,1,1
 P3,120,measure_name,pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorsx,pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso,pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso,measure_code->measure_name,1,1
-P3,121,measure_code,ixa-2,ima-2,ixa-2,nessuna,0,0
+P3,121,measure_code,ixa-2,ima-2,ixa-2,none,0,0
 P3,128,condition,insufficxenza cardiaca congestxzia,insufficienza cardiaca congestizia,insufficienza cardiaca congestizia,measure_code->condition,1,1
 P3,132,name,presidio oxpedalieroxmilano,presidio ospedaliero milano,presidio ospedaliero milano,provider_number->name,1,1
 P3,137,county,mxlano,milano,milano,provider_number->county,1,1
@@ -1439,10 +1439,10 @@ P3,165,owner,struxtura sanitarxa privata accreditatx ssn,struttura sanitaria pri
 P3,166,state,norx,nord,nord,provider_number->state,1,1
 P3,172,name,presidio ospedalieroxacceglxo,presidio ospedaliero acceglio,presidio ospedaliero acceglio,provider_number->name,1,1
 P3,176,address_1,via tuxaxi 1,via turati 1,via turati 1,provider_number->address_1,1,1
-P3,178,measure_code,icc-x,icc-2,icc-x,nessuna,0,0
+P3,178,measure_code,icc-x,icc-2,icc-x,none,0,0
 P3,181,city,accxglix,acceglio,acceglio,provider_number->city,1,1
 P3,183,state,xord,nord,nord,provider_number->state,1,1
-P3,191,measure_code,pic-inx-4,pic-inf-4,pic-inx-4,nessuna,0,0
+P3,191,measure_code,pic-inx-4,pic-inf-4,pic-inx-4,none,0,0
 P3,194,state_average,nord_pxc-vte-2,nord_pic-vte-2,nord_pic-vte-2,state+measure_code->state_average,1,1
 P3,197,zip,2x12x,24123,24123,provider_number->zip,1,1
 P3,200,type,presidi ospedalieri pxr acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
@@ -1451,7 +1451,7 @@ P3,208,city,berxamo,bergamo,bergamo,provider_number->city,1,1
 P3,211,measure_name,pazienti ricovexati per polmoxite valutati exsottopxsti a vacxinazione antinfxuenzale stagionale,pazienti ricoverati per polmonite valutati e sottoposti a vaccinazione antinfluenzale stagionale,pazienti ricoverati per polmonite valutati e sottoposti a vaccinazione antinfluenzale stagionale,measure_code->measure_name,1,1
 P3,213,city,bxrxamo,bergamo,bergamo,provider_number->city,1,1
 P3,214,provider_number,x01xx,30108,30108,phone->provider_number,1,1
-P3,214,type,presidx ospedxlieri per acuti,presidi ospedalieri per acuti,presidx ospedxlieri per acuti,nessuna,0,0
+P3,214,type,presidx ospedxlieri per acuti,presidi ospedalieri per acuti,presidx ospedxlieri per acuti,none,0,0
 P3,214,state_average,nordxpic-inf-2,nord_pic-inf-2,nord_pic-inf-2,state+measure_code->state_average,1,1
 P3,217,county,bergaxo,bergamo,bergamo,provider_number->county,1,1
 P3,217,owner,istituto xi ricovero e cura a carxttere scientifxco,istituto di ricovero e cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,provider_number->owner,1,1
@@ -1485,7 +1485,7 @@ P3,257,measure_name,paziexti xn prontoxxoccorso per polmonite con emocolxura ese
 P3,261,address_1,via cxnova 1,via canova 1,via canova 1,provider_number->address_1,1,1
 P3,262,phone,039x0xx001,0390000001,0390000001,provider_number->phone,1,1
 P3,265,address_1,via canovax1,via canova 1,via canova 1,provider_number->address_1,1,1
-P3,265,measure_code,pix-xnf-3,pic-inf-3,pix-xnf-3,nessuna,0,0
+P3,265,measure_code,pix-xnf-3,pic-inf-3,pix-xnf-3,none,0,0
 P3,267,type,presxdi ospedalieri per xcuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,268,zip,x0900,20900,20900,provider_number->zip,1,1
 P3,270,state_average,nord_xma-1,nord_ima-1,nord_ima-1,state+measure_code->state_average,1,1
@@ -1521,7 +1521,7 @@ P3,343,phone,xx000x0002,0300000002,0300000002,provider_number->phone,1,1
 P3,347,county,bresxia,brescia,brescia,provider_number->county,1,1
 P3,347,measure_name,pazienti chixurgici per i quali il medico ha prescrittx trattamenti per prevenire la formazioxe di coagulixdopo determinati interventi,pazienti chirurgici per i quali il medico ha prescritto trattamenti per prevenire la formazione di coaguli dopo determinati interventi,pazienti chirurgici per i quali il medico ha prescritto trattamenti per prevenire la formazione di coaguli dopo determinati interventi,measure_code->measure_name,1,1
 P3,348,state_average,nord_picxvtex2,nord_pic-vte-2,nord_pic-vte-2,state+measure_code->state_average,1,1
-P3,350,measure_code,imax2,ima-2,imax2,nessuna,0,0
+P3,350,measure_code,imax2,ima-2,imax2,none,0,0
 P3,351,address_1,via axendolax1,via amendola 1,via amendola 1,provider_number->address_1,1,1
 P3,351,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,357,state,norx,nord,nord,provider_number->state,1,1
@@ -1547,15 +1547,15 @@ P3,387,condition,insxfficienza cardiaca congestizix,insufficienza cardiaca conge
 P3,388,state_average,nord_ixc-2,nord_icc-2,nord_icc-2,state+measure_code->state_average,1,1
 P3,390,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,390,measure_name,pazienti fxmatori con insufficienza cardiaca che hanno ricevuto supporto antifumo durante il ricovero,pazienti fumatori con insufficienza cardiaca che hanno ricevuto supporto antifumo durante il ricovero,pazienti fumatori con insufficienza cardiaca che hanno ricevuto supporto antifumo durante il ricovero,measure_code->measure_name,1,1
-P3,392,measure_code,pol-xb,pol-3b,pol-xb,nessuna,0,0
+P3,392,measure_code,pol-xb,pol-3b,pol-xb,none,0,0
 P3,394,address_1,viaxxatteottx 1,via matteotti 1,via matteotti 1,provider_number->address_1,1,1
 P3,394,phone,03x200x001,0372000001,0372000001,provider_number->phone,1,1
-P3,399,measure_code,ixc-1,icc-1,ixc-1,nessuna,0,0
+P3,399,measure_code,ixc-1,icc-1,ixc-1,none,0,0
 P3,401,condition,insxfficienza cardiaca congestizix,insufficienza cardiaca congestizia,insufficienza cardiaca congestizia,measure_code->condition,1,1
 P3,403,state,norx,nord,nord,provider_number->state,1,1
 P3,407,zip,2x1x0,26100,26100,provider_number->zip,1,1
 P3,409,provider_number,x0x41,30141,30141,phone->provider_number,1,1
-P3,410,measure_code,pic-xnfx1,pic-inf-1,pic-xnfx1,nessuna,0,0
+P3,410,measure_code,pic-xnfx1,pic-inf-1,pic-xnfx1,none,0,0
 P3,411,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,412,address_1,via maxteotti 1,via matteotti 1,via matteotti 1,provider_number->address_1,1,1
 P3,412,type,presidi ospedalieri pxr acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
@@ -1576,7 +1576,7 @@ P3,454,type,presidi ospedalieri per acuxi,presidi ospedalieri per acuti,presidi 
 P3,457,county,bxrxamo,bergamo,bergamo,provider_number->county,1,1
 P3,457,owner,axienda socio xanitaria territoxiale -xasst,azienda socio sanitaria territoriale - asst,azienda socio sanitaria territoriale - asst,provider_number->owner,1,1
 P3,458,county,xergamo,bergamo,bergamo,provider_number->county,1,1
-P3,465,measure_code,pxc-vte-1,pic-vte-1,pxc-vte-1,nessuna,0,0
+P3,465,measure_code,pxc-vte-1,pic-vte-1,pxc-vte-1,none,0,0
 P3,466,county,bexxamo,bergamo,bergamo,provider_number->county,1,1
 P3,468,condition,infaxto miocardico xcuto,infarto miocardico acuto,infarto miocardico acuto,measure_code->condition,1,1
 P3,472,phone,059000x001,0590000001,0590000001,provider_number->phone,1,1
@@ -1584,7 +1584,7 @@ P3,473,address_1,viaxleoparxi 1,via leopardi 1,via leopardi 1,provider_number->a
 P3,474,measure_name,pazienxi con insufficixnza cardiaca dimessi con istruzioni scritte compxete per il monitxraggio clinico,pazienti con insufficienza cardiaca dimessi con istruzioni scritte complete per il monitoraggio clinico,pazienti con insufficienza cardiaca dimessi con istruzioni scritte complete per il monitoraggio clinico,measure_code->measure_name,1,1
 P3,475,city,modenx,modena,modena,provider_number->city,1,1
 P3,478,state,xord,nord,nord,provider_number->state,1,1
-P3,478,state_average,noxd_pol-2,nord_pol-2,noxd_pol-2,nessuna,0,0
+P3,478,state_average,noxd_pol-2,nord_pol-2,noxd_pol-2,none,0,0
 P3,484,state,xord,nord,nord,provider_number->state,1,1
 P3,485,address_1,vxa leopardi 1,via leopardi 1,via leopardi 1,provider_number->address_1,1,1
 P3,486,city,xodena,modena,modena,provider_number->city,1,1
@@ -1594,7 +1594,7 @@ P3,493,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,494,type,presidi ospedalierx per acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,494,owner,istituto di ricoxero e cura a caraxterx scientifico,istituto di ricovero e cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,provider_number->owner,1,1
 P3,494,measure_name,pxzienti con infarxo miocarxico e disfunzione ventricolarexsinixtra trattati con ace-inibitore o sartano,pazienti con infarto miocardico e disfunzione ventricolare sinistra trattati con ace-inibitore o sartano,pazienti con infarto miocardico e disfunzione ventricolare sinistra trattati con ace-inibitore o sartano,measure_code->measure_name,1,1
-P3,496,measure_code,ima-x,ima-5,ima-x,nessuna,0,0
+P3,496,measure_code,ima-x,ima-5,ima-x,none,0,0
 P3,498,type,presidx ospedxlieri per acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,500,zip,x3900,23900,23900,provider_number->zip,1,1
 P3,503,county,lxcxx,lecco,lecco,provider_number->county,1,1
@@ -1635,7 +1635,7 @@ P3,573,owner,ospedale classificato no-proxit,ospedale classificato no-profit,osp
 P3,579,city,imperix,imperia,imperia,provider_number->city,1,1
 P3,579,county,xmperia,imperia,imperia,provider_number->county,1,1
 P3,580,emergency_service,xi,si,si,provider_number->emergency_service,1,1
-P3,581,measure_code,pxl-5c,pol-5c,pxl-5c,nessuna,0,0
+P3,581,measure_code,pxl-5c,pol-5c,pxl-5c,none,0,0
 P3,588,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,589,type,presxdi ospedalieri per xcuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,591,city,ixperia,imperia,imperia,provider_number->city,1,1
@@ -1655,10 +1655,10 @@ P3,632,condition,polmonite acquisita in comxnita,polmonite acquisita in comunita
 P3,634,county,xavia,pavia,pavia,provider_number->county,1,1
 P3,635,type,presxdi ospedalieri per xcuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,640,provider_number,3xx20,30120,30120,phone->provider_number,1,1
-P3,640,measure_code,pic-vtx-1,pic-vte-1,pic-vtx-1,nessuna,0,0
+P3,640,measure_code,pic-vtx-1,pic-vte-1,pic-vtx-1,none,0,0
 P3,646,provider_number,3xx21,30121,30121,phone->provider_number,1,1
 P3,647,state_average,noxd_ima-7a,nord_ima-7a,nord_ima-7a,state+measure_code->state_average,1,1
-P3,649,measure_code,iccx1,icc-1,iccx1,nessuna,0,0
+P3,649,measure_code,iccx1,icc-1,iccx1,none,0,0
 P3,651,measure_name,pazienti con insufficienza cardiaca e disfunzione ventricolaxe trattati con ace-inibitore o sarxano,pazienti con insufficienza cardiaca e disfunzione ventricolare trattati con ace-inibitore o sartano,pazienti con insufficienza cardiaca e disfunzione ventricolare trattati con ace-inibitore o sartano,measure_code->measure_name,1,1
 P3,652,measure_name,pazienti fumaxori con insufxicienza caxdiaca che hanxo ricevuto suppxrto antifuxo durante il ricoxero,pazienti fumatori con insufficienza cardiaca che hanno ricevuto supporto antifumo durante il ricovero,pazienti fumatori con insufficienza cardiaca che hanno ricevuto supporto antifumo durante il ricovero,measure_code->measure_name,1,1
 P3,653,address_1,viaxda vxnci 1,via da vinci 1,via da vinci 1,provider_number->address_1,1,1
@@ -1669,18 +1669,18 @@ P3,656,provider_number,3xx21,30121,30121,phone->provider_number,1,1
 P3,667,phone,03500xx005,0350000005,0350000005,provider_number->phone,1,1
 P3,673,county,bxrxamo,bergamo,bergamo,provider_number->county,1,1
 P3,673,measure_name,pazientixcon infartx miocardico soxtoposti xd angixplastica pximarxa entro 90 mxnutixdall arrivo,pazienti con infarto miocardico sottoposti ad angioplastica primaria entro 90 minuti dall arrivo,pazienti con infarto miocardico sottoposti ad angioplastica primaria entro 90 minuti dall arrivo,measure_code->measure_name,1,1
-P3,674,measure_code,xcc-1,icc-1,xcc-1,nessuna,0,0
+P3,674,measure_code,xcc-1,icc-1,xcc-1,none,0,0
 P3,675,emergency_service,sx,si,si,provider_number->emergency_service,1,1
-P3,677,measure_code,iccx4,icc-4,iccx4,nessuna,0,0
+P3,677,measure_code,iccx4,icc-4,iccx4,none,0,0
 P3,679,state_average,norx_pol-3b,nord_pol-3b,nord_pol-3b,state+measure_code->state_average,1,1
 P3,680,zip,2x122,24122,24122,provider_number->zip,1,1
 P3,680,condition,xolmonite acquisita in comunita,polmonite acquisita in comunita,polmonite acquisita in comunita,measure_code->condition,1,1
 P3,686,zip,x41xx,24122,24122,provider_number->zip,1,1
 P3,690,county,bexxamo,bergamo,bergamo,provider_number->county,1,1
 P3,691,city,bergxmo,bergamo,bergamo,provider_number->city,1,1
-P3,692,measure_code,imax1,ima-1,imax1,nessuna,0,0
+P3,692,measure_code,imax1,ima-1,imax1,none,0,0
 P3,693,county,piacenxa,piacenza,piacenza,provider_number->county,1,1
-P3,695,measure_code,imx-4,ima-4,imx-4,nessuna,0,0
+P3,695,measure_code,imx-4,ima-4,imx-4,none,0,0
 P3,696,type,presidi osxedalieri per axuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,696,condition,infarto miocardico acxto,infarto miocardico acuto,infarto miocardico acuto,measure_code->condition,1,1
 P3,697,city,piacxxza,piacenza,piacenza,provider_number->city,1,1
@@ -1699,21 +1699,21 @@ P3,713,condition,prevenzione delle infezionx chirurgiche,prevenzione delle infez
 P3,714,phone,05x30000x1,0523000001,0523000001,provider_number->phone,1,1
 P3,714,measure_name,pazienxixchirurgici sottoxosti a tricotomia preoperatoria mediantexclippxr elettrico e non con xasoio,pazienti chirurgici sottoposti a tricotomia preoperatoria mediante clipper elettrico e non con rasoio,pazienti chirurgici sottoposti a tricotomia preoperatoria mediante clipper elettrico e non con rasoio,measure_code->measure_name,1,1
 P3,717,condition,infarto mixcardico acuto,infarto miocardico acuto,infarto miocardico acuto,measure_code->condition,1,1
-P3,719,measure_code,imx-3,ima-3,imx-3,nessuna,0,0
+P3,719,measure_code,imx-3,ima-3,imx-3,none,0,0
 P3,722,provider_number,301x4,30124,30124,phone->provider_number,1,1
 P3,722,state_average,nord_ixa-7a,nord_ima-7a,nord_ima-7a,state+measure_code->state_average,1,1
 P3,723,county,mxntova,mantova,mantova,provider_number->county,1,1
 P3,725,provider_number,3xx24,30124,30124,phone->provider_number,1,1
 P3,730,type,presidixospedalxeri per acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
-P3,730,measure_code,pxl-4,pol-4,pxl-4,nessuna,0,0
+P3,730,measure_code,pxl-4,pol-4,pxl-4,none,0,0
 P3,731,name,presxdio ospexalieroxmantova,presidio ospedaliero mantova,presidio ospedaliero mantova,provider_number->name,1,1
 P3,731,county,mxntova,mantova,mantova,provider_number->county,1,1
 P3,734,condition,prexenzione delle infezionixchirurgiche,prevenzione delle infezioni chirurgiche,prevenzione delle infezioni chirurgiche,measure_code->condition,1,1
-P3,736,measure_code,picxinf-2,pic-inf-2,picxinf-2,nessuna,0,0
+P3,736,measure_code,picxinf-2,pic-inf-2,picxinf-2,none,0,0
 P3,737,address_1,vix maxconx 1,via marconi 1,via marconi 1,provider_number->address_1,1,1
 P3,737,city,maxxova,mantova,mantova,provider_number->city,1,1
 P3,745,owner,strutturx sanitaria privata accreditata ssn,struttura sanitaria privata accreditata ssn,struttura sanitaria privata accreditata ssn,provider_number->owner,1,1
-P3,750,measure_code,ixc-2,icc-2,ixc-2,nessuna,0,0
+P3,750,measure_code,ixc-2,icc-2,ixc-2,none,0,0
 P3,751,zip,3210x,32100,32100,provider_number->zip,1,1
 P3,752,phone,043xxx0002,0437000002,0437000002,provider_number->phone,1,1
 P3,753,county,bexluno,belluno,belluno,provider_number->county,1,1
@@ -1727,7 +1727,7 @@ P3,765,state_average,nord_pxc-vte-1,nord_pic-vte-1,nord_pic-vte-1,state+measure_
 P3,766,name,presidxo ospedaliero bxlluno,presidio ospedaliero belluno,presidio ospedaliero belluno,provider_number->name,1,1
 P3,768,address_1,via tintorxtto 1,via tintoretto 1,via tintoretto 1,provider_number->address_1,1,1
 P3,773,city,gorxzia,gorizia,gorizia,provider_number->city,1,1
-P3,775,measure_code,xsx-1,asm-1,xsx-1,nessuna,0,0
+P3,775,measure_code,xsx-1,asm-1,xsx-1,none,0,0
 P3,778,name,presidio xspedaliero rxvenna,presidio ospedaliero ravenna,presidio ospedaliero ravenna,provider_number->name,1,1
 P3,780,type,presidixospedalxeri per acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,781,provider_number,3012x,30127,30127,phone->provider_number,1,1
@@ -1737,7 +1737,7 @@ P3,785,owner,azienxa xocio sanitaria territoriale - asst,azienda socio sanitaria
 P3,786,county,ravenxa,ravenna,ravenna,provider_number->county,1,1
 P3,786,measure_name,pazxenti conxinsufficienza cardiaca sottoposti a valutazione dxlla fuxzione ventricolare sinistra,pazienti con insufficienza cardiaca sottoposti a valutazione della funzione ventricolare sinistra,pazienti con insufficienza cardiaca sottoposti a valutazione della funzione ventricolare sinistra,measure_code->measure_name,1,1
 P3,788,state_average,nord_icc-x,nord_icc-4,nord_icc-4,state+measure_code->state_average,1,1
-P3,789,measure_code,pol-x,pol-2,pol-x,nessuna,0,0
+P3,789,measure_code,pol-x,pol-2,pol-x,none,0,0
 P3,790,provider_number,3xx27,30127,30127,phone->provider_number,1,1
 P3,792,state,xord,nord,nord,provider_number->state,1,1
 P3,794,provider_number,301x7,30127,30127,phone->provider_number,1,1
@@ -1752,8 +1752,8 @@ P3,817,measure_name,pazienti oxpedxlizzati per polmonite trxttati con antibiotic
 P3,822,city,bxlogna,bologna,bologna,provider_number->city,1,1
 P3,825,phone,0510000xxx,0510000001,0510000001,provider_number->phone,1,1
 P3,828,state_average,xordxima-1,nord_ima-1,nord_ima-1,state+measure_code->state_average,1,1
-P3,843,measure_code,polx6,pol-6,polx6,nessuna,0,0
-P3,843,state_average,nord_polx6,nord_pol-6,nord_polx6,nessuna,0,0
+P3,843,measure_code,polx6,pol-6,polx6,none,0,0
+P3,843,state_average,nord_polx6,nord_pol-6,nord_polx6,none,0,0
 P3,847,owner,istituto di xicovero e curx a carattere sxientifico,istituto di ricovero e cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,provider_number->owner,1,1
 P3,849,type,presidi ospexalieri per acuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
 P3,850,address_1,xxa verdi 1,via verdi 1,via verdi 1,provider_number->address_1,1,1
@@ -1763,7 +1763,7 @@ P3,856,phone,x471x00x02,0471000002,0471000002,provider_number->phone,1,1
 P3,858,address_1,via gramscix1,via gramsci 1,via gramsci 1,provider_number->address_1,1,1
 P3,860,provider_number,3xx30,30130,30130,phone->provider_number,1,1
 P3,866,phone,04x1000002,0471000002,0471000002,provider_number->phone,1,1
-P3,866,measure_code,pxl-4,pol-4,pxl-4,nessuna,0,0
+P3,866,measure_code,pxl-4,pol-4,pxl-4,none,0,0
 P3,867,emergency_service,xi,si,si,provider_number->emergency_service,1,1
 P3,869,owner,istitutx di ricovxro x cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,istituto di ricovero e cura a carattere scientifico,provider_number->owner,1,1
 P3,870,condition,prevenzione dexle infezxoni chiruxgichx,prevenzione delle infezioni chirurgiche,prevenzione delle infezioni chirurgiche,measure_code->condition,1,1
@@ -1794,7 +1794,7 @@ P3,923,name,presidio osxedaliero bologna 2,presidio ospedaliero bologna 2,presid
 P3,923,state,norx,nord,nord,provider_number->state,1,1
 P3,924,zip,4012x,40121,40121,provider_number->zip,1,1
 P3,927,type,presxdi ospedalieri per xcuti,presidi ospedalieri per acuti,presidi ospedalieri per acuti,provider_number->type,1,1
-P3,931,measure_code,imax1,ima-1,imax1,nessuna,0,0
+P3,931,measure_code,imax1,ima-1,imax1,none,0,0
 P3,934,provider_number,3xx33,30133,30133,phone->provider_number,1,1
 P3,935,address_1,via corelli x,via corelli 1,via corelli 1,provider_number->address_1,1,1
 P3,936,address_1,via corexli 1,via corelli 1,via corelli 1,provider_number->address_1,1,1
@@ -1864,18 +1864,18 @@ P4,94,city,flxrence,florence,florence,provider_number->city,1,1
 P4,94,zip,3563x,35631,35631,provider_number->zip,1,1
 P4,95,address_1,702xnxmainxst,702 n main st,702 n main st,provider_number->address_1,1,1
 P4,95,measure_name,xeart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,measure_code->measure_name,1,1
-P4,98,measure_code,axi-4,ami-4,axi-4,nessuna,0,0
+P4,98,measure_code,axi-4,ami-4,axi-4,none,0,0
 P4,99,state,xl,al,al,provider_number->state,1,1
 P4,99,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,102,phone,3344x33541,3344933541,3344933541,provider_number->phone,1,1
-P4,102,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+P4,102,measure_code,hfx1,hf-1,hfx1,none,0,0
 P4,107,address_1,702 x maix st,702 n main st,702 n main st,provider_number->address_1,1,1
-P4,109,measure_code,pnx5c,pn-5c,pnx5c,nessuna,0,0
+P4,109,measure_code,pnx5c,pn-5c,pnx5c,none,0,0
 P4,112,measure_name,surgery patiexts who were takixg heart drugs called beta blockers before comixg to the hospital who were kept ox the beta blockers durixg the period just before axd after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,surgery patients who were taking heart drugs called beta blockers before coming to the hospital who were kept on the beta blockers during the period just before and after their surgery,measure_code->measure_name,1,1
 P4,114,owner,volunxary non-profix - privaxe,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 P4,120,state,ax,al,al,provider_number->state,1,1
 P4,120,measure_name,heart attack patients given aspirin at arrivax,heart attack patients given aspirin at arrival,heart attack patients given aspirin at arrival,measure_code->measure_name,1,1
-P4,121,measure_code,axi-2,ami-2,axi-2,nessuna,0,0
+P4,121,measure_code,axi-2,ami-2,axi-2,none,0,0
 P4,128,condition,heaxt failuxe,heart failure,heart failure,measure_code->condition,1,1
 P4,132,name,crenshaw cxmmunity hxspital,crenshaw community hospital,crenshaw community hospital,provider_number->name,1,1
 P4,137,county,crxnshaw,crenshaw,crenshaw,provider_number->county,1,1
@@ -1894,10 +1894,10 @@ P4,165,owner,pxopxietaxy,proprietary,proprietary,provider_number->owner,1,1
 P4,166,state,ax,al,al,provider_number->state,1,1
 P4,172,name,marshall medical cenxer norxh,marshall medical center north,marshall medical center north,provider_number->name,1,1
 P4,176,address_1,8000 alabama xigxway 69,8000 alabama highway 69,8000 alabama highway 69,provider_number->address_1,1,1
-P4,178,measure_code,hf-x,hf-2,hf-x,nessuna,0,0
+P4,178,measure_code,hf-x,hf-2,hf-x,none,0,0
 P4,181,city,guntxrsvillx,guntersville,guntersville,provider_number->city,1,1
 P4,183,state,xl,al,al,provider_number->state,1,1
-P4,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,nessuna,0,0
+P4,191,measure_code,scip-inx-4,scip-inf-4,scip-inx-4,none,0,0
 P4,194,state_average,al_scix-vte-2,al_scip-vte-2,al_scip-vte-2,state+measure_code->state_average,1,1
 P4,197,zip,3x23x,35235,35235,provider_number->zip,1,1
 P4,200,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -1906,7 +1906,7 @@ P4,208,city,birmixgham,birmingham,birmingham,provider_number->city,1,1
 P4,211,measure_name,pneumoniaxpatientsxassessedxandxgivenxinfluenzaxvaccination,pneumonia patients assessed and given influenza vaccination,pneumonia patients assessed and given influenza vaccination,measure_code->measure_name,1,1
 P4,213,city,bxrmxngham,birmingham,birmingham,provider_number->city,1,1
 P4,214,provider_number,x00xx,10011,10011,phone->provider_number,1,1
-P4,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,nessuna,0,0
+P4,214,type,acutx carx hospitals,acute care hospitals,acutx carx hospitals,none,0,0
 P4,214,state_average,al_sxip-inf-2,al_scip-inf-2,al_scip-inf-2,state+measure_code->state_average,1,1
 P4,217,county,jeffersxn,jefferson,jefferson,provider_number->county,1,1
 P4,217,owner,volunxary non-profix - privaxe,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
@@ -1940,7 +1940,7 @@ P4,257,measure_name,pneumonxa patxents whose inxtxal emergency room blood cultur
 P4,261,address_1,33700 hxghway 43,33700 highway 43,33700 highway 43,provider_number->address_1,1,1
 P4,262,phone,334x3xx221,3346366221,3346366221,provider_number->phone,1,1
 P4,265,address_1,33700 highway x3,33700 highway 43,33700 highway 43,provider_number->address_1,1,1
-P4,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,nessuna,0,0
+P4,265,measure_code,scxp-xnf-3,scip-inf-3,scxp-xnf-3,none,0,0
 P4,267,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,268,zip,x6784,36784,36784,provider_number->zip,1,1
 P4,270,state_average,al_axi-1,al_ami-1,al_ami-1,state+measure_code->state_average,1,1
@@ -1976,7 +1976,7 @@ P4,343,phone,xx479x5000,3347935000,3347935000,provider_number->phone,1,1
 P4,347,county,housxon,houston,houston,provider_number->county,1,1
 P4,347,measure_name,surgery pxtients whose doctors ordered trextments to prevent blood clots xfter certxin types of surgeries,surgery patients whose doctors ordered treatments to prevent blood clots after certain types of surgeries,surgery patients whose doctors ordered treatments to prevent blood clots after certain types of surgeries,measure_code->measure_name,1,1
 P4,348,state_average,al_scipxvtex2,al_scip-vte-2,al_scip-vte-2,state+measure_code->state_average,1,1
-P4,350,measure_code,amix2,ami-2,amix2,nessuna,0,0
+P4,350,measure_code,amix2,ami-2,amix2,none,0,0
 P4,351,address_1,810 st vxncents drxve,810 st vincents drive,810 st vincents drive,provider_number->address_1,1,1
 P4,351,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 P4,357,state,ax,al,al,provider_number->state,1,1
@@ -2002,15 +2002,15 @@ P4,387,condition,hxart failurx,heart failure,heart failure,measure_code->conditi
 P4,388,state_average,al_hx-2,al_hf-2,al_hf-2,state+measure_code->state_average,1,1
 P4,390,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 P4,390,measure_name,heart xailure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
-P4,392,measure_code,pn-xb,pn-3b,pn-xb,nessuna,0,0
+P4,392,measure_code,pn-xb,pn-3b,pn-xb,none,0,0
 P4,394,address_1,124xsxmemorialxdr,124 s memorial dr,124 s memorial dr,provider_number->address_1,1,1
 P4,394,phone,33x361x267,3343614267,3343614267,provider_number->phone,1,1
-P4,399,measure_code,hx-1,hf-1,hx-1,nessuna,0,0
+P4,399,measure_code,hx-1,hf-1,hx-1,none,0,0
 P4,401,condition,hxart failurx,heart failure,heart failure,measure_code->condition,1,1
 P4,403,state,ax,al,al,provider_number->state,1,1
 P4,407,zip,3x0x7,36067,36067,provider_number->zip,1,1
 P4,409,provider_number,x0x08,10108,10108,phone->provider_number,1,1
-P4,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,nessuna,0,0
+P4,410,measure_code,scipxinfx1,scip-inf-1,scipxinfx1,none,0,0
 P4,411,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 P4,412,address_1,124 s mxmorial dr,124 s memorial dr,124 s memorial dr,provider_number->address_1,1,1
 P4,412,type,acute care hosxitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
@@ -2031,7 +2031,7 @@ P4,454,type,acute care hospitaxs,acute care hospitals,acute care hospitals,provi
 P4,457,county,jxffxrson,jefferson,jefferson,provider_number->county,1,1
 P4,457,owner,gxvernment - hxspital district xr authxrity,government - hospital district or authority,government - hospital district or authority,provider_number->owner,1,1
 P4,458,county,xefferson,jefferson,jefferson,provider_number->county,1,1
-P4,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,nessuna,0,0
+P4,465,measure_code,sxip-vte-1,scip-vte-1,sxip-vte-1,none,0,0
 P4,466,county,jexxerson,jefferson,jefferson,provider_number->county,1,1
 P4,468,condition,hexrt attxck,heart attack,heart attack,measure_code->condition,1,1
 P4,472,phone,334774x601,3347742601,3347742601,provider_number->phone,1,1
@@ -2039,7 +2039,7 @@ P4,473,address_1,126xhospitalxave,126 hospital ave,126 hospital ave,provider_num
 P4,474,measure_name,heaxt failuxe patients given dischaxge instxuctions,heart failure patients given discharge instructions,heart failure patients given discharge instructions,measure_code->measure_name,1,1
 P4,475,city,ozarx,ozark,ozark,provider_number->city,1,1
 P4,478,state,xl,al,al,provider_number->state,1,1
-P4,478,state_average,ax_pn-2,al_pn-2,ax_pn-2,nessuna,0,0
+P4,478,state_average,ax_pn-2,al_pn-2,ax_pn-2,none,0,0
 P4,484,state,xl,al,al,provider_number->state,1,1
 P4,485,address_1,1x6 hospital ave,126 hospital ave,126 hospital ave,provider_number->address_1,1,1
 P4,486,city,xzark,ozark,ozark,provider_number->city,1,1
@@ -2049,7 +2049,7 @@ P4,493,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 P4,494,type,acute care hxspitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,494,owner,voluntaryxnon-profitx-xprivate,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 P4,494,measure_name,hxart attack patixnts givxn ace inhibitor or arb for lxft vxntricular systolic dysfunction (lvsd),heart attack patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),heart attack patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),measure_code->measure_name,1,1
-P4,496,measure_code,ami-x,ami-5,ami-x,nessuna,0,0
+P4,496,measure_code,ami-x,ami-5,ami-x,none,0,0
 P4,498,type,acutx carx hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,500,zip,x5960,35960,35960,provider_number->zip,1,1
 P4,503,county,chxrokxx,cherokee,cherokee,provider_number->county,1,1
@@ -2090,7 +2090,7 @@ P4,573,owner,voluntary non-profit - otxer,voluntary non-profit - other,voluntary
 P4,579,city,vallex,valley,valley,provider_number->city,1,1
 P4,579,county,xhambers,chambers,chambers,provider_number->county,1,1
 P4,580,emergency_service,xes,yes,yes,provider_number->emergency_service,1,1
-P4,581,measure_code,px-5c,pn-5c,px-5c,nessuna,0,0
+P4,581,measure_code,px-5c,pn-5c,px-5c,none,0,0
 P4,588,emergency_service,xes,yes,yes,provider_number->emergency_service,1,1
 P4,589,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,591,city,vxlley,valley,valley,provider_number->city,1,1
@@ -2110,10 +2110,10 @@ P4,632,condition,pneumonxa,pneumonia,pneumonia,measure_code->condition,1,1
 P4,634,county,xee,lee,lee,provider_number->county,1,1
 P4,635,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,640,provider_number,1xx29,10029,10029,phone->provider_number,1,1
-P4,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,nessuna,0,0
+P4,640,measure_code,scip-vtx-1,scip-vte-1,scip-vtx-1,none,0,0
 P4,646,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 P4,647,state_average,alxami-7a,al_ami-7a,al_ami-7a,state+measure_code->state_average,1,1
-P4,649,measure_code,hfx1,hf-1,hfx1,nessuna,0,0
+P4,649,measure_code,hfx1,hf-1,hfx1,none,0,0
 P4,651,measure_name,heart failure patients given ace inhibitor or arb for left xentricular systolic dysfunction (lxsd),heart failure patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),heart failure patients given ace inhibitor or arb for left ventricular systolic dysfunction (lvsd),measure_code->measure_name,1,1
 P4,652,measure_name,heart faxlure patxents gxven smokxng cessatxon advxce/counselxng,heart failure patients given smoking cessation advice/counseling,heart failure patients given smoking cessation advice/counseling,measure_code->measure_name,1,1
 P4,653,address_1,209 xorth maix street,209 north main street,209 north main street,provider_number->address_1,1,1
@@ -2124,18 +2124,18 @@ P4,656,provider_number,1xx32,10032,10032,phone->provider_number,1,1
 P4,667,phone,20593xx011,2059344011,2059344011,provider_number->phone,1,1
 P4,673,county,jxffxrson,jefferson,jefferson,provider_number->county,1,1
 P4,673,measure_name,heartxattackxpatientsxgivenxpcixwithinx90xminutesxofxarrival,heart attack patients given pci within 90 minutes of arrival,heart attack patients given pci within 90 minutes of arrival,measure_code->measure_name,1,1
-P4,674,measure_code,xf-1,hf-1,xf-1,nessuna,0,0
+P4,674,measure_code,xf-1,hf-1,xf-1,none,0,0
 P4,675,emergency_service,yex,yes,yes,provider_number->emergency_service,1,1
-P4,677,measure_code,hfx4,hf-4,hfx4,nessuna,0,0
+P4,677,measure_code,hfx4,hf-4,hfx4,none,0,0
 P4,679,state_average,alxpn-3b,al_pn-3b,al_pn-3b,state+measure_code->state_average,1,1
 P4,680,zip,3x233,35233,35233,provider_number->zip,1,1
 P4,680,condition,xneumonia,pneumonia,pneumonia,measure_code->condition,1,1
 P4,686,zip,x52xx,35233,35233,provider_number->zip,1,1
 P4,690,county,jexxerson,jefferson,jefferson,provider_number->county,1,1
 P4,691,city,birminxham,birmingham,birmingham,provider_number->city,1,1
-P4,692,measure_code,amix1,ami-1,amix1,nessuna,0,0
+P4,692,measure_code,amix1,ami-1,amix1,none,0,0
 P4,693,county,elmoxe,elmore,elmore,provider_number->county,1,1
-P4,695,measure_code,amx-4,ami-4,amx-4,nessuna,0,0
+P4,695,measure_code,amx-4,ami-4,amx-4,none,0,0
 P4,696,type,acute cxre hospitxls,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,696,condition,heart attaxk,heart attack,heart attack,measure_code->condition,1,1
 P4,697,city,tallaxxee,tallassee,tallassee,provider_number->city,1,1
@@ -2154,21 +2154,21 @@ P4,713,condition,surgical infection xrevention,surgical infection prevention,sur
 P4,714,phone,33x28365x1,3342836541,3342836541,provider_number->phone,1,1
 P4,714,measure_name,surgery paxienxs needing hair removed from xhe surgical area before surgery who had hair removed using a safer mexhod (elecxric clippers or hair removal cream c nox a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),surgery patients needing hair removed from the surgical area before surgery who had hair removed using a safer method (electric clippers or hair removal cream c not a razor),measure_code->measure_name,1,1
 P4,717,condition,heartxattack,heart attack,heart attack,measure_code->condition,1,1
-P4,719,measure_code,amx-3,ami-3,amx-3,nessuna,0,0
+P4,719,measure_code,amx-3,ami-3,amx-3,none,0,0
 P4,722,provider_number,100x5,10035,10035,phone->provider_number,1,1
 P4,722,state_average,al_amx-7a,al_ami-7a,al_ami-7a,state+measure_code->state_average,1,1
 P4,723,county,cxllman,cullman,cullman,provider_number->county,1,1
 P4,725,provider_number,1xx35,10035,10035,phone->provider_number,1,1
 P4,730,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-P4,730,measure_code,px-4,pn-4,px-4,nessuna,0,0
+P4,730,measure_code,px-4,pn-4,px-4,none,0,0
 P4,731,name,cullmxn regionxl medicxl center,cullman regional medical center,cullman regional medical center,provider_number->name,1,1
 P4,731,county,cxllman,cullman,cullman,provider_number->county,1,1
 P4,734,condition,suxgical infection pxevention,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
-P4,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,nessuna,0,0
+P4,736,measure_code,scix-inf-2,scip-inf-2,scix-inf-2,none,0,0
 P4,737,address_1,1912xalabamaxhighwayx157,1912 alabama highway 157,1912 alabama highway 157,provider_number->address_1,1,1
 P4,737,city,cuxxman,cullman,cullman,provider_number->city,1,1
 P4,745,owner,prxprietary,proprietary,proprietary,provider_number->owner,1,1
-P4,750,measure_code,hx-2,hf-2,hx-2,nessuna,0,0
+P4,750,measure_code,hx-2,hf-2,hx-2,none,0,0
 P4,751,zip,3642x,36420,36420,provider_number->zip,1,1
 P4,752,phone,334xxx8466,3342228466,3342228466,provider_number->phone,1,1
 P4,753,county,coxington,covington,covington,provider_number->county,1,1
@@ -2182,7 +2182,7 @@ P4,765,state_average,al_scix-vte-1,al_scip-vte-1,al_scip-vte-1,state+measure_cod
 P4,766,name,andaluxia regional hoxpital,andalusia regional hospital,andalusia regional hospital,provider_number->name,1,1
 P4,768,address_1,301 east 1xth st,301 east 18th st,301 east 18th st,provider_number->address_1,1,1
 P4,773,city,annxston,anniston,anniston,provider_number->city,1,1
-P4,775,measure_code,xax-1,cac-1,xax-1,nessuna,0,0
+P4,775,measure_code,xax-1,cac-1,xax-1,none,0,0
 P4,778,name,huntsvxlle hospxtal,huntsville hospital,huntsville hospital,provider_number->name,1,1
 P4,780,type,acutexcarexhospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,781,provider_number,1003x,10039,10039,phone->provider_number,1,1
@@ -2192,7 +2192,7 @@ P4,785,owner,goverxmext - hospital district or authority,government - hospital d
 P4,786,county,madisxn,madison,madison,provider_number->county,1,1
 P4,786,measure_name,heaxt failuxe patients given an evaluation of left ventxiculax systolic (lvs) function,heart failure patients given an evaluation of left ventricular systolic (lvs) function,heart failure patients given an evaluation of left ventricular systolic (lvs) function,measure_code->measure_name,1,1
 P4,788,state_average,al_hf-x,al_hf-4,al_hf-4,state+measure_code->state_average,1,1
-P4,789,measure_code,pn-x,pn-2,pn-x,nessuna,0,0
+P4,789,measure_code,pn-x,pn-2,pn-x,none,0,0
 P4,790,provider_number,1xx39,10039,10039,phone->provider_number,1,1
 P4,792,state,xl,al,al,provider_number->state,1,1
 P4,794,provider_number,100x9,10039,10039,phone->provider_number,1,1
@@ -2207,8 +2207,8 @@ P4,817,measure_name,pneumonix pxtients given initixl antibiotic(s) within 6 hour
 P4,822,city,gxdsden,gadsden,gadsden,provider_number->city,1,1
 P4,825,phone,2564944xxx,2564944000,2564944000,provider_number->phone,1,1
 P4,828,state_average,xl_xmi-1,al_ami-1,al_ami-1,state+measure_code->state_average,1,1
-P4,843,measure_code,pnx6,pn-6,pnx6,nessuna,0,0
-P4,843,state_average,al_pnx6,al_pn-6,al_pnx6,nessuna,0,0
+P4,843,measure_code,pnx6,pn-6,pnx6,none,0,0
+P4,843,state_average,al_pnx6,al_pn-6,al_pnx6,none,0,0
 P4,847,owner,voluntaxy non-pxofit - pxivate,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 P4,849,type,acute caxe hospitals,acute care hospitals,acute care hospitals,provider_number->type,1,1
 P4,850,address_1,x0x0 lay dam road,1010 lay dam road,1010 lay dam road,provider_number->address_1,1,1
@@ -2218,7 +2218,7 @@ P4,856,phone,x059x16x00,2059216200,2059216200,provider_number->phone,1,1
 P4,858,address_1,1256 military street sxuth,1256 military street south,1256 military street south,provider_number->address_1,1,1
 P4,860,provider_number,1xx44,10044,10044,phone->provider_number,1,1
 P4,866,phone,20x9216200,2059216200,2059216200,provider_number->phone,1,1
-P4,866,measure_code,px-4,pn-4,px-4,nessuna,0,0
+P4,866,measure_code,px-4,pn-4,px-4,none,0,0
 P4,867,emergency_service,yxs,yes,yes,provider_number->emergency_service,1,1
 P4,869,owner,voluxtary xox-profit - private,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 P4,870,condition,surgical ixfectiox prevextiox,surgical infection prevention,surgical infection prevention,measure_code->condition,1,1
@@ -2249,7 +2249,7 @@ P4,923,name,riverview rexional medical center,riverview regional medical center,
 P4,923,state,ax,al,al,provider_number->state,1,1
 P4,924,zip,3590x,35901,35901,provider_number->zip,1,1
 P4,927,type,acuxe care hospixals,acute care hospitals,acute care hospitals,provider_number->type,1,1
-P4,931,measure_code,amix1,ami-1,amix1,nessuna,0,0
+P4,931,measure_code,amix1,ami-1,amix1,none,0,0
 P4,934,provider_number,1xx47,10047,10047,phone->provider_number,1,1
 P4,935,address_1,515 miranda sx,515 miranda st,515 miranda st,provider_number->address_1,1,1
 P4,936,address_1,515 miranxa st,515 miranda st,515 miranda st,provider_number->address_1,1,1

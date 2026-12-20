@@ -1,25 +1,23 @@
-"""P3 variante italiana (P3IT): trapianto di dominio USA -> Italia con struttura relazionale preservata.
+"""P3: domain transplant USA -> Italy with the relational structure preserved.
 
-Costruzione:
-  - stato -> macroarea ISTAT: al -> Italia settentrionale (Nord-ovest + Nord-est), ak -> Italia centrale;
-  - ogni contea -> una provincia DIVERSA della macroarea (la mappa delle contee è biiettiva);
-  - ogni città -> un comune della provincia assegnata alla sua contea, con almeno tanti CAP
-    quanti ne ha la città originale;
-  - CAP dal comune, nome dell'ospedale dal comune, telefono con il prefisso del capoluogo di provincia;
-  - proprietari, condizioni e misure cliniche abbinati per significato.
-Rumore: N_prop senza sovrapposizioni (vedi la funzione nprop).
+Construction:
+  - state -> ISTAT macro-area: al -> northern Italy (Nord-ovest + Nord-est), ak -> central Italy;
+  - each county -> a DIFFERENT province of the macro-area (the county map is bijective);
+  - each city -> a municipality of its county's province, with at least as many ZIP codes as the city;
+  - ZIP and hospital name from the municipality, phone with the provincial capital's area code;
+  - owners, conditions and clinical measures matched by meaning.
+Noise: non-overlapping N_prop (see nprop).
 
-Usa solo la libreria standard di Python. Lanciare dalla cartella code/:
-    python baseline/p3it_gen.py
-Input:  db/clean.csv, db/dirty.csv, baseline/comuni_cap_map.csv (ISTAT, comuni con CAP)
-Output: db/p3it_clean.csv, db/p3it_dirty.csv, baseline/p3it_geo_map.csv
-Tutti i valori sono ASCII minuscoli (accenti traslitterati, apostrofi sostituiti da spazi),
-come nel dataset originale."""
+Standard library only. Run from code/:
+    python baseline/p3_gen.py
+Input:  databases/clean.csv, databases/dirty.csv, baseline/istat_municipalities_zip.csv (ISTAT municipalities with ZIP)
+Output: databases/p3_clean.csv, databases/p3_dirty.csv, baseline/p3_geo_map.csv
+All values are lowercase ASCII (accents transliterated, apostrophes replaced by spaces), as in the original."""
 import csv
 import unicodedata
 
-HERE = "./baseline/"  # path relativi alla directory code (lanciare gli script da code/)
-D = "./db/"           # i CSV stanno in code/db/
+HERE = "./baseline/"  # paths relative to code/
+D = "./databases/"
 OUT = D
 
 CLEAN_TO_DIRTY = {
@@ -35,14 +33,14 @@ FD_COLS = ["ProviderNumber", "HospitalName", "Address1", "City", "State", "ZipCo
            "PhoneNumber", "HospitalType", "HospitalOwner", "EmergencyService", "Condition",
            "MeasureCode", "MeasureName"]
 
-# Stato originale -> macroarea ISTAT (colonna ripartizione_geografica) e valore nel dataset P3IT.
-# L'Alabama ha 31 contee: serve un'area con almeno 31 province (il Nord ne ha 47).
+# Original state -> ISTAT macro-area (column ripartizione_geografica) and value in the P3 dataset.
+# Alabama has 31 counties: it needs an area with at least 31 provinces (the North has 47).
 STATE_AREA = {"al": ("Nord-ovest", "Nord-est"), "ak": ("Centro",)}
 STATE_NEW = {"al": "nord", "ak": "centro"}
 
-# Provincia (sigla ISTAT) -> nome nel dataset e prefisso telefonico del capoluogo.
-# Per le province con due capoluoghi (FC, MS, PU) il secondo capoluogo ha il proprio prefisso (PREFIX_COMUNE).
-PROVINCE = {
+# Province (ISTAT code) -> name in the dataset and area code of its capital.
+# Provinces with two capitals (FC, MS, PU): the second capital has its own area code (MUNICIPALITY_PREFIX).
+PROVINCES = {
     "AL": ("alessandria", "0131"), "AN": ("ancona", "071"), "AO": ("aosta", "0165"),
     "AP": ("ascoli piceno", "0736"), "AR": ("arezzo", "0575"), "AT": ("asti", "0141"),
     "BG": ("bergamo", "035"), "BI": ("biella", "015"), "BL": ("belluno", "0437"),
@@ -68,12 +66,12 @@ PROVINCE = {
     "VI": ("vicenza", "0444"), "VR": ("verona", "045"), "VT": ("viterbo", "0761"),
 }
 
-PREFIX_COMUNE = {"cesena": "0547", "urbino": "0722"}
+MUNICIPALITY_PREFIX = {"cesena": "0547", "urbino": "0722"}
 
 
-def prefix_of(comune):
-    """Prefisso telefonico usato per un comune: quello del suo capoluogo di provincia."""
-    return PREFIX_COMUNE.get(comune["den"], PROVINCE[comune["sigla"]][1])
+def prefix_of(municipality):
+    """Area code used for a municipality: that of its provincial capital."""
+    return MUNICIPALITY_PREFIX.get(municipality["den"], PROVINCES[municipality["sigla"]][1])
 
 
 STREETS = ["garibaldi", "mazzini", "cavour", "dante alighieri", "verdi", "roma", "milano",
@@ -83,7 +81,7 @@ STREETS = ["garibaldi", "mazzini", "cavour", "dante alighieri", "verdi", "roma",
     "canova", "rossini", "bellini", "donizetti", "puccini", "vivaldi", "corelli", "toscanini",
     "de gasperi", "einaudi", "turati", "gobetti", "amendola", "calamandrei", "parri", "pertini"]
 
-# Corrispondenze per significato (non per posizione)
+# Matched by meaning (not by position)
 OWNER_MAP = {
     "government - federal": "fondazione irccs di diritto pubblico",
     "government - hospital district or authority": "azienda socio sanitaria territoriale - asst",
@@ -104,7 +102,7 @@ COND_MAP = {
 TYPE_MAP = {"acute care hospitals": "presidi ospedalieri per acuti"}
 EMG_MAP = {"yes": "si", "no": "no"}
 
-MEASURES_ITALIANE = [
+ITALIAN_MEASURES = [
     ("ima-1", "pazienti con infarto miocardico acuto a cui e stata somministrata aspirina all arrivo in pronto soccorso"),
     ("ima-2", "pazienti con infarto miocardico acuto a cui e stata prescritta aspirina alla dimissione ospedaliera"),
     ("ima-3", "pazienti con infarto miocardico e disfunzione ventricolare sinistra trattati con ace-inibitore o sartano"),
@@ -134,7 +132,7 @@ MEASURES_ITALIANE = [
     ("pic-vte-1", "pazienti chirurgici per i quali il medico ha prescritto trattamenti per prevenire la formazione di coaguli dopo determinati interventi"),
     ("pic-vte-2", "pazienti chirurgici sottoposti a profilassi del tromboembolismo venoso entro 24 ore dall intervento"),
 ]
-# Corrispondenza per significato clinico: codice originale -> codice italiano
+# Matched by clinical meaning: original code -> Italian code
 MEASURE_MAP = {
     "ami-1": "ima-1", "ami-2": "ima-2", "ami-3": "ima-3", "ami-4": "ima-4", "ami-5": "ima-5",
     "ami-7a": "ima-7a", "ami-8a": "ima-8a",
@@ -146,11 +144,11 @@ MEASURE_MAP = {
     "scip-vte-1": "pic-vte-1", "scip-vte-2": "pic-vte-2",
 }
 
-# Simboli di rumore, nell'ordine in cui vengono provati (come in P1)
+# Noise symbols, in the order they are tried (as in P1)
 MARKERS = ["x", "q", "z", "j", "k", "w", "v"]
 
 
-# ---------- funzioni di supporto ----------
+# ---------- helpers ----------
 def read_csv(path, sep=",", encoding="utf-8"):
     with open(path, newline="", encoding=encoding) as f:
         r = csv.DictReader(f, delimiter=sep)
@@ -167,7 +165,7 @@ def write_csv(path, cols, rows):
 
 
 def ascii_name(s):
-    """Nome leggibile in ASCII minuscolo: accenti tolti, apostrofi e trattini sostituiti da spazi."""
+    """Readable lowercase ASCII name: accents removed, apostrophes and hyphens replaced by spaces."""
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     s = s.lower().replace("'", " ").replace("-", " ")
     return " ".join(s.split())
@@ -184,9 +182,9 @@ def lev(a, b):
 
 
 def edit_script(a, b):
-    """Sequenza ottima di operazioni da a a b (ricostruzione all'indietro di Wagner e Fischer).
-    Restituisce coppie (op, i) con op in C (copia), S (sostituzione), D (cancellazione), I (inserimento);
-    i è la posizione in a a cui l'operazione si riferisce (per I, la posizione davanti a cui si inserisce)."""
+    """Optimal edit operations from a to b (Wagner-Fischer backtrace).
+    Returns (op, i) pairs, op in C (copy), S (substitute), D (delete), I (insert); i is the position in a
+    the operation refers to (for I, the position before which the character is inserted)."""
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(n + 1):
@@ -211,19 +209,18 @@ def edit_script(a, b):
 
 
 def nprop(orig_clean, orig_dirty, new_clean):
-    """Operatore N_prop senza sovrapposizioni.
-    Ogni operazione di edit che trasforma il pulito originale nello sporco originale viene proiettata
-    in proporzione sulla nuova stringa pulita; se la posizione è già occupata da un'altra operazione,
-    si usa la posizione libera più vicina. In ogni posizione si scrive un simbolo di rumore: il primo di
-    MARKERS che è diverso da tutti i caratteri sostituiti e per cui la distanza di Levenshtein tra nuovo
-    sporco e nuovo pulito è uguale a quella originale. Se nessun simbolo la preserva, lo script si ferma."""
+    """Non-overlapping N_prop operator.
+    Each edit operation turning the original clean value into the original dirty one is projected
+    proportionally onto the new clean string; if that position is taken, the nearest free one is used.
+    Each position gets a noise symbol: the first in MARKERS that differs from every replaced character and
+    keeps the new Levenshtein distance equal to the original. If none does, stop."""
     if orig_clean == orig_dirty:
         return new_clean
     target = lev(orig_clean, orig_dirty)
     ops = [(op, i) for op, i in edit_script(orig_clean, orig_dirty) if op != "C"]
     assert len(ops) == target
     n0, n1 = len(orig_clean), len(new_clean)
-    assert target <= n1, ("valore troppo corto per preservare la distanza", orig_clean, new_clean)
+    assert target <= n1, ("value too short to preserve the distance", orig_clean, new_clean)
     used, positions = set(), []
     for _, i in ops:
         i = min(i, n0 - 1)
@@ -244,7 +241,7 @@ def nprop(orig_clean, orig_dirty, new_clean):
         cand = "".join(chars)
         if lev(cand, new_clean) == target:
             return cand
-    raise AssertionError(("distanza di edit non preservabile", orig_clean, orig_dirty, new_clean))
+    raise AssertionError(("edit distance cannot be preserved", orig_clean, orig_dirty, new_clean))
 
 
 def functional(rows, x, y):
@@ -259,7 +256,7 @@ def distinct(rows, col):
     return len({r[col] for r in rows})
 
 
-# ---------- caricamento ----------
+# ---------- loading ----------
 clean_cols, clean = read_csv(D + "clean.csv")
 dirty_cols, dirty_rows = read_csv(D + "dirty.csv")
 by_idx = {r["index"]: r for r in dirty_rows}
@@ -270,24 +267,24 @@ assert {r["State"] for r in clean} == set(STATE_AREA), {r["State"] for r in clea
 FD_ORIG = [("City", "State"), ("ZipCode", "City"), ("City", "CountyName"), ("CountyName", "State"),
            ("ProviderNumber", "City"), ("ProviderNumber", "HospitalName"), ("PhoneNumber", "City")]
 checks = {f"{x}->{y}": functional(clean, x, y) for x, y in FD_ORIG}
-print("FD nel dataset originale:", checks)
-assert all(checks.values()), "dipendenze originali non funzionali: lo script si ferma"
+print("FDs in the original dataset:", checks)
+assert all(checks.values()), "original dependencies do not hold: stopping"
 
-# ---------- tabella comuni (ISTAT + CAP) ----------
-_, cap = read_csv(HERE + "comuni_cap_map.csv", sep=";")
+# ---------- municipality table (ISTAT + ZIP) ----------
+_, istat = read_csv(HERE + "istat_municipalities_zip.csv", sep=";")
 groups = {}
-for r in cap:
+for r in istat:
     g = groups.setdefault(r["codice_istat"], {
         "code": r["codice_istat"], "den": ascii_name(r["denominazione_ita"]), "sigla": r["sigla_provincia"],
         "area": r["ripartizione_geografica"], "capoluogo": r["flag_capoluogo"] == "SI", "caps": set()})
     g["caps"].add(r["cap"])
-comuni = [dict(g, caps=sorted(g["caps"])) for _, g in sorted(groups.items())]
+municipalities = [dict(g, caps=sorted(g["caps"])) for _, g in sorted(groups.items())]
 
 
-# ---------- contea -> provincia, città -> comune ----------
+# ---------- county -> province, city -> municipality ----------
 def assign(state, pool):
-    """Assegna a ogni contea dello stato una provincia diversa e a ogni sua città un comune di quella
-    provincia (capoluogo per primo, poi i comuni con più CAP), con abbastanza CAP e nomi univoci."""
+    """Give each county of the state a different province and each of its cities a municipality of that
+    province (capital first, then those with more ZIP codes), with enough ZIP codes and unique names."""
     rows = [r for r in clean if r["State"] == state]
     counties = sorted({r["CountyName"] for r in rows})
     cities_of = {c: sorted({r["City"] for r in rows if r["CountyName"] == c}) for c in counties}
@@ -334,10 +331,10 @@ def assign(state, pool):
 county_map, city_map = {}, {}
 used_prov, used_com, used_names, used_caps = set(), set(), set(), set()
 for st, areas in STATE_AREA.items():
-    assign(st, [c for c in comuni if c["area"] in areas and c["sigla"] in PROVINCE])
-assert len(set(county_map.values())) == len(county_map), "province non distinte"
+    assign(st, [c for c in municipalities if c["area"] in areas and c["sigla"] in PROVINCES])
+assert len(set(county_map.values())) == len(county_map), "provinces not distinct"
 
-# ---------- CAP: ogni CAP originale -> CAP del comune ----------
+# ---------- ZIP: each original ZIP -> a ZIP of the municipality ----------
 zip_map = {}
 for (st, ct), c in city_map.items():
     zips = sorted({r["ZipCode"] for r in clean if r["State"] == st and r["City"] == ct})
@@ -345,25 +342,25 @@ for (st, ct), c in city_map.items():
     for z, cp in zip(zips, c["caps"]):
         assert z not in zip_map
         zip_map[z] = cp
-assert len(set(zip_map.values())) == len(zip_map), "CAP non univoci"
+assert len(set(zip_map.values())) == len(zip_map), "ZIP codes not unique"
 
-# ---------- ospedale: nome dal comune; indirizzo per valore ----------
+# ---------- hospital: name from municipality; address per value ----------
 prov_info = {}
 for r in clean:
     prov_info.setdefault(r["ProviderNumber"], (r["State"], r["City"]))
-by_comune = {}
+by_municipality = {}
 for p, (s, ct) in prov_info.items():
-    by_comune.setdefault(city_map[(s, ct)]["den"], []).append(p)
+    by_municipality.setdefault(city_map[(s, ct)]["den"], []).append(p)
 name_map = {}
-for comune in sorted(by_comune):
-    provs = sorted(by_comune[comune])
+for mun in sorted(by_municipality):
+    provs = sorted(by_municipality[mun])
     for k, p in enumerate(provs, 1):
-        name_map[p] = f"presidio ospedaliero {comune}" + ("" if len(provs) == 1 else f" {k}")
+        name_map[p] = f"presidio ospedaliero {mun}" + ("" if len(provs) == 1 else f" {k}")
 addr_map = {}
 for i, a in enumerate(sorted({r["Address1"] for r in clean})):
     addr_map[a] = a if a == "empty" else f"via {STREETS[i % len(STREETS)]} {1 + i // len(STREETS)}"
 
-# ---------- codici, telefoni, misure ----------
+# ---------- codes, phones, measures ----------
 prov_map = {v: f"{30101 + i:05d}" for i, v in enumerate(sorted({r["ProviderNumber"] for r in clean}))}
 phone_map, counter = {}, {}
 for r in clean:
@@ -373,15 +370,15 @@ for r in clean:
     counter[p] = counter.get(p, 0) + 1
     phone_map[r["PhoneNumber"]] = p + f"{counter[p]:0{10 - len(p)}d}"
 assert all(len(v) == 10 for v in phone_map.values())
-assert len(set(phone_map.values())) == len(phone_map), "telefoni non univoci"
+assert len(set(phone_map.values())) == len(phone_map), "phone numbers not unique"
 
 for mp, col in [(OWNER_MAP, "HospitalOwner"), (COND_MAP, "Condition"), (TYPE_MAP, "HospitalType"),
                 (EMG_MAP, "EmergencyService")]:
-    assert set(mp) == {r[col] for r in clean}, ("valori originali non coperti", col)
-    assert len(set(mp.values())) == len(mp), ("mappa non iniettiva", col)
-IT_NAME = dict(MEASURES_ITALIANE)
-assert set(MEASURE_MAP) == {r["MeasureCode"] for r in clean}, "codici originali non coperti"
-assert set(MEASURE_MAP.values()) == set(IT_NAME), "codici italiani mancanti o non usati"
+    assert set(mp) == {r[col] for r in clean}, ("original values not covered", col)
+    assert len(set(mp.values())) == len(mp), ("map not injective", col)
+IT_NAME = dict(ITALIAN_MEASURES)
+assert set(MEASURE_MAP) == {r["MeasureCode"] for r in clean}, "original codes not covered"
+assert set(MEASURE_MAP.values()) == set(IT_NAME), "Italian codes missing or unused"
 mcode_map, mname_map = {}, {}
 for mc in sorted(MEASURE_MAP):
     orig_mname = next(r["MeasureName"] for r in clean if r["MeasureCode"] == mc)
@@ -389,7 +386,7 @@ for mc in sorted(MEASURE_MAP):
     mname_map[orig_mname] = IT_NAME[MEASURE_MAP[mc]]
 assert len(set(mcode_map.values())) == len(mcode_map)
 
-# ---------- costruzione ----------
+# ---------- build ----------
 new_clean = [dict(r) for r in clean]
 new_dirty = [dict(r) for r in dirty]
 for i in range(n):
@@ -397,7 +394,7 @@ for i in range(n):
     com = city_map[(c["State"], c["City"])]
     nc["State"] = STATE_NEW[c["State"]]
     nc["City"] = com["den"]
-    nc["CountyName"] = PROVINCE[county_map[(c["State"], c["CountyName"])]][0]
+    nc["CountyName"] = PROVINCES[county_map[(c["State"], c["CountyName"])]][0]
     nc["ZipCode"] = zip_map[c["ZipCode"]]
     nc["HospitalName"] = name_map[c["ProviderNumber"]]
     nc["Address1"] = addr_map[c["Address1"]]
@@ -418,33 +415,33 @@ for i in range(n):
         dc = CLEAN_TO_DIRTY[cc]
         new_dirty[i][dc] = nprop(clean[i][cc], dirty[i][dc], new_clean[i][cc])
 
-# ---------- verifiche ----------
+# ---------- checks ----------
 out = new_clean
 fd_new = {f"{x}->{y}": functional(out, x, y) for x, y in FD_ORIG}
-print("\nFD nel dataset P3IT:", fd_new)
-assert all(fd_new.values()), "FD rotte nel dataset P3IT"
-# tutte le dipendenze tra coppie di attributi valide nell'originale devono valere anche in P3IT
+print("\nFDs in the P3 dataset:", fd_new)
+assert all(fd_new.values()), "FDs broken in the P3 dataset"
+# every pairwise dependency that holds in the original must hold in P3
 lost = [f"{a}->{b}" for a in FD_COLS for b in FD_COLS
         if a != b and functional(clean, a, b) and not functional(out, a, b)]
-print("dipendenze tra coppie perse:", lost)
+print("lost pairwise dependencies:", lost)
 assert not lost
 for col in FD_COLS + ["Sample", "Stateavg"]:
     pairs = {(clean[i][col], out[i][col]) for i in range(n)}
-    assert len({a for a, _ in pairs}) == len({b for _, b in pairs}) == len(pairs), ("mappa non biiettiva", col)
-assert all(v.isascii() for r in out for v in r.values()), "valori non ASCII nel clean"
+    assert len({a for a, _ in pairs}) == len({b for _, b in pairs}) == len(pairs), ("map not bijective", col)
+assert all(v.isascii() for r in out for v in r.values()), "non-ASCII values in clean"
 bad_phone = [i for i in range(n) if not out[i]["PhoneNumber"].startswith(
     prefix_of(city_map[(clean[i]["State"], clean[i]["City"])]))]
-print("telefoni con prefisso diverso dalla provincia:", len(bad_phone))
+print("phones with an area code not matching the province:", len(bad_phone))
 assert not bad_phone
-table = {(ascii_name(r["denominazione_ita"]), r["cap"], r["sigla_provincia"], r["ripartizione_geografica"]) for r in cap}
+table = {(ascii_name(r["denominazione_ita"]), r["cap"], r["sigla_provincia"], r["ripartizione_geografica"]) for r in istat}
 bad = []
 for i in range(n):
     com = city_map[(clean[i]["State"], clean[i]["City"])]
     if (out[i]["City"], out[i]["ZipCode"], com["sigla"], com["area"]) not in table:
         bad.append(i)
-    if PROVINCE[com["sigla"]][0] != out[i]["CountyName"] or com["area"] not in STATE_AREA[clean[i]["State"]]:
+    if PROVINCES[com["sigla"]][0] != out[i]["CountyName"] or com["area"] not in STATE_AREA[clean[i]["State"]]:
         bad.append(i)
-print("righe con comune/CAP/provincia/macroarea non coerenti:", len(bad))
+print("rows with inconsistent municipality/ZIP/province/macro-area:", len(bad))
 assert not bad
 
 inv = {v: k for k, v in CLEAN_TO_DIRTY.items()}
@@ -454,30 +451,30 @@ for i in range(n):
         cc = inv[dc]
         o = dirty[i][dc] != clean[i][cc]
         m = new_dirty[i][dc] != new_clean[i][cc]
-        assert o == m, ("maschera degli errori diversa", i, dc)
+        assert o == m, ("error mask differs", i, dc)
         if o:
             corrupted += 1
             exact += int(lev(dirty[i][dc], clean[i][cc]) == lev(new_dirty[i][dc], new_clean[i][cc]))
-assert exact == corrupted, ("distanza di edit", exact, corrupted)
+assert exact == corrupted, ("edit distance", exact, corrupted)
 for col in ["State", "City", "ZipCode", "CountyName", "HospitalName", "Address1", "ProviderNumber"]:
-    print(f"valori distinti {col}: originale={distinct(clean, col)} P3IT={distinct(out, col)}")
-print(f"[P3IT] celle corrotte {corrupted}; distanza di edit esatta {exact}/{corrupted}")
+    print(f"distinct {col}: original={distinct(clean, col)} P3={distinct(out, col)}")
+print(f"[P3] corrupted cells {corrupted}; exact edit distance {exact}/{corrupted}")
 
-# ---------- salvataggio ----------
-write_csv(OUT + "p3it_clean.csv", clean_cols, new_clean)
-write_csv(OUT + "p3it_dirty.csv", dirty_cols, new_dirty)
-mappa_cols = ["stato_originale", "contea_originale", "citta_originale", "stato_p3it", "provincia_p3it",
-              "sigla_provincia", "comune_p3it", "codice_istat", "macroarea", "cap", "prefisso"]
-mappa = []
+# ---------- save ----------
+write_csv(OUT + "p3_clean.csv", clean_cols, new_clean)
+write_csv(OUT + "p3_dirty.csv", dirty_cols, new_dirty)
+map_cols = ["original_state", "original_county", "original_city", "p3_state", "p3_province",
+            "province_code", "p3_municipality", "istat_code", "macro_area", "zip", "area_code"]
+geo_map = []
 for (st, ct), c in city_map.items():
     county = next(r["CountyName"] for r in clean if r["State"] == st and r["City"] == ct)
-    mappa.append({"stato_originale": st, "contea_originale": county, "citta_originale": ct,
-                  "stato_p3it": STATE_NEW[st], "provincia_p3it": PROVINCE[c["sigla"]][0], "sigla_provincia": c["sigla"],
-                  "comune_p3it": c["den"], "codice_istat": c["code"], "macroarea": c["area"],
-                  "cap": " ".join(c["caps"]), "prefisso": prefix_of(c)})
-mappa.sort(key=lambda m: (m["stato_originale"], m["contea_originale"], m["citta_originale"]))
-write_csv(HERE + "p3it_geo_map.csv", mappa_cols, mappa)
-print("\nMappa città:")
-for m in mappa:
-    print("  " + " | ".join(m[k] for k in mappa_cols if k != "cap"))
-print("\nSalvati:", OUT + "p3it_clean.csv", OUT + "p3it_dirty.csv", HERE + "p3it_geo_map.csv")
+    geo_map.append({"original_state": st, "original_county": county, "original_city": ct,
+                    "p3_state": STATE_NEW[st], "p3_province": PROVINCES[c["sigla"]][0], "province_code": c["sigla"],
+                    "p3_municipality": c["den"], "istat_code": c["code"], "macro_area": c["area"],
+                    "zip": " ".join(c["caps"]), "area_code": prefix_of(c)})
+geo_map.sort(key=lambda m: (m["original_state"], m["original_county"], m["original_city"]))
+write_csv(HERE + "p3_geo_map.csv", map_cols, geo_map)
+print("\nCity map:")
+for m in geo_map:
+    print("  " + " | ".join(m[k] for k in map_cols if k != "zip"))
+print("\nSaved:", OUT + "p3_clean.csv", OUT + "p3_dirty.csv", HERE + "p3_geo_map.csv")

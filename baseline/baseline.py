@@ -1,10 +1,11 @@
-"""Baseline deterministica: valore più frequente tra le righe che condividono la chiave
-di una dipendenza funzionale. Usa solo il dirty (nessuna ground truth nella predizione)."""
+"""Deterministic baseline: most frequent value among the rows sharing the key of a functional
+dependency. Uses only the dirty table (no ground truth in the prediction).
+Run from code/: python baseline/baseline.py"""
 import pandas as pd
 from collections import Counter, defaultdict
 
-HERE = "./baseline/"  # path relativi alla directory code (lanciare gli script da code/)
-D = "./db/"  # i CSV stanno in code/db/
+HERE = "./baseline/"  # paths relative to code/
+D = "./databases/"
 
 CLEAN_TO_DIRTY = {
     "ProviderNumber": "provider_number", "HospitalName": "name", "Address1": "address_1",
@@ -25,7 +26,7 @@ FD_COLS = ["provider_number", "name", "address_1", "city", "state", "zip", "coun
            "type", "owner", "emergency_service", "condition", "measure_code", "measure_name",
            "state_average"]
 
-# (chiave, colonna determinata), in ordine di priorità per ciascuna colonna da riparare
+# (key, determined column), in priority order for each column to repair
 RULES = [(("provider_number",), t) for t in ["name", "address_1", "city", "state", "zip",
           "county", "phone", "type", "owner", "emergency_service"]]
 RULES += [(("phone",), "provider_number"), (("phone",), "zip"),
@@ -66,8 +67,8 @@ def run(name, dirty_f, clean_f):
         row = dirty.iloc[i]
         for t in FD_COLS:
             if row[t] == clean.at[i, t]:
-                continue  # solo celle realmente sporche
-            pred, rule = row[t], "nessuna"
+                continue  # dirty cells only
+            pred, rule = row[t], "none"
             for lhs, rhs in RULES:
                 if rhs != t:
                     continue
@@ -78,7 +79,7 @@ def run(name, dirty_f, clean_f):
                 if not cnt:
                     continue
                 cnt = Counter({k: v for k, v in cnt.items() if v > 0})
-                cnt[row[t]] -= 1  # escludo la cella stessa
+                cnt[row[t]] -= 1  # exclude the cell itself
                 cnt = Counter({k: v for k, v in cnt.items() if v > 0 and k not in MISSING})
                 if not cnt:
                     continue
@@ -95,27 +96,27 @@ sets = {
     "original": (D + "dirty.csv", D + "clean.csv"),
     "P1": (D + "p1_dirty.csv", D + "p1_clean.csv"),
     "P2": (D + "p2_dirty.csv", D + "p2_clean.csv"),
-    "P3": (D + "p3it_dirty.csv", D + "p3it_clean.csv"),   # P3 = trapianto nel dominio italiano
+    "P3": (D + "p3_dirty.csv", D + "p3_clean.csv"),   # P3 = transplant to the Italian domain
     "P4": (D + "p4_dirty.csv", D + "p4_clean.csv"),
 }
 all_res = pd.concat([run(k, *v) for k, v in sets.items()], ignore_index=True)
 all_res.to_csv(HERE + "baseline_results.csv", index=False)
 
-print("== Riepilogo per dataset ==")
+print("== Summary per dataset ==")
 for k, g in all_res.groupby("dataset", sort=False):
-    cov = (g["rule"] != "nessuna").mean() * 100
+    cov = (g["rule"] != "none").mean() * 100
     acc = g["correct"].mean() * 100
     ch = g[g["changed"] == 1]
     prec = ch["correct"].mean() * 100 if len(ch) else float("nan")
-    print(f"{k:9s} celle sporche={len(g):4d}  copertura={cov:6.2f}%  accuratezza={acc:6.2f}%  "
-          f"precisione sulle modificate={prec:6.2f}% (n={len(ch)})")
+    print(f"{k:9s} dirty cells={len(g):4d}  coverage={cov:6.2f}%  accuracy={acc:6.2f}%  "
+          f"precision on changed={prec:6.2f}% (n={len(ch)})")
 
-print("\n== Invarianza: confronto con l'originale (stessa cella, stessa regola, stesso esito) ==")
+print("\n== Invariance vs original (same cell, same rule, same outcome) ==")
 base = all_res[all_res.dataset == "original"].set_index(["index", "col"])
 for k in ["P1", "P2", "P3", "P4"]:
     g = all_res[all_res.dataset == k].set_index(["index", "col"])
     common = base.index.intersection(g.index)
     same_rule = (base.loc[common, "rule"] == g.loc[common, "rule"]).mean() * 100
     same_ok = (base.loc[common, "correct"] == g.loc[common, "correct"]).mean() * 100
-    print(f"{k}: celle in comune={len(common)}, stessa regola={same_rule:.2f}%, stesso esito={same_ok:.2f}%, "
-          f"solo nell'originale={len(base.index.difference(g.index))}, solo in {k}={len(g.index.difference(base.index))}")
+    print(f"{k}: common cells={len(common)}, same rule={same_rule:.2f}%, same outcome={same_ok:.2f}%, "
+          f"only in original={len(base.index.difference(g.index))}, only in {k}={len(g.index.difference(base.index))}")

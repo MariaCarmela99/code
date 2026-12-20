@@ -1,4 +1,4 @@
-stato_originale,contea_originale,citta_originale,stato_p3it,provincia_p3it,sigla_provincia,comune_p3it,codice_istat,macroarea,cap,prefisso
+original_state,original_county,original_city,p3_state,p3_province,province_code,p3_municipality,istat_code,macro_area,zip,area_code
 ak,anchorage,anchorage,centro,ancona,AN,ancona,042002,Centro,60121 60122 60123 60124 60125 60126 60127 60128 60129 60131,071
 ak,bethel,bethel,centro,massa carrara,MS,carrara,045003,Centro,54033,0585
 al,autauga,prattville,nord,cremona,CR,cremona,019036,Nord-ovest,26100,0372

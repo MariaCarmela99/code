@@ -1,14 +1,12 @@
-import os
+"""P1: values replaced by synthetic strings of the same shape; errors transferred via edit operations.
+Run from code/: python baseline/p1_gen.py"""
 import random
 import pandas as pd
 
-# Input originali e cartella di output della versione 2
-# I CSV originali stanno in code/db/ (lanciare lo script dalla directory code)
-HERE = "./baseline/"  # path relativi alla directory code (lanciare gli script da code/)
-D = "./db/"  # i CSV stanno in code/db/
-OUT = D  # anche i dataset perturbati stanno in code/db/
+D = "./databases/"   # paths relative to code/ (run the script from there)
+OUT = D      # perturbed datasets are written to databases/ too
 
-# Corrispondenza colonne clean (CamelCase) -> colonne dirty (minuscole)
+# Clean (CamelCase) -> dirty (lowercase) column names
 CLEAN_TO_DIRTY = {
     "index": "index", "ProviderNumber": "provider_number", "HospitalName": "name",
     "Address1": "address_1", "Address2": "address_2", "Address3": "address_3",
@@ -19,25 +17,24 @@ CLEAN_TO_DIRTY = {
     "Score": "score", "Sample": "sample", "Stateavg": "state_average",
 }
 
-# Colonne sostituite con valori sintetici. Rispetto alla v1 è inclusa EmergencyService.
+# Columns replaced with synthetic values
 PERTURB = ["ProviderNumber", "HospitalName", "Address1", "Address2", "Address3", "City", "State",
            "ZipCode", "CountyName", "PhoneNumber", "HospitalType", "HospitalOwner",
            "EmergencyService", "Condition", "MeasureCode", "MeasureName"]
 
-# Dipendenze funzionali che devono valere sia sul clean originale sia su quello perturbato
+# Functional dependencies that must hold on both the original and the perturbed clean table
 FD_CHECK = [("ProviderNumber", "HospitalName"), ("ProviderNumber", "City"), ("ZipCode", "City"),
             ("City", "State"), ("City", "CountyName"), ("MeasureCode", "MeasureName"),
             ("MeasureCode", "Condition")]
 
-# Carattere marcatore per sostituzioni e inserimenti nel dirty: si usa il primo compatibile
+# Marker for substitutions and insertions in the dirty table: the first compatible one is used
 MARKERS = ["x", "q", "z", "j", "k", "w", "v"]
 VOW = "aeiou"
 CONS = "bcdfghjklmnpqrstvwyz"
 
 
-# Sostituisce ogni lettera con una lettera della stessa classe (vocale o consonante),
-# ogni cifra con una cifra, e lascia invariati spazi e punteggiatura.
-# Così la lunghezza del valore non cambia e la struttura resta riconoscibile.
+# Replace each letter with one of the same class (vowel/consonant) and each digit with a digit;
+# spaces and punctuation stay. Length and shape of the value are preserved.
 def synth(value, rng):
     out = []
     for ch in value:
@@ -51,10 +48,9 @@ def synth(value, rng):
     return "".join(out)
 
 
-# Costruisce la mappa valore reale -> valore sintetico per una colonna.
-# Il seme dipende da colonna, valore e tentativo, quindi il risultato è deterministico.
-# Ogni sintetico è diverso dall'originale, non è già assegnato a un altro valore e non
-# coincide con un valore reale della stessa colonna. "" ed "empty" restano invariati.
+# Real value -> synthetic value map for one column. The seed depends on column, value and attempt,
+# so the result is deterministic. Each synthetic value differs from the original, is not assigned to
+# another value and is not a real value of the same column. "" and "empty" are kept.
 def build_map(values, col):
     originals = set(values)
     mapping = {"": "", "empty": "empty"}
@@ -62,8 +58,8 @@ def build_map(values, col):
     for v in sorted(originals):
         if v in mapping:
             continue
-        # Un valore senza lettere né cifre non si può sostituire: lo script si ferma
-        assert any(ch.isalnum() for ch in v), ("valore senza caratteri sostituibili", col, v)
+        # A value with no letters or digits cannot be replaced: stop
+        assert any(ch.isalnum() for ch in v), ("value with no replaceable characters", col, v)
         k = 0
         while True:
             cand = synth(v, random.Random(f"{col}|{v}|{k}"))
@@ -76,7 +72,7 @@ def build_map(values, col):
     return mapping
 
 
-# Distanza di Levenshtein tra due stringhe
+# Levenshtein distance
 def lev(a, b):
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -87,9 +83,8 @@ def lev(a, b):
     return prev[-1]
 
 
-# Allineamento ottimo tra a (clean) e b (dirty), come sequenza di operazioni:
-# ("M", i) carattere uguale, ("S", i) sostituzione del carattere i di a,
-# ("D", i) carattere i di a cancellato, ("I", None) carattere inserito in b.
+# Optimal alignment of a (clean) and b (dirty) as a sequence of operations:
+# ("M", i) match, ("S", i) substitution of a[i], ("D", i) deletion of a[i], ("I", None) insertion in b.
 def edit_ops(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
@@ -114,10 +109,9 @@ def edit_ops(a, b):
     return ops[::-1]
 
 
-# Riporta sul valore sintetico le stesse operazioni che separano il clean dallo sporco originale:
-# i caratteri uguali restano quelli sintetici, le sostituzioni e gli inserimenti usano un marcatore,
-# le cancellazioni non producono output. Il marcatore è scelto in modo che la distanza di Levenshtein
-# tra sporco e pulito sintetici sia uguale a quella originale; se nessuno la preserva, lo script si ferma.
+# Apply to the synthetic value the same operations that turn the original clean value into the dirty one:
+# matches keep the synthetic character, substitutions and insertions use a marker, deletions emit nothing.
+# The marker is chosen so that the synthetic Levenshtein distance equals the original; otherwise stop.
 def corrupt_like(orig_clean, orig_dirty, new_clean):
     if orig_clean == orig_dirty:
         return new_clean
@@ -140,16 +134,16 @@ def corrupt_like(orig_clean, orig_dirty, new_clean):
         cand = "".join(out)
         if cand != new_clean and lev(cand, new_clean) == target:
             return cand
-    raise AssertionError(("distanza di edit non preservabile", orig_clean, orig_dirty))
+    raise AssertionError(("edit distance cannot be preserved", orig_clean, orig_dirty))
 
 
-# True se in df la colonna lhs determina rhs (ogni valore di lhs ha un solo valore di rhs)
+# True if in df lhs determines rhs (each lhs value has a single rhs value)
 def functional(df, lhs, rhs):
     return bool((df.groupby(lhs)[rhs].nunique() == 1).all())
 
 
 def main():
-    # Caricamento: clean e dirty originali, senza spazi, dirty allineato al clean per 'index'
+    # Load original clean and dirty, stripped, dirty aligned to clean by 'index'
     clean = pd.read_csv(D + "clean.csv", dtype=str, keep_default_na=False)
     clean = clean.apply(lambda s: s.str.strip()).reset_index(drop=True)
     dirty = pd.read_csv(D + "dirty.csv", dtype=str, keep_default_na=False)
@@ -157,24 +151,24 @@ def main():
     dirty = dirty.set_index("index", drop=False).loc[clean["index"]].reset_index(drop=True)
     n = len(clean)
 
-    # Una mappa biiettiva per ogni colonna perturbata
+    # One bijective map per perturbed column
     maps = {col: build_map(clean[col].tolist(), col) for col in PERTURB}
-    # Nessun valore sintetico deve coincidere con un valore reale della stessa colonna
+    # No synthetic value may equal a real value of the same column
     for col in PERTURB:
         mapped_values = set(maps[col].values()) - {"", "empty"}
-        assert not (mapped_values & set(clean[col])), ("valore sintetico uguale a un reale", col)
+        assert not (mapped_values & set(clean[col])), ("synthetic value equals a real one", col)
 
     new_clean = clean.copy()
     new_dirty = dirty.copy()
-    # Clean perturbato: ogni valore sostituito con il sintetico della sua mappa
+    # Perturbed clean: each value replaced by its synthetic counterpart
     for col in PERTURB:
         for i in range(n):
             new_clean.at[i, col] = maps[col][clean.at[i, col]]
-    # Stateavg ricostruito come {State}_{MeasureCode}, coerente con i valori perturbati
+    # Stateavg rebuilt as {State}_{MeasureCode} from the perturbed values
     for i in range(n):
         new_clean.at[i, "Stateavg"] = f"{new_clean.at[i, 'State']}_{new_clean.at[i, 'MeasureCode']}"
 
-    # Dirty perturbato: stessi errori della versione originale, trasferiti sul nuovo valore pulito
+    # Perturbed dirty: same errors as the original, transferred to the new clean value
     for col in PERTURB:
         dc = CLEAN_TO_DIRTY[col]
         for i in range(n):
@@ -183,23 +177,23 @@ def main():
         new_dirty.at[i, "state_average"] = corrupt_like(clean.at[i, "Stateavg"], dirty.at[i, "state_average"],
                                                         new_clean.at[i, "Stateavg"])
 
-    # Verifiche: stessa cardinalità e stessa lunghezza delle celle, dipendenze funzionali preservate
+    # Checks: same cardinality and cell length, functional dependencies preserved
     for col in PERTURB + ["Stateavg"]:
-        assert new_clean[col].nunique() == clean[col].nunique(), ("cardinalità", col)
-        assert all(len(a) == len(b) for a, b in zip(new_clean[col], clean[col])), ("lunghezza", col)
+        assert new_clean[col].nunique() == clean[col].nunique(), ("cardinality", col)
+        assert all(len(a) == len(b) for a, b in zip(new_clean[col], clean[col])), ("length", col)
     for lhs, rhs in FD_CHECK + [(("State", "MeasureCode"), "Stateavg")]:
         if isinstance(lhs, tuple):
             assert functional(clean, list(lhs), rhs) and functional(new_clean, list(lhs), rhs), (lhs, rhs)
         else:
             assert functional(clean, [lhs], rhs) and functional(new_clean, [lhs], rhs), (lhs, rhs)
 
-    # La maschera degli errori (celle sporche) deve restare identica a quella originale
+    # The error mask (dirty cells) must equal the original one
     renamed_clean = new_clean.rename(columns=CLEAN_TO_DIRTY)[new_dirty.columns]
     orig_mask = dirty.ne(clean.rename(columns=CLEAN_TO_DIRTY)[dirty.columns]).values
     new_mask = new_dirty.ne(renamed_clean).values
-    assert (orig_mask == new_mask).all(), "maschera degli errori diversa"
+    assert (orig_mask == new_mask).all(), "error mask differs"
 
-    # Distanza di edit: per ogni cella sporca, deve essere uguale a quella originale
+    # Edit distance: each dirty cell must keep the original distance
     renamed_orig = clean.rename(columns=CLEAN_TO_DIRTY)
     exact, total = 0, 0
     for col in new_dirty.columns:
@@ -209,12 +203,12 @@ def main():
                 e0 = lev(dirty.at[i, col], renamed_orig.at[i, col])
                 e1 = lev(new_dirty.at[i, col], renamed_clean.at[i, col])
                 exact += int(e0 == e1)
-    assert exact == total, ("distanza di edit", exact, total)
+    assert exact == total, ("edit distance", exact, total)
 
     new_clean.to_csv(OUT + "p1_clean.csv", index=False)
     new_dirty.to_csv(OUT + "p1_dirty.csv", index=False)
-    print(f"[P1] celle corrotte {int(new_mask.sum())} (originale {int(orig_mask.sum())}); "
-          f"distanza di edit esatta {exact}/{total}")
+    print(f"[P1] corrupted cells {int(new_mask.sum())} (original {int(orig_mask.sum())}); "
+          f"exact edit distance {exact}/{total}")
 
 
 if __name__ == "__main__":
