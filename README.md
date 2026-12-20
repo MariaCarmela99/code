@@ -25,7 +25,7 @@ Modelli usati finora: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B** (`mistra
 | | Cosa fa | Distanza di edit preservata |
 |---|---|---|
 | P1 | valori sostituiti da stringhe sintetiche della stessa forma; errori trasferiti con le operazioni di edit | 509 / 509 |
-| P2 | valori reali permutati tra entità (derangement ciclico) | 507 / 509 |
+| P2 | valori reali permutati tra entità (derangement ciclico) | 509 / 509 |
 | P3 | trapianto nel dominio italiano (file `p3it_*`): al → Italia settentrionale, ak → Italia centrale; una provincia diversa per ogni contea | 509 / 509 |
 | P4 | colonne rinominate col_01 … col_19 e permutate (seme 42) | 509 / 509 |
 

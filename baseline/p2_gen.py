@@ -28,7 +28,7 @@ FD_CHECK = [(["ProviderNumber"], "HospitalName"), (["ProviderNumber"], "City"), 
             (["MeasureCode"], "Condition"), (["State", "MeasureCode"], "Stateavg")]
 
 
-# Distanza di Levenshtein tra due stringhe (usata solo per il report, non per un'asserzione)
+# Distanza di Levenshtein tra due stringhe
 def lev(a, b):
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -44,20 +44,74 @@ def functional(df, lhs, rhs):
     return bool((df.groupby(lhs)[rhs].nunique() == 1).all())
 
 
-# Inietta l'errore in modo proporzionale: le posizioni in cui clean e dirty originali differiscono
-# vengono riproiettate sulla lunghezza del nuovo valore e sostituite con 'x'. Non preserva la
-# distanza di edit in modo esatto (per questo P2 è dichiarata approssimata): in alcuni casi
-# due posizioni cadono sulla stessa cella. Se il nuovo valore è vuoto la cella resta invariata.
-def corrupt_adversarial_value(clean_orig, dirty_orig, new_clean):
-    if clean_orig == dirty_orig or not new_clean:
+# Simboli di rumore provati in ordine da nprop
+MARKERS = ["x", "q", "z", "j", "k", "w", "v"]
+
+
+# Sequenza ottima di operazioni di edit e proiezione senza sovrapposizioni: la distanza di edit
+# tra nuovo sporco e nuovo pulito è identica a quella originale in ogni cella corrotta.
+def edit_script(a, b):
+    """Sequenza ottima di operazioni da a a b (ricostruzione all'indietro di Wagner e Fischer).
+    Restituisce coppie (op, i) con op in C (copia), S (sostituzione), D (cancellazione), I (inserimento);
+    i è la posizione in a a cui l'operazione si riferisce (per I, la posizione davanti a cui si inserisce)."""
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = i
+    for j in range(m + 1):
+        dp[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+    ops, i, j = [], n, m
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and dp[i][j] == dp[i - 1][j - 1] + (a[i - 1] != b[j - 1]):
+            ops.append(("C" if a[i - 1] == b[j - 1] else "S", i - 1))
+            i, j = i - 1, j - 1
+        elif i > 0 and dp[i][j] == dp[i - 1][j] + 1:
+            ops.append(("D", i - 1))
+            i -= 1
+        else:
+            ops.append(("I", i))
+            j -= 1
+    return ops[::-1]
+
+
+def nprop(orig_clean, orig_dirty, new_clean):
+    """Operatore N_prop senza sovrapposizioni (lo stesso usato da p3it_gen.py).
+    Ogni operazione di edit che trasforma il pulito originale nello sporco originale viene proiettata
+    in proporzione sulla nuova stringa pulita; se la posizione è già occupata da un'altra operazione,
+    si usa la posizione libera più vicina. In ogni posizione si scrive un simbolo di rumore: il primo di
+    MARKERS che è diverso da tutti i caratteri sostituiti e per cui la distanza di Levenshtein tra nuovo
+    sporco e nuovo pulito è uguale a quella originale. Se nessun simbolo la preserva, lo script si ferma."""
+    if orig_clean == orig_dirty:
         return new_clean
-    x_positions = [i for i, (c, d) in enumerate(zip(clean_orig, dirty_orig)) if c != d]
-    chars = list(new_clean)
-    for pos in x_positions:
-        mapped_pos = int(round(pos * (len(chars) - 1) / max(1, len(clean_orig) - 1)))
-        chars[mapped_pos] = "x"
-    res = "".join(chars)
-    return res if res != new_clean else ("x" + new_clean[1:])
+    target = lev(orig_clean, orig_dirty)
+    ops = [(op, i) for op, i in edit_script(orig_clean, orig_dirty) if op != "C"]
+    assert len(ops) == target
+    n0, n1 = len(orig_clean), len(new_clean)
+    assert target <= n1, ("valore troppo corto per preservare la distanza", orig_clean, new_clean)
+    used, positions = set(), []
+    for _, i in ops:
+        i = min(i, n0 - 1)
+        q = int(round(i * (n1 - 1) / max(1, n0 - 1)))
+        for d in range(n1):
+            free = [p for p in (q + d, q - d) if 0 <= p < n1 and p not in used]
+            if free:
+                q = free[0]
+                break
+        used.add(q)
+        positions.append(q)
+    for m in MARKERS:
+        if any(new_clean[p] == m for p in positions):
+            continue
+        chars = list(new_clean)
+        for p in positions:
+            chars[p] = m
+        cand = "".join(chars)
+        if lev(cand, new_clean) == target:
+            return cand
+    raise AssertionError(("distanza di edit non preservabile", orig_clean, orig_dirty, new_clean))
 
 
 # Permutazione senza punti fissi sui valori reali: ogni valore va nel successivo di shift posizioni
@@ -102,12 +156,12 @@ def main():
         for i in range(n):
             nc = mapping[clean.at[i, col]]
             new_clean.at[i, col] = nc
-            new_dirty.at[i, dc] = corrupt_adversarial_value(clean.at[i, col], dirty.at[i, dc], nc)
+            new_dirty.at[i, dc] = nprop(clean.at[i, col], dirty.at[i, dc], nc)
     # Stateavg ricostruito come {State}_{MeasureCode} sui valori permutati
     for i in range(n):
         nc = f"{new_clean.at[i, 'State']}_{new_clean.at[i, 'MeasureCode']}"
         new_clean.at[i, "Stateavg"] = nc
-        new_dirty.at[i, "state_average"] = corrupt_adversarial_value(
+        new_dirty.at[i, "state_average"] = nprop(
             clean.at[i, "Stateavg"], dirty.at[i, "state_average"], nc)
 
     # Verifiche: cardinalità per colonna e dipendenze funzionali sul clean
@@ -122,7 +176,7 @@ def main():
     new_mask = new_dirty.ne(renamed_clean).values
     assert (orig_mask == new_mask).all(), "maschera degli errori diversa"
 
-    # Solo report: quante celle sporche conservano la distanza di edit originale (non asserito)
+    # La distanza di edit deve essere preservata in ogni cella corrotta
     renamed_orig = clean.rename(columns=CLEAN_TO_DIRTY)[dirty.columns]
     exact, total = 0, 0
     for col in dirty.columns:
@@ -132,10 +186,12 @@ def main():
                 exact += int(lev(dirty.at[i, col], renamed_orig.at[i, col]) ==
                              lev(new_dirty.at[i, col], renamed_clean.at[i, col]))
 
+    assert exact == total, ("distanza di edit non preservata", exact, total)
+
     new_clean.to_csv(OUT + "p2_clean.csv", index=False)
     new_dirty.to_csv(OUT + "p2_dirty.csv", index=False)
     print(f"[P2] celle corrotte {int(new_mask.sum())} (originale {int(orig_mask.sum())}); "
-          f"distanza di edit esatta {exact}/{total} (approssimata per costruzione)")
+          f"distanza di edit esatta {exact}/{total}")
 
 
 if __name__ == "__main__":

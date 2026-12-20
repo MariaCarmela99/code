@@ -909,7 +909,7 @@ P1,986,city,usxeqfi,usoeqfi,usoeqfi,provider_number->city,1,1
 P1,987,address_1,426 tinxzeunv vwazi,426 tinpzeunv vwazi,426 tinpzeunv vwazi,provider_number->address_1,1,1
 P1,988,name,cs birteplq jxaocv,cs birteplq jtaocv,cs birteplq jtaocv,provider_number->name,1,1
 P1,998,measure_name,bufyawb kxcuehwv ydo maci vxqimb gixdn rhotl mxsgiv qigx bjavgumt miyeji jotomp ja mko worcebxq lhu fopu tidw ib mdi devx hdiyjedl fubeyf pga biguaz zuct cuhoqe xwb xhden myiow zapgunr,bufyawb kecuehwv ydo maci veqimb giedn rhotl musgiv qiga bjavgumt miyeji jotomp ja mko worcebaq lhu fopu tidw ib mdi deva hdiyjedl fubeyf pga biguaz zuct cuhoqe uwb ihden myiow zapgunr,bufyawb kecuehwv ydo maci veqimb giedn rhotl musgiv qiga bjavgumt miyeji jotomp ja mko worcebaq lhu fopu tidw ib mdi deva hdiyjedl fubeyf pga biguaz zuct cuhoqe uwb ihden myiow zapgunr,measure_code->measure_name,1,1
-P2,1,measure_name,heart attackxpaxients gixen aspixin at discharge,heart attack patients given aspirin at discharge,heart attack patients given aspirin at discharge,measure_code->measure_name,1,1
+P2,1,measure_name,heart attackxxaxients gixen aspixin at discharge,heart attack patients given aspirin at discharge,heart attack patients given aspirin at discharge,measure_code->measure_name,1,1
 P2,4,city,elbx,elba,elba,provider_number->city,1,1
 P2,8,city,elxa,elba,elba,provider_number->city,1,1
 P2,11,city,alabaxter,alabaster,alabaster,provider_number->city,1,1
@@ -1113,7 +1113,7 @@ P2,429,zip,3x9x1,35901,35901,provider_number->zip,1,1
 P2,432,address_1,8000xalxbama highwax 69,8000 alabama highway 69,8000 alabama highway 69,provider_number->address_1,1,1
 P2,435,measure_name,pneumxnia paxienxs givenxtxe most appropriatx initiax antibixtic(s),pneumonia patients given the most appropriate initial antibiotic(s),pneumonia patients given the most appropriate initial antibiotic(s),measure_code->measure_name,1,1
 P2,438,city,clantxn,clanton,clanton,provider_number->city,1,1
-P2,448,measure_name,childrxn who rexeived xystexic corxicosxerxid medicxtiox (oralxand ivxxxxxxxxxxxxxhxxxxxxxxxxxxxxxxxxxxxxxxxxxxcxxxxxxxxxxxxxxxxxxxxxlxxxxxxxxxxxxxxxxxxxxxxxxx,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,measure_code->measure_name,1,1
+P2,448,measure_name,childrxn who rexeived xystexic corxicosxerxid medicxtiox (oralxand ivxxedxcaxion xhat rexuces xnxlammxtion xnd controxs symptxmsx whxle hospxtalxxxxxfoxxasthma,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,children who received systemic corticosteroid medication (oral and iv medication that reduces inflammation and controls symptoms) while hospitalized for asthma,measure_code->measure_name,1,1
 P2,449,name,xhxltxn medixal centxr,chilton medical center,chilton medical center,provider_number->name,1,1
 P2,450,owner,voluntaryxnon-profit - private,voluntary non-profit - private,voluntary non-profit - private,provider_number->owner,1,1
 P2,452,address_1,1300 sxuth montgomxry avenue,1300 south montgomery avenue,1300 south montgomery avenue,provider_number->address_1,1,1
