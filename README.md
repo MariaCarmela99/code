@@ -18,6 +18,8 @@ Modelli usati finora: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B** (`mistra
 | `test_hospitals.py` | esperimento con l'LLM: una versione, una temperatura, una ripetizione |
 | `esegui_esperimenti.py` | lancia in blocco tutte le versioni e le ripetizioni |
 | `analisi_bootstrap.py` | bootstrap appaiato sugli esiti salvati, prevalenza del prior in P2, simulazione di potenza |
+| `laboratorio.py` | tutto con un comando: controlli, scaricamento dei modelli, esperimenti e analisi |
+| `LABORATORIO.md` | guida passo per passo al laboratorio |
 | `risultati/` | creata dagli esperimenti: un log per modello / temperatura / versione / ripetizione |
 
 ## Le perturbazioni
@@ -47,6 +49,15 @@ funzionali sono preservate. In P3 tutte le mappe, contea compresa, sono biiettiv
   agli esiti già salvati, senza interrogare di nuovo il modello.
 
 ## Istruzioni per riprodurre gli esperimenti
+
+**In breve** (dettagli in [LABORATORIO.md](LABORATORIO.md)): installati Python e Ollama, dalla cartella del repository
+
+```
+python laboratorio.py --prova     # controlli e stima dei tempi
+python laboratorio.py             # esperimento completo e analisi
+```
+
+Le sezioni seguenti descrivono gli stessi passaggi uno per uno.
 
 ### 1. Installare Python e Ollama
 
