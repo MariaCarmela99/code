@@ -1,14 +1,22 @@
 """Esperimento di cell repair (Hospital dirty/clean) con LLM locale (Ollama) + retrieval.
-Supporta il dataset originale e le perturbazioni (p1_, p2_, p3it_, p3fr_, p4_) da protocollo.
+Supporta il dataset originale e le perturbazioni (p1_, p2_, p3it_, p4_) da protocollo.
 
-Esecuzione:
+Esecuzione (una singola configurazione):
     python test_hospitals.py --dry-run
     python test_hospitals.py --prefix p1_
-    python test_hospitals.py --prefix p2_
-    python test_hospitals.py --prefix p3it_   (P3 variante italiana)
-    python test_hospitals.py --prefix p3fr_   (P3 variante francese)
-    python test_hospitals.py --prefix p4_
+    python test_hospitals.py --prefix p3it_                    (P3, trapianto nel dominio italiano)
     python test_hospitals.py --model mistral:latest --prefix p1_
+    python test_hospitals.py --prefix p2_ --temperature 0.3 --rep 2
+
+Per lanciare in blocco tutte le versioni e le tre ripetizioni usare esegui_esperimenti.py.
+
+Configurazione principale: temperatura 0, tre ripetizioni (--rep 1, 2, 3).
+L'output del modello è sempre un oggetto JSON {"repaired_value": "..."} (stesso schema in
+tutte le condizioni, con e senza contesto), così si ottiene solo il valore predetto.
+
+I risultati vanno in risultati/<modello>/t<temperatura>/<versione>_rep<r>_log.csv
+(per esempio risultati/llama3.1-8b/t0.0/p1_rep1_log.csv), con accanto un file .json
+che registra modello, temperatura, seme, prompt e data dell'esecuzione.
 """
 
 from __future__ import annotations
@@ -16,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -25,15 +34,27 @@ from tqdm import tqdm
 
 # ============================= CONFIGURAZIONE =============================
 DEFAULT_MODEL = "llama3.1:8b"   # Modello di default; override con --model (es. mistral:latest)
-MAX_ROWS = 200                  # Righe CON errori; 0 = tutte
+DEFAULT_TEMPERATURE = 0.0       # Configurazione principale; poi 0.3 e 0.8 con --temperature
+MAX_ROWS = 0                    # Righe CON errori; 0 = tutte (455 celle: serve per il confronto appaiato)
 K_CONTEXT_ROWS = 3
-NUM_THREADS = 6
-SEED = 42
+NUM_THREADS = 6                 # Override con --num-thread (sul PC con più core si può alzare)
+SEED = 42                       # Seme per la selezione delle righe; il seme del modello è SEED + rep
+NUM_CTX = 4096
+NUM_PREDICT = 128
+
+SYSTEM_PROMPT = (
+    "You are repairing one corrupted cell in a hospital CSV. "
+    "Infer the most likely original value using the other fields and functional dependencies. "
+    "Reference rows, if supplied, come from a noisy dataset and might "
+    "also contain errors; use them as evidence, not as unquestionable truth. "
+    "Keep exact spelling, spacing, and formatting. "
+    "Output only the JSON object specified by the schema."
+)
 
 HERE = Path(__file__).resolve().parent
 
-# Prefissi dei dataset in db/: "" = originale; p3it_ e p3fr_ sono le varianti italiana e francese di P3
-PREFIXES = ["", "p1_", "p2_", "p3it_", "p3fr_", "p4_"]
+# Prefissi dei dataset in db/: "" = originale; p3it_ è P3 (trapianto nel dominio italiano)
+PREFIXES = ["", "p1_", "p2_", "p3it_", "p4_"]
 
 CLEAN_TO_DIRTY = {
     "index": "index",
@@ -108,6 +129,7 @@ LOG_COLUMNS = [
     "exact_con_contesto", "exact_senza_contesto",
     "normalized_con_contesto", "normalized_senza_contesto",
     "esito", "errore_modello_con", "errore_modello_senza",
+    "risposta_grezza_con", "risposta_grezza_senza",
 ]
 
 
@@ -120,7 +142,18 @@ def model_slug(model: str) -> str:
     return re.sub(r"[^A-Za-z0-9.]+", "-", model).strip("-")
 
 
-def resolve_paths(prefix: str, model: str) -> tuple[Path, Path, Path, Path, Path]:
+def version_name(prefix: str) -> str:
+    """'' -> 'orig', 'p1_' -> 'p1', 'p3it_' -> 'p3it'."""
+    return prefix.rstrip("_") or "orig"
+
+
+def output_dir(model: str, temperature: float) -> Path:
+    return HERE / "risultati" / model_slug(model) / f"t{temperature:.1f}"
+
+
+def resolve_paths(
+    prefix: str, model: str, temperature: float = DEFAULT_TEMPERATURE, rep: int = 1
+) -> tuple[Path, Path, Path, Path, Path]:
     data_dir = HERE / "db" if (HERE / "db").exists() else HERE
     dirty_csv = data_dir / f"{prefix}dirty.csv"
     clean_csv = data_dir / f"{prefix}clean.csv"
@@ -128,12 +161,13 @@ def resolve_paths(prefix: str, model: str) -> tuple[Path, Path, Path, Path, Path
         data_dir = HERE
         dirty_csv = data_dir / f"{prefix}dirty.csv"
         clean_csv = data_dir / f"{prefix}clean.csv"
-    # Col modello di default i nomi restano invariati (compatibilità con i run già fatti);
-    # con altri modelli gli output hanno un suffisso per non sovrascrivere i log esistenti.
-    tag = "" if model == DEFAULT_MODEL else f"_{model_slug(model)}"
-    output_log = data_dir / f"{prefix}hospital_output_log{tag}.csv"
-    output_repaired = data_dir / f"{prefix}hospital_output_repaired{tag}.csv"
-    return data_dir, dirty_csv, clean_csv, output_log, output_repaired
+    # Un file per ogni combinazione modello / temperatura / versione / ripetizione:
+    # nessuna esecuzione sovrascrive un'altra.
+    out = output_dir(model, temperature)
+    stem = f"{version_name(prefix)}_rep{rep}"
+    output_log = out / f"{stem}_log.csv"
+    output_repaired = out / f"{stem}_repaired.csv"
+    return out, dirty_csv, clean_csv, output_log, output_repaired
 
 
 def load_data(dirty_csv: Path, clean_csv: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, str]]:
@@ -213,51 +247,69 @@ def get_context_indices(
 
 
 def ask_llm(
-    model: str, dirty_row: dict, target_col: str, context_rows: list[dict] | None
-) -> tuple[str | None, str]:
-    from ollama import chat
+    model: str,
+    dirty_row: dict,
+    target_col: str,
+    context_rows: list[dict] | None,
+    temperature: float = DEFAULT_TEMPERATURE,
+    seed: int = SEED,
+    num_thread: int = NUM_THREADS,
+) -> tuple[str | None, str, str]:
+    """Restituisce (valore predetto, eventuale errore, risposta grezza del modello).
 
-    system_prompt = (
-        "You are repairing one corrupted cell in a hospital CSV. "
-        "Infer the most likely original value using the other fields and functional dependencies. "
-        "Reference rows, if supplied, come from a noisy dataset and might "
-        "also contain errors; use them as evidence, not as unquestionable truth. "
-        "Keep exact spelling, spacing, and formatting. "
-        "Output only the JSON object specified by the schema."
-    )
+    Il formato di output è lo stesso schema JSON in tutte le condizioni (con e senza
+    contesto, ogni versione, ogni temperatura): il modello restituisce solo il valore.
+    """
+    from ollama import chat
 
     payload = {"target_column": target_col, "dirty_row": dirty_row}
     if context_rows:
         payload["similar_dirty_rows"] = context_rows
 
+    raw = ""
     try:
         response = chat(
             model=model,
             messages=[
-                {"role": "system", "content": system_prompt},
+                {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
             ],
             format=CellRepair.model_json_schema(),
             options={
-                "temperature": 0.0,
-                "num_predict": 128,
-                "num_ctx": 4096,
-                "num_thread": NUM_THREADS,
+                "temperature": temperature,
+                "seed": seed,
+                "num_predict": NUM_PREDICT,
+                "num_ctx": NUM_CTX,
+                "num_thread": num_thread,
             },
             keep_alive="30m",
         )
-        value = CellRepair.model_validate_json(response.message.content)
-        return value.repaired_value.strip(), ""
+        raw = response.message.content
+        value = CellRepair.model_validate_json(raw)
+        return value.repaired_value.strip(), "", raw
     except Exception as exc:
-        return None, f"{type(exc).__name__}: {exc}"
+        return None, f"{type(exc).__name__}: {exc}", raw
 
 
 def norm(text: str | None) -> str:
     return "" if text is None else "".join(text.lower().split())
 
 
-def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: str) -> None:
-    data_dir, dirty_csv, clean_csv, output_log, output_repaired = resolve_paths(prefix, model)
+def run(
+    max_rows: int,
+    dry_run: bool,
+    prefix: str,
+    include_non_fd: bool,
+    model: str,
+    temperature: float = DEFAULT_TEMPERATURE,
+    rep: int = 1,
+    num_thread: int = NUM_THREADS,
+    resume: bool = True,
+) -> None:
+    out_dir, dirty_csv, clean_csv, output_log, output_repaired = resolve_paths(
+        prefix, model, temperature, rep
+    )
+    model_seed = SEED + rep  # ripetizioni diverse -> semi diversi (conta solo con temperatura > 0)
     dirty, clean, logical_to_actual = load_data(dirty_csv, clean_csv)
     actual_to_logical = {v: k for k, v in logical_to_actual.items()}
 
@@ -279,7 +331,7 @@ def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: 
         for col in target_cols
         if bool(target_mask.at[i, col])
     ]
-    print(f"\nModello: {model}")
+    print(f"\nModello: {model}  |  temperatura: {temperature}  |  ripetizione: {rep}  |  seme: {model_seed}")
     print(f"Prefisso attivo: {prefix!r}")
     print(f"Righe con errori nelle colonne target: {len(affected)}")
     print(f"Righe selezionate per il test: {len(selected)}")
@@ -294,11 +346,49 @@ def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: 
                   f"{dirty.at[i, col]!r} -> {clean.at[i, col]!r} | ctx={ctx_vals}")
         return
 
-    data_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     repaired = dirty.copy()
     logs: list[dict] = []
 
-    for i, col in tqdm(positions, desc=f"{model} ({prefix or 'orig'}) - cell repair"):
+    # Ripresa: se l'esecuzione era stata interrotta, salta le celle già valutate.
+    done: set[tuple[str, str]] = set()
+    if resume and output_log.is_file():
+        previous = pd.read_csv(output_log, dtype=str, keep_default_na=False)
+        previous = previous[previous["errore_modello_con"].eq("") & previous["errore_modello_senza"].eq("")]
+        logs = previous.to_dict("records")
+        row_of = {rid: pos for pos, rid in enumerate(dirty["index"])}
+        for rec in logs:
+            done.add((rec["row_id"], rec["column"]))
+            if rec["row_id"] in row_of and rec["column"] in repaired.columns:
+                repaired.at[row_of[rec["row_id"]], rec["column"]] = rec["pred_con_contesto"]
+            for k in ("exact_con_contesto", "exact_senza_contesto", "normalized_con_contesto",
+                      "normalized_senza_contesto", "context_has_answer"):
+                rec[k] = int(rec[k])
+        print(f"Ripresa da {output_log.name}: {len(done)} celle già fatte, ne restano "
+              f"{len(positions) - len(done)}")
+
+    metadata = {
+        "modello": model,
+        "temperatura": temperature,
+        "ripetizione": rep,
+        "seme_modello": model_seed,
+        "seme_selezione_righe": SEED,
+        "versione": version_name(prefix),
+        "dirty_csv": dirty_csv.name,
+        "clean_csv": clean_csv.name,
+        "celle": len(positions),
+        "k_righe_contesto": K_CONTEXT_ROWS,
+        "num_ctx": NUM_CTX,
+        "num_predict": NUM_PREDICT,
+        "num_thread": num_thread,
+        "formato_output": CellRepair.model_json_schema(),
+        "system_prompt": SYSTEM_PROMPT,
+        "inizio": datetime.now().isoformat(timespec="seconds"),
+    }
+
+    for i, col in tqdm(positions, desc=f"{model} T={temperature} {version_name(prefix)} rep{rep}"):
+        if (str(dirty.at[i, "index"]), col) in done:
+            continue
         original = dirty.at[i, col]
         truth = clean.at[i, col]
         # Mantiene l'ordine esatto delle colonne del CSV (fondamentale per P4!)
@@ -309,8 +399,10 @@ def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: 
         context_values = dirty.loc[context_idx, col].tolist()
         context_ids = dirty.loc[context_idx, "index"].tolist()
 
-        with_ctx, error_with = ask_llm(model, dirty_row, col, context_rows)
-        without_ctx, error_without = ask_llm(model, dirty_row, col, None)
+        with_ctx, error_with, raw_with = ask_llm(
+            model, dirty_row, col, context_rows, temperature, model_seed, num_thread)
+        without_ctx, error_without, raw_without = ask_llm(
+            model, dirty_row, col, None, temperature, model_seed, num_thread)
 
         if with_ctx is not None:
             repaired.at[i, col] = with_ctx
@@ -344,6 +436,8 @@ def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: 
             "esito": esito,
             "errore_modello_con": error_with,
             "errore_modello_senza": error_without,
+            "risposta_grezza_con": raw_with,
+            "risposta_grezza_senza": raw_without,
         })
 
         if len(logs) % 5 == 0:
@@ -353,6 +447,13 @@ def run(max_rows: int, dry_run: bool, prefix: str, include_non_fd: bool, model: 
     results = pd.DataFrame(logs, columns=LOG_COLUMNS)
     results.to_csv(output_log, index=False)
     repaired.to_csv(output_repaired, index=False)
+    metadata["fine"] = datetime.now().isoformat(timespec="seconds")
+    metadata["errori_modello"] = int(
+        (results["errore_modello_con"].ne("") | results["errore_modello_senza"].ne("")).sum()
+    )
+    output_log.with_suffix(".json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     print("\n================== RISULTATI FINALI ==================")
     print(f"Celle testate: {len(results)}")
@@ -383,16 +484,30 @@ if __name__ == "__main__":
     parser.add_argument("--max-rows", type=int, default=MAX_ROWS,
                         help="Numero di righe CON errori da testare (0=tutte)")
     parser.add_argument("--prefix", type=str, default="", choices=PREFIXES,
-                        help="Prefisso dei file CSV in db/ ('' = originale, poi 'p1_', 'p2_', 'p3it_', 'p3fr_', 'p4_')")
+                        help="Prefisso dei file CSV in db/ ('' = originale, poi 'p1_', 'p2_', 'p3it_', 'p4_')")
     parser.add_argument("--include-non-fd", action="store_true",
                         help="Include anche score e sample (colonne prive di FD)")
+    parser.add_argument("--temperature", type=float, default=DEFAULT_TEMPERATURE,
+                        help="Temperatura del modello (principale: 0; analisi aggiuntive: 0.3 e 0.8)")
+    parser.add_argument("--rep", type=int, default=1,
+                        help="Numero della ripetizione (1, 2, 3): finisce nel nome del file e nel seme")
+    parser.add_argument("--num-thread", type=int, default=NUM_THREADS,
+                        help=f"Thread CPU usati da Ollama (default {NUM_THREADS})")
+    parser.add_argument("--no-resume", action="store_true",
+                        help="Ricomincia da capo anche se esiste già un log parziale")
     args = parser.parse_args()
     if args.max_rows < 0:
         parser.error("--max-rows deve essere >= 0")
+    if args.rep < 1:
+        parser.error("--rep deve essere >= 1")
     run(
         max_rows=args.max_rows,
         dry_run=args.dry_run,
         prefix=args.prefix,
         include_non_fd=args.include_non_fd,
         model=args.model,
+        temperature=args.temperature,
+        rep=args.rep,
+        num_thread=args.num_thread,
+        resume=not args.no_resume,
     )

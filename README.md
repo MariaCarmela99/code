@@ -1,25 +1,24 @@
 # Tesi di Maria Carmela Scibilia
 
-Generazione e verifica dei dataset perturbati del benchmark Hospital, baseline deterministica
-ed esperimenti di riparazione delle celle con un LLM locale (Ollama).
+Generazione e verifica dei dataset perturbati del benchmark Hospital, baseline deterministica,
+esperimenti di riparazione delle celle con un LLM locale (Ollama) e analisi con il bootstrap appaiato.
 
-Modelli usati negli esperimenti: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B** (`mistral:latest`).
+Modelli usati finora: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B** (`mistral:latest`).
 
 ## Struttura
 
 | Percorso | Contenuto |
 |---|---|
 | `db/clean.csv`, `db/dirty.csv` | dataset Hospital originale (pulito e sporco) |
-| `db/p1_*`, `db/p2_*`, `db/p3it_*`, `db/p3fr_*`, `db/p4_*` | dataset perturbati (pulito e sporco) |
+| `db/p1_*`, `db/p2_*`, `db/p3it_*`, `db/p4_*` | dataset perturbati (pulito e sporco); `p3it_` è P3 |
 | `baseline/p1_gen.py` … `baseline/p4_gen.py` | generatori delle perturbazioni |
-| `baseline/p3it_gen.py`, `baseline/p3fr_gen.py` | P3 nelle varianti italiana e francese |
+| `baseline/p3it_gen.py` | generatore di P3 (trapianto nel dominio italiano) |
 | `baseline/check_perturbazioni.py` | controllo indipendente delle proprietà di P1–P4 |
 | `baseline/baseline.py` | baseline deterministica e controllo di invarianza |
-| `baseline/comuni_cap_map.csv` | comuni italiani con CAP (ISTAT), usato da P3IT |
-| `baseline/laposte_cp_map.csv` | *Base officielle des codes postaux* (La Poste, data.gouv.fr), usato da P3FR |
-| `baseline/p3it_geo_map.csv`, `baseline/p3fr_geo_map.csv` | corrispondenze stato/contea/città prodotte da P3 |
-| `test_hospitals.py` | esperimento con l'LLM (Ollama) |
-| `requirements.txt` | dipendenze Python dell'esperimento con l'LLM |
+| `test_hospitals.py` | esperimento con l'LLM: una versione, una temperatura, una ripetizione |
+| `esegui_esperimenti.py` | lancia in blocco tutte le versioni e le ripetizioni |
+| `analisi_bootstrap.py` | bootstrap appaiato sugli esiti salvati, prevalenza del prior in P2, simulazione di potenza |
+| `risultati/` | creata dagli esperimenti: un log per modello / temperatura / versione / ripetizione |
 
 ## Le perturbazioni
 
@@ -27,63 +26,132 @@ Modelli usati negli esperimenti: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B
 |---|---|---|
 | P1 | valori sostituiti da stringhe sintetiche della stessa forma; errori trasferiti con le operazioni di edit | 509 / 509 |
 | P2 | valori reali permutati tra entità (derangement ciclico) | 507 / 509 |
-| P3IT | trapianto nel dominio italiano: al → Italia settentrionale, ak → Italia centrale; una provincia diversa per ogni contea | 509 / 509 |
-| P3FR | trapianto nel dominio francese: al → Francia metropolitana, ak → oltremare; un département diverso per ogni contea | 509 / 509 |
+| P3 | trapianto nel dominio italiano (file `p3it_*`): al → Italia settentrionale, ak → Italia centrale; una provincia diversa per ogni contea | 509 / 509 |
 | P4 | colonne rinominate col_01 … col_19 e permutate (seme 42) | 509 / 509 |
 
 In tutte le versioni la maschera degli errori è identica all'originale (509 celle) e le dipendenze
 funzionali sono preservate. In P3 tutte le mappe, contea compresa, sono biiettive.
 
-## Preparazione dell'ambiente
+## Protocollo sperimentale
 
-Quasi tutti gli script hanno bisogno di pandas (`p3it_gen.py` e `p3fr_gen.py` usano solo la
-libreria standard): su Debian e Ubuntu recenti il Python di sistema non permette l'installazione
-diretta dei pacchetti, quindi conviene un ambiente virtuale dedicato.
+- **Celle valutate**: tutte le 455 celle errate negli attributi governati da dipendenze funzionali
+  (`--max-rows 0`, il valore predefinito). Le stesse celle in tutte le versioni: il confronto è appaiato.
+- **Contesto**: per ogni cella si forniscono al modello k = 3 righe simili, scelte solo dall'istanza sporca.
+  Ogni cella viene interrogata due volte, con e senza contesto.
+- **Temperatura**: configurazione principale 0, con **tre ripetizioni** (`--rep 1`, `2`, `3`).
+  Analisi aggiuntive a 0.3 e 0.8 per vedere quanto cambiano accuratezza e stabilità.
+- **Seme del modello**: 42 + numero di ripetizione (conta solo con temperatura > 0).
+- **Formato di output**: sempre lo stesso schema JSON `{"repaired_value": "..."}` in tutte le condizioni,
+  così il modello restituisce solo il valore predetto. Nel log è salvata anche la risposta grezza.
+- **Analisi**: bootstrap appaiato sulle celle (10.000 ricampionamenti, percentili 2,5 e 97,5), applicato
+  agli esiti già salvati, senza interrogare di nuovo il modello.
+
+## Istruzioni per riprodurre gli esperimenti
+
+### 1. Installare Python e Ollama
+
+- Python 3.10 o successivo: <https://www.python.org/downloads/>
+- Ollama: <https://ollama.com/download> (Windows, macOS, Linux). Dopo l'installazione Ollama resta attivo
+  in background; si verifica con `ollama --version`.
+
+### 2. Scaricare il codice e preparare l'ambiente
 
 ```
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+git clone https://github.com/MariaCarmela99/code
+cd code
+python -m venv .venv
 ```
 
-Da qui in avanti si usa `.venv/bin/python` al posto di `python`, oppure si attiva l'ambiente una
-volta per sessione con `source .venv/bin/activate`.
+Attivare l'ambiente (una volta per ogni finestra del terminale):
 
-## Esecuzione
+- Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+- macOS / Linux: `source .venv/bin/activate`
 
-Tutti gli script si lanciano dalla cartella principale del repository:
+Poi:
 
 ```
-python baseline/p1_gen.py
-python baseline/p2_gen.py
-python baseline/p3it_gen.py
-python baseline/p3fr_gen.py
-python baseline/p4_gen.py
+pip install -r requirements.txt
+```
+
+### 3. Scaricare i modelli
+
+```
+ollama pull llama3.1:8b
+ollama pull mistral:latest
+```
+
+Modelli più grandi, adatti a una macchina con 192 GB di RAM (dimensioni indicative della versione
+quantizzata predefinita; verificare i tag su <https://ollama.com/library>):
+
+| Modello | Tag Ollama | Download | Perché |
+|---|---|---|---|
+| Llama 3.1 70B | `llama3.1:70b` | circa 43 GB | stessa famiglia dell'8B: isola l'effetto della dimensione |
+| Mistral Small 24B | `mistral-small:24b` | circa 15 GB | versione più grande della famiglia Mistral |
+| Qwen 2.5 72B | `qwen2.5:72b` | circa 47 GB | terza famiglia di dimensione comparabile |
+
+Confrontare l'8B con il 70B della stessa famiglia è il caso più informativo: la memorizzazione cresce
+con la dimensione del modello (Carlini et al., 2023).
+
+### 4. Controllare che tutto funzioni (pochi secondi)
+
+```
+python test_hospitals.py --dry-run
 python baseline/check_perturbazioni.py
 python baseline/baseline.py
 ```
 
-Esperimento con l'LLM (serve Ollama in esecuzione con il modello scelto già scaricato):
+### 5. Stimare i tempi prima del lancio completo
 
 ```
-python test_hospitals.py --dry-run --max-rows 0
-python test_hospitals.py --max-rows 0 --prefix p3it_
-python test_hospitals.py --max-rows 0 --prefix p3it_ --model mistral:latest
+python esegui_esperimenti.py --model llama3.1:70b --max-rows 2 --reps 1
 ```
 
-Prefissi disponibili: `""` (originale), `p1_`, `p2_`, `p3it_`, `p3fr_`, `p4_`.
+Lo script stampa i minuti per ciascuna versione. Un'esecuzione completa per una versione e una
+ripetizione fa 455 × 2 = 910 chiamate al modello; la configurazione principale (5 versioni × 3 ripetizioni)
+ne fa circa 13.650 per modello. Su sola CPU un modello da 70B può richiedere diversi secondi per chiamata.
 
-### Scelta del modello
-
-`--model` seleziona il modello Ollama; il valore predefinito è `llama3.1:8b`. Con il modello
-predefinito i risultati finiscono in `db/<prefisso>hospital_output_log.csv` e
-`db/<prefisso>hospital_output_repaired.csv`; con un modello diverso i nomi prendono un suffisso
-(per esempio `db/p3it_hospital_output_log_mistral-latest.csv`), così i confronti fra modelli non
-si sovrascrivono.
-
-I modell `llama3.1:8b` e `mistral:latest` occupano circa 5 GB di RAM e `test_hospitals.py` lo mantiene
-in memoria per trenta minuti dopo l'ultima chiamata. Su una macchina con 16 GB conviene quindi scaricare
-il modello precedente prima di passare al successivo:
+### 6. Esperimento principale (temperatura 0, tre ripetizioni)
 
 ```
-ollama stop llama3.1:8b
+python esegui_esperimenti.py --model llama3.1:8b mistral:latest
+python esegui_esperimenti.py --model llama3.1:70b --num-thread 16
 ```
+
+`--num-thread` va adattato al numero di core fisici della macchina. Se l'esecuzione si interrompe,
+rilanciando lo stesso comando si riparte dalle celle mancanti.
+
+### 7. Analisi aggiuntiva sulla temperatura
+
+```
+python esegui_esperimenti.py --model llama3.1:8b --temperature 0.3 0.8
+```
+
+### 8. Analisi statistica
+
+```
+python analisi_bootstrap.py
+python analisi_bootstrap.py --metrica exact_senza_contesto
+python analisi_bootstrap.py --simula-potenza
+```
+
+Per ogni modello e temperatura stampa il tasso di risposte corrette per ripetizione, il delta di degrado
+di ogni perturbazione rispetto all'originale con l'intervallo bootstrap al 95% (su tutte le celle e sulle
+422 riparabili) e, per P2, il tasso di prevalenza del prior. I numeri sono salvati in
+`risultati/analisi_bootstrap.csv`.
+
+### Dove finiscono i risultati
+
+```
+risultati/<modello>/t<temperatura>/<versione>_rep<r>_log.csv       una riga per cella
+risultati/<modello>/t<temperatura>/<versione>_rep<r>_log.json      parametri dell'esecuzione
+risultati/<modello>/t<temperatura>/<versione>_rep<r>_repaired.csv  dataset riparato
+```
+
+Per esempio `risultati/llama3.1-70b/t0.0/p2_rep3_log.csv`. Per rimandarmi i risultati basta comprimere
+la cartella `risultati/`.
+
+### Memoria
+
+`test_hospitals.py` tiene il modello in memoria per trenta minuti dopo l'ultima chiamata;
+`esegui_esperimenti.py` lo scarica (`ollama stop`) prima di passare al modello successivo.
+Su una macchina con 16 GB conviene scaricare a mano il modello precedente: `ollama stop llama3.1:8b`.

@@ -7,7 +7,7 @@ Costruzione:
     quanti ne ha la città originale;
   - CAP dal comune, nome dell'ospedale dal comune, telefono con il prefisso del capoluogo di provincia;
   - proprietari, condizioni e misure cliniche abbinati per significato.
-Rumore: N_prop senza sovrapposizioni (stesse regole di p3fr_gen.py, vedi la funzione nprop).
+Rumore: N_prop senza sovrapposizioni (vedi la funzione nprop).
 
 Usa solo la libreria standard di Python. Lanciare dalla cartella code/:
     python baseline/p3it_gen.py

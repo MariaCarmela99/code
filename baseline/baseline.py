@@ -95,8 +95,7 @@ sets = {
     "original": (D + "dirty.csv", D + "clean.csv"),
     "P1": (D + "p1_dirty.csv", D + "p1_clean.csv"),
     "P2": (D + "p2_dirty.csv", D + "p2_clean.csv"),
-    "P3IT": (D + "p3it_dirty.csv", D + "p3it_clean.csv"),
-    "P3FR": (D + "p3fr_dirty.csv", D + "p3fr_clean.csv"),
+    "P3": (D + "p3it_dirty.csv", D + "p3it_clean.csv"),   # P3 = trapianto nel dominio italiano
     "P4": (D + "p4_dirty.csv", D + "p4_clean.csv"),
 }
 all_res = pd.concat([run(k, *v) for k, v in sets.items()], ignore_index=True)
@@ -113,7 +112,7 @@ for k, g in all_res.groupby("dataset", sort=False):
 
 print("\n== Invarianza: confronto con l'originale (stessa cella, stessa regola, stesso esito) ==")
 base = all_res[all_res.dataset == "original"].set_index(["index", "col"])
-for k in ["P1", "P2", "P3IT", "P3FR", "P4"]:
+for k in ["P1", "P2", "P3", "P4"]:
     g = all_res[all_res.dataset == k].set_index(["index", "col"])
     common = base.index.intersection(g.index)
     same_rule = (base.loc[common, "rule"] == g.loc[common, "rule"]).mean() * 100
