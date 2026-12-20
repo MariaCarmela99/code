@@ -42,8 +42,10 @@ SEED = 42                       # Seme per la selezione delle righe; il seme del
 NUM_CTX = 4096
 NUM_PREDICT = 128
 
+# Il messaggio di sistema descrive solo il compito: non nomina il tipo di dati (per esempio
+# "hospital"), per non richiamare il nome del benchmark e non rivelare lo schema in P4.
 SYSTEM_PROMPT = (
-    "You are repairing one corrupted cell in a hospital CSV. "
+    "You are repairing one corrupted cell in a CSV table. "
     "Infer the most likely original value using the other fields and functional dependencies. "
     "Reference rows, if supplied, come from a noisy dataset and might "
     "also contain errors; use them as evidence, not as unquestionable truth. "
@@ -393,6 +395,21 @@ def run(
         "system_prompt": SYSTEM_PROMPT,
         "inizio": datetime.now().isoformat(timespec="seconds"),
     }
+
+    # I parametri vengono salvati subito, così una ripresa può verificare di usare le stesse impostazioni
+    meta_path = output_log.with_suffix(".json")
+    if done and meta_path.is_file():
+        prima = json.loads(meta_path.read_text(encoding="utf-8"))
+        for chiave in ("system_prompt", "k_righe_contesto", "temperatura", "modello", "formato_output"):
+            if prima.get(chiave) != metadata.get(chiave):
+                raise SystemExit(
+                    f"\nERRORE: {output_log.name} è stato prodotto con un valore diverso di '{chiave}'.\n"
+                    f"Per non mescolare risultati incoerenti, sposta o cancella la cartella {out_dir} e rilancia.")
+    elif done and not meta_path.is_file():
+        raise SystemExit(
+            f"\nERRORE: {output_log.name} è un log parziale di una versione precedente dello script "
+            f"(senza parametri salvati).\nSposta o cancella la cartella {out_dir} e rilancia.")
+    meta_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 
     for i, col in tqdm(positions, desc=f"{model} T={temperature} {version_name(prefix)} rep{rep}"):
         if (str(dirty.at[i, "index"]), col) in done:
