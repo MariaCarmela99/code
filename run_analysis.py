@@ -14,10 +14,10 @@ Also reports: cells excluded for invalid answers, a sanity check on the original
 context effect (with - without context) with its CI, and, when extra experiments with a different
 number of context rows exist (t0.0_k<N> folders), their comparison with the main one (k = 3).
 
-    python bootstrap_analysis.py                          # every model and temperature found
-    python bootstrap_analysis.py --model llama3.1:8b --temperature 0
-    python bootstrap_analysis.py --metric exact_without_context
-    python bootstrap_analysis.py --simulate-power         # project section 5.3
+    python run_analysis.py                          # every model and temperature found
+    python run_analysis.py --model llama3.1:8b --temperature 0
+    python run_analysis.py --metric exact_without_context
+    python run_analysis.py --simulate-power         # project section 5.3
 
 Output: tables on screen and results/bootstrap_analysis.csv
 """

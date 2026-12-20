@@ -16,7 +16,7 @@ Modelli usati finora: **Llama 3.1 8B** (`llama3.1:8b`) e **Mistral 7B** (`mistra
 | `baseline/baseline.py` | baseline deterministica e controllo di invarianza |
 | `llm_repair.py` | esperimento con l'LLM: una versione, una temperatura, una ripetizione |
 | `run_experiments.py` | tutte le versioni e le ripetizioni in blocco |
-| `bootstrap_analysis.py` | bootstrap appaiato, prevalenza del prior in P2, simulazione di potenza |
+| `run_analysis.py` | bootstrap appaiato, prevalenza del prior in P2, simulazione di potenza |
 | `lab.py` | tutto con un comando: controlli, modelli, esperimenti, analisi |
 | `LABORATORIO.md` | guida passo per passo |
 | `results/` | log per modello / temperatura / versione / ripetizione |
@@ -80,9 +80,9 @@ python run_experiments.py --model llama3.1:8b mistral:latest                 # p
 python run_experiments.py --model llama3.1:70b --num-thread 16               # thread = core fisici
 python run_experiments.py --model llama3.1:8b --temperature 0.3 0.8          # temperatura
 python run_experiments.py --model llama3.1:8b mistral:latest --context-rows 1
-python bootstrap_analysis.py
-python bootstrap_analysis.py --metric exact_without_context
-python bootstrap_analysis.py --simulate-power
+python run_analysis.py
+python run_analysis.py --metric exact_without_context
+python run_analysis.py --simulate-power
 ```
 
 - Una versione con una ripetizione fa 455 × 2 = 910 chiamate; la configurazione principale circa 13.650

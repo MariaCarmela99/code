@@ -82,7 +82,7 @@ def check_data() -> None:
 
 def analysis(step: str) -> None:
     title(f"{step}Analysis")
-    execute([PY, "bootstrap_analysis.py"], "Paired bootstrap, prior prevalence, variability")
+    execute([PY, "run_analysis.py"], "Paired bootstrap, prior prevalence, variability")
 
 
 def main() -> None:
