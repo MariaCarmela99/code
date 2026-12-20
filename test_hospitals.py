@@ -147,12 +147,16 @@ def version_name(prefix: str) -> str:
     return prefix.rstrip("_") or "orig"
 
 
-def output_dir(model: str, temperature: float) -> Path:
-    return HERE / "risultati" / model_slug(model) / f"t{temperature:.1f}"
+def output_dir(model: str, temperature: float, k_context: int = K_CONTEXT_ROWS) -> Path:
+    # Esperimento principale (k = 3): risultati/<modello>/t0.0/
+    # Esperimento aggiuntivo con un numero diverso di righe di contesto: risultati/<modello>/t0.0_k1/
+    suffix = "" if k_context == K_CONTEXT_ROWS else f"_k{k_context}"
+    return HERE / "risultati" / model_slug(model) / f"t{temperature:.1f}{suffix}"
 
 
 def resolve_paths(
-    prefix: str, model: str, temperature: float = DEFAULT_TEMPERATURE, rep: int = 1
+    prefix: str, model: str, temperature: float = DEFAULT_TEMPERATURE, rep: int = 1,
+    k_context: int = K_CONTEXT_ROWS,
 ) -> tuple[Path, Path, Path, Path, Path]:
     data_dir = HERE / "db" if (HERE / "db").exists() else HERE
     dirty_csv = data_dir / f"{prefix}dirty.csv"
@@ -163,7 +167,7 @@ def resolve_paths(
         clean_csv = data_dir / f"{prefix}clean.csv"
     # Un file per ogni combinazione modello / temperatura / versione / ripetizione:
     # nessuna esecuzione sovrascrive un'altra.
-    out = output_dir(model, temperature)
+    out = output_dir(model, temperature, k_context)
     stem = f"{version_name(prefix)}_rep{rep}"
     output_log = out / f"{stem}_log.csv"
     output_repaired = out / f"{stem}_repaired.csv"
@@ -305,9 +309,11 @@ def run(
     rep: int = 1,
     num_thread: int = NUM_THREADS,
     resume: bool = True,
+    k_context: int = K_CONTEXT_ROWS,
+    senza_contesto: bool = True,
 ) -> None:
     out_dir, dirty_csv, clean_csv, output_log, output_repaired = resolve_paths(
-        prefix, model, temperature, rep
+        prefix, model, temperature, rep, k_context
     )
     model_seed = SEED + rep  # ripetizioni diverse -> semi diversi (conta solo con temperatura > 0)
     dirty, clean, logical_to_actual = load_data(dirty_csv, clean_csv)
@@ -331,7 +337,8 @@ def run(
         for col in target_cols
         if bool(target_mask.at[i, col])
     ]
-    print(f"\nModello: {model}  |  temperatura: {temperature}  |  ripetizione: {rep}  |  seme: {model_seed}")
+    print(f"\nModello: {model}  |  temperatura: {temperature}  |  ripetizione: {rep}  |  seme: {model_seed}"
+          f"  |  righe di contesto: {k_context}{'' if senza_contesto else '  |  solo condizione con contesto'}")
     print(f"Prefisso attivo: {prefix!r}")
     print(f"Righe con errori nelle colonne target: {len(affected)}")
     print(f"Righe selezionate per il test: {len(selected)}")
@@ -340,7 +347,7 @@ def run(
     if dry_run:
         print("\nDRY-RUN: nessuna chiamata a Ollama; nessun file modificato.")
         for i, col in positions[:8]:
-            ctx_idx = get_context_indices(dirty, i, col, logical_to_actual, K_CONTEXT_ROWS)
+            ctx_idx = get_context_indices(dirty, i, col, logical_to_actual, k_context)
             ctx_vals = dirty.loc[ctx_idx, col].tolist()
             print(f"  ID {dirty.at[i, 'index']} | {col} ({actual_to_logical[col]}): "
                   f"{dirty.at[i, col]!r} -> {clean.at[i, col]!r} | ctx={ctx_vals}")
@@ -377,7 +384,8 @@ def run(
         "dirty_csv": dirty_csv.name,
         "clean_csv": clean_csv.name,
         "celle": len(positions),
-        "k_righe_contesto": K_CONTEXT_ROWS,
+        "k_righe_contesto": k_context,
+        "condizione_senza_contesto": senza_contesto,
         "num_ctx": NUM_CTX,
         "num_predict": NUM_PREDICT,
         "num_thread": num_thread,
@@ -394,15 +402,19 @@ def run(
         # Mantiene l'ordine esatto delle colonne del CSV (fondamentale per P4!)
         dirty_row = dirty.loc[i].drop(labels="index").to_dict()
 
-        context_idx = get_context_indices(dirty, i, col, logical_to_actual, K_CONTEXT_ROWS)
+        context_idx = get_context_indices(dirty, i, col, logical_to_actual, k_context)
         context_rows = dirty.loc[context_idx].drop(columns="index").to_dict("records")
         context_values = dirty.loc[context_idx, col].tolist()
         context_ids = dirty.loc[context_idx, "index"].tolist()
 
         with_ctx, error_with, raw_with = ask_llm(
             model, dirty_row, col, context_rows, temperature, model_seed, num_thread)
-        without_ctx, error_without, raw_without = ask_llm(
-            model, dirty_row, col, None, temperature, model_seed, num_thread)
+        if senza_contesto:
+            without_ctx, error_without, raw_without = ask_llm(
+                model, dirty_row, col, None, temperature, model_seed, num_thread)
+        else:
+            # Esperimento aggiuntivo: la condizione senza contesto è già nell'esperimento principale
+            without_ctx, error_without, raw_without = None, "", ""
 
         if with_ctx is not None:
             repaired.at[i, col] = with_ctx
@@ -493,6 +505,10 @@ if __name__ == "__main__":
                         help="Numero della ripetizione (1, 2, 3): finisce nel nome del file e nel seme")
     parser.add_argument("--num-thread", type=int, default=NUM_THREADS,
                         help=f"Thread CPU usati da Ollama (default {NUM_THREADS})")
+    parser.add_argument("--k-context", type=int, default=K_CONTEXT_ROWS,
+                        help=f"Righe di contesto per cella (principale {K_CONTEXT_ROWS}; aggiuntivo 1)")
+    parser.add_argument("--solo-con-contesto", action="store_true",
+                        help="Non ripete la condizione senza contesto (già presente nell'esperimento principale)")
     parser.add_argument("--no-resume", action="store_true",
                         help="Ricomincia da capo anche se esiste già un log parziale")
     args = parser.parse_args()
@@ -510,4 +526,6 @@ if __name__ == "__main__":
         rep=args.rep,
         num_thread=args.num_thread,
         resume=not args.no_resume,
+        k_context=args.k_context,
+        senza_contesto=not args.solo_con_contesto,
     )

@@ -16,6 +16,8 @@ delle colonne cambiano (col_01, ...), mentre la cella è la stessa.
 
 Calcola anche: celle escluse per risposta non valida, controllo preliminare sul tasso
 dell'originale, effetto del contesto (con contesto - senza contesto) con il suo intervallo.
+Se c'è anche l'esperimento aggiuntivo con una sola riga di contesto (cartelle t0.0_k1), lo analizza
+allo stesso modo e lo confronta con quello principale (3 righe) sulle stesse celle.
 
 Uso:
     python analisi_bootstrap.py                                # tutti i modelli e temperature trovati
@@ -60,6 +62,7 @@ FDS = (
     + [(("state", "measure_code"), "state_average")]
 )
 
+K_PRINCIPALE = 3   # righe di contesto dell'esperimento principale
 VERSIONI_PERTURBATE = ["p1", "p2", "p3it", "p4"]   # p3it = P3
 
 
@@ -84,18 +87,22 @@ def bootstrap_tasso(x: np.ndarray, B: int, rng: np.random.Generator):
 
 # ------------------------------------------------------------------ caricamento
 def trova_configurazioni(model_filtro: str | None, temp_filtro: float | None):
-    """Restituisce {(cartella_modello, temperatura): cartella} con i log presenti."""
+    """Restituisce {(cartella_modello, temperatura, k): cartella} con i log presenti.
+    k = righe di contesto: t0.0 è l'esperimento principale (k = 3), t0.0_k1 quello con una riga."""
     conf = {}
     if not RISULTATI.is_dir():
         return conf
     for mdir in sorted(p for p in RISULTATI.iterdir() if p.is_dir()):
         if model_filtro and mdir.name != re.sub(r"[^A-Za-z0-9.]+", "-", model_filtro).strip("-"):
             continue
-        for tdir in sorted(p for p in mdir.iterdir() if p.is_dir() and p.name.startswith("t")):
-            t = float(tdir.name[1:])
+        for tdir in sorted(p for p in mdir.iterdir() if p.is_dir()):
+            mt = re.fullmatch(r"t([0-9.]+)(?:_k(\d+))?", tdir.name)
+            if not mt:
+                continue
+            t, k = float(mt.group(1)), int(mt.group(2) or K_PRINCIPALE)
             if temp_filtro is not None and abs(t - temp_filtro) > 1e-9:
                 continue
-            conf[(mdir.name, t)] = tdir
+            conf[(mdir.name, t, k)] = tdir
     return conf
 
 
@@ -169,7 +176,11 @@ def esiti_per_bootstrap(tab: pd.DataFrame, aggregazione: str) -> pd.Series:
 
 
 def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione: str,
-             B: int, R: set) -> list[dict]:
+             B: int, R: set, k: int = 3) -> list[dict]:
+    if k != K_PRINCIPALE and "senza" in metrica:
+        print(f"\n=== {model_dir} | temperatura {temp} | k={k}: condizione senza contesto non eseguita "
+              f"(è nell'esperimento principale) ===")
+        return []
     rng = np.random.default_rng(SEED_BOOTSTRAP)
     orig = carica_versione(tdir, "orig", metrica)
     if orig is None:
@@ -177,7 +188,8 @@ def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione
         return []
     righe = []
 
-    print(f"\n=== {model_dir} | temperatura {temp} | metrica {metrica} | aggregazione {aggregazione} ===")
+    print(f"\n=== {model_dir} | temperatura {temp} | righe di contesto k={k} | metrica {metrica} | "
+          f"aggregazione {aggregazione} ===")
     # Variabilità tra ripetizioni (sezione 5.4 del progetto)
     print("Tasso per ripetizione:")
     for v in ["orig"] + VERSIONI_PERTURBATE:
@@ -227,8 +239,12 @@ def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione
 
     # Effetto del contesto (formula 4.5 della tesi): Gamma = tasso(con contesto) - tasso(senza contesto)
     famiglia = "normalized" if metrica.startswith("normalized") else "exact"
-    print(f"\nEffetto del contesto ({famiglia}): Gamma = tasso(con) - tasso(senza), IC bootstrap appaiato al 95%:")
-    for v in ["orig"] + VERSIONI_PERTURBATE:
+    if k != K_PRINCIPALE:
+        print("\n(Effetto del contesto: calcolato solo nell'esperimento principale, dove c'è anche la "
+              "condizione senza contesto.)")
+    else:
+        print(f"\nEffetto del contesto ({famiglia}): Gamma = tasso(con) - tasso(senza), IC bootstrap appaiato al 95%:")
+    for v in (["orig"] + VERSIONI_PERTURBATE) if k == K_PRINCIPALE else []:
         con = carica_versione(tdir, v, f"{famiglia}_con_contesto")
         senza = carica_versione(tdir, v, f"{famiglia}_senza_contesto")
         if con is None or senza is None:
@@ -267,6 +283,34 @@ def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione
             "modello": model_dir, "temperatura": temp, "metrica": f"prevalenza_prior_{colonna_pred}",
             "aggregazione": aggregazione, "versione": "p2", "insieme": "celle in conflitto",
             "n_celle": len(x), "tasso_perturbato": x.mean(), "ic95_basso": lo, "ic95_alto": hi, "B": B,
+        })
+    return righe
+
+
+def confronta_k(model_dir: str, temp: float, tdir_a: Path, ka: int, tdir_b: Path, kb: int,
+                metrica: str, aggregazione: str, B: int) -> list[dict]:
+    """Stesse celle, stessa versione: tasso con ka righe di contesto - tasso con kb righe."""
+    rng = np.random.default_rng(SEED_BOOTSTRAP)
+    righe = []
+    print(f"\n=== {model_dir} | temperatura {temp} | confronto righe di contesto: k={ka} contro k={kb} "
+          f"({metrica}) ===")
+    print(f"Differenza = tasso(k={ka}) - tasso(k={kb}), IC bootstrap appaiato al 95%:")
+    for v in ["orig"] + VERSIONI_PERTURBATE:
+        a_tab, b_tab = carica_versione(tdir_a, v, metrica), carica_versione(tdir_b, v, metrica)
+        if a_tab is None or b_tab is None:
+            continue
+        comuni = a_tab.index.intersection(b_tab.index)
+        a = esiti_per_bootstrap(a_tab.loc[comuni], aggregazione).to_numpy(float)
+        b = esiti_per_bootstrap(b_tab.loc[comuni], aggregazione).to_numpy(float)
+        diff = a.mean() - b.mean()
+        lo, hi = bootstrap_appaiato(a, b, B, rng)
+        print(f"  {v:6s} n={len(comuni):3d}  k={ka}: {a.mean():.3f}  k={kb}: {b.mean():.3f}  "
+              f"differenza={diff:+.3f}  IC95=[{lo:+.3f}, {hi:+.3f}]  {'esclude lo 0' if not (lo <= 0 <= hi) else 'contiene lo 0'}")
+        righe.append({
+            "modello": model_dir, "temperatura": temp, "metrica": f"confronto_k{ka}_k{kb}_{metrica}",
+            "aggregazione": aggregazione, "versione": v, "insieme": "tutte (Acc_tot)", "n_celle": len(comuni),
+            "tasso_originale": a.mean(), "tasso_perturbato": b.mean(), "delta": diff,
+            "ic95_basso": lo, "ic95_alto": hi, "esclude_zero": not (lo <= 0 <= hi), "B": B, "k": f"{ka} vs {kb}",
         })
     return righe
 
@@ -313,8 +357,18 @@ def main() -> None:
     R = celle_riparabili()
     print(f"Celle riparabili secondo la (3.9): {len(R)}")
     righe = []
-    for (m, t), tdir in conf.items():
-        righe += analizza(m, t, tdir, args.metrica, args.aggregazione, args.B, R)
+    ordine = lambda item: (item[0][0], item[0][1], item[0][2] != K_PRINCIPALE, item[0][2])
+    for (m, t, k), tdir in sorted(conf.items(), key=ordine):
+        nuove = analizza(m, t, tdir, args.metrica, args.aggregazione, args.B, R, k)
+        for r in nuove:
+            r["k"] = k
+        righe += nuove
+    # Esperimento aggiuntivo: confronto tra 3 righe di contesto e un numero diverso (es. 1)
+    if "con" in args.metrica:
+        for (m, t, k), tdir in sorted(conf.items()):
+            if k != K_PRINCIPALE and (m, t, K_PRINCIPALE) in conf:
+                righe += confronta_k(m, t, conf[(m, t, K_PRINCIPALE)], K_PRINCIPALE, tdir, k,
+                                     args.metrica, args.aggregazione, args.B)
     if righe:
         out = RISULTATI / "analisi_bootstrap.csv"
         pd.DataFrame(righe).to_csv(out, index=False)

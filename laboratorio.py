@@ -6,6 +6,7 @@ Funziona su Windows, macOS e Linux. Va lanciato dalla cartella del repository (c
     python laboratorio.py                # 2) esperimento completo + analisi (molte ore)
     python laboratorio.py --analisi      # 3) solo l'analisi dei risultati già salvati
     python laboratorio.py --temperature  # 4) dopo: analisi aggiuntiva a temperatura 0,3 e 0,8
+    python laboratorio.py --k1           # 5) esperimento aggiuntivo: una sola riga di contesto
 
 Se l'esperimento si interrompe, rilanciando lo stesso comando riparte dalle celle mancanti.
 """
@@ -76,6 +77,8 @@ def main() -> None:
     ap.add_argument("--prova", action="store_true", help="Solo controlli e stima dei tempi")
     ap.add_argument("--analisi", action="store_true", help="Solo analisi dei risultati salvati")
     ap.add_argument("--temperature", action="store_true", help="Analisi aggiuntiva a temperatura 0,3 e 0,8")
+    ap.add_argument("--k1", action="store_true",
+                    help="Esperimento aggiuntivo con una sola riga di contesto (solo condizione con contesto)")
     ap.add_argument("--modelli", nargs="+", default=MODELLI, help="Modelli Ollama (default: llama3.1:8b mistral:latest)")
     ap.add_argument("--num-thread", type=int, default=None, help="Thread CPU per Ollama (default dello script)")
     args = ap.parse_args()
@@ -105,10 +108,13 @@ def main() -> None:
         return
 
     temperature = ["0.3", "0.8"] if args.temperature else ["0"]
-    titolo(f"4. Esperimento: modelli {', '.join(args.modelli)}, temperatura {', '.join(temperature)}, 3 ripetizioni")
+    k = ["--k-context", "1"] if args.k1 else []
+    descr = "una sola riga di contesto, " if args.k1 else ""
+    titolo(f"4. Esperimento: modelli {', '.join(args.modelli)}, {descr}temperatura {', '.join(temperature)}, "
+           f"3 ripetizioni")
     print("Può richiedere molte ore. Se si interrompe, rilancia lo stesso comando: riparte da dove era rimasto.")
     inizio = time.time()
-    esegui([PY, "esegui_esperimenti.py", "--model", *args.modelli, "--temperature", *temperature] + extra,
+    esegui([PY, "esegui_esperimenti.py", "--model", *args.modelli, "--temperature", *temperature] + k + extra,
            "Esperimenti con l'LLM")
     print(f"\nEsperimenti completati in {(time.time() - inizio) / 3600:.1f} ore.")
 

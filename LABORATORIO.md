@@ -89,6 +89,22 @@ python laboratorio.py --modelli llama3.1:70b --num-thread 16
 
 `--num-thread` va adattato al numero di core del computer.
 
+## 5. Esperimento aggiuntivo: una sola riga di contesto
+
+Nell'esperimento principale il modello riceve 3 righe simili alla riga da correggere. In questo
+esperimento aggiuntivo ne riceve **una sola** (la più simile), per vedere quanto conta avere più righe
+che confermano lo stesso valore. Si fa dopo l'esperimento principale:
+
+```
+python laboratorio.py --k1
+```
+
+- Esegue solo la condizione con contesto (quella senza contesto è già nell'esperimento principale):
+  circa 6.800 richieste per modello, metà del principale.
+- I risultati vanno in `risultati/<modello>/t0.0_k1/` e non toccano quelli principali.
+- Alla fine l'analisi stampa anche il **confronto tra 3 righe e 1 riga** sulle stesse celle,
+  per ogni versione, con l'intervallo di confidenza.
+
 ## Problemi frequenti
 
 | Messaggio | Cosa fare |

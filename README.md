@@ -137,6 +137,15 @@ rilanciando lo stesso comando si riparte dalle celle mancanti.
 python esegui_esperimenti.py --model llama3.1:8b --temperature 0.3 0.8
 ```
 
+### 7b. Esperimento aggiuntivo con una sola riga di contesto
+
+```
+python esegui_esperimenti.py --model llama3.1:8b mistral:latest --k-context 1
+```
+
+Solo condizione con contesto; risultati in `risultati/<modello>/t0.0_k1/`. L'analisi lo confronta
+con l'esperimento principale (3 righe) sulle stesse celle.
+
 ### 8. Analisi statistica
 
 ```
