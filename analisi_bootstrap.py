@@ -14,6 +14,9 @@ Procedura (come indicato dalla relatrice):
 Identificativo di cella: (row_id, logical_column). Si usa la colonna logica perché in P4 i nomi
 delle colonne cambiano (col_01, ...), mentre la cella è la stessa.
 
+Calcola anche: celle escluse per risposta non valida, controllo preliminare sul tasso
+dell'originale, effetto del contesto (con contesto - senza contesto) con il suo intervallo.
+
 Uso:
     python analisi_bootstrap.py                                # tutti i modelli e temperature trovati
     python analisi_bootstrap.py --model llama3.1:8b --temperature 0
@@ -111,6 +114,15 @@ def carica_versione(tdir: Path, versione: str, metrica: str) -> pd.DataFrame | N
     return pd.DataFrame(colonne)
 
 
+def conta_non_valide(tdir: Path, versione: str) -> int:
+    """Celle senza risposta valida (in almeno una condizione), sommate sulle ripetizioni."""
+    n = 0
+    for f in sorted(tdir.glob(f"{versione}_rep*_log.csv")):
+        df = pd.read_csv(f, dtype=str, keep_default_na=False)
+        n += int((df["errore_modello_con"].ne("") | df["errore_modello_senza"].ne("")).sum())
+    return n
+
+
 def carica_predizioni(tdir: Path, versione: str, colonna_pred: str) -> pd.DataFrame | None:
     files = sorted(tdir.glob(f"{versione}_rep*_log.csv"))
     if not files:
@@ -176,6 +188,15 @@ def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione
         print(f"  {v:6s} " + "  ".join(f"{c}={tassi[c]:.3f}" for c in tab.columns)
               + f"   (escursione {tassi.max() - tassi.min():.3f})")
 
+    # Risposte non valide: escluse dal confronto, il numero va riportato (Sezione 4.5 della tesi)
+    print("Celle escluse per risposta non valida (somma sulle ripetizioni): " + ", ".join(
+        f"{v}={conta_non_valide(tdir, v)}" for v in ["orig"] + VERSIONI_PERTURBATE))
+
+    # Controllo preliminare (sezione 5.3 del progetto): il tasso sull'originale non deve essere basso
+    tasso_orig = esiti_per_bootstrap(orig, aggregazione).mean()
+    print(f"Controllo preliminare: tasso sull'originale = {tasso_orig:.3f}"
+          + ("   ATTENZIONE: tasso basso, poco spazio per osservare un degrado" if tasso_orig < 0.5 else ""))
+
     print("\nDelta di degrado = tasso(originale) - tasso(perturbato), IC bootstrap appaiato al 95%:")
     for v in VERSIONI_PERTURBATE:
         pert = carica_versione(tdir, v, metrica)
@@ -203,6 +224,27 @@ def analizza(model_dir: str, temp: float, tdir: Path, metrica: str, aggregazione
                 "ic95_basso": lo, "ic95_alto": hi, "esclude_zero": esclude,
                 "escursione_ripetizioni": escursione, "B": B,
             })
+
+    # Effetto del contesto (formula 4.5 della tesi): Gamma = tasso(con contesto) - tasso(senza contesto)
+    famiglia = "normalized" if metrica.startswith("normalized") else "exact"
+    print(f"\nEffetto del contesto ({famiglia}): Gamma = tasso(con) - tasso(senza), IC bootstrap appaiato al 95%:")
+    for v in ["orig"] + VERSIONI_PERTURBATE:
+        con = carica_versione(tdir, v, f"{famiglia}_con_contesto")
+        senza = carica_versione(tdir, v, f"{famiglia}_senza_contesto")
+        if con is None or senza is None:
+            continue
+        a = esiti_per_bootstrap(con, aggregazione).to_numpy(float)
+        b = esiti_per_bootstrap(senza, aggregazione).to_numpy(float)
+        gamma = a.mean() - b.mean()
+        lo, hi = bootstrap_appaiato(a, b, B, rng)
+        print(f"  {v:6s} n={len(a):3d}  con={a.mean():.3f}  senza={b.mean():.3f}  Gamma={gamma:+.3f}  "
+              f"IC95=[{lo:+.3f}, {hi:+.3f}]")
+        righe.append({
+            "modello": model_dir, "temperatura": temp, "metrica": f"effetto_contesto_{famiglia}",
+            "aggregazione": aggregazione, "versione": v, "insieme": "tutte (Acc_tot)", "n_celle": len(a),
+            "tasso_originale": a.mean(), "tasso_perturbato": b.mean(), "delta": gamma,
+            "ic95_basso": lo, "ic95_alto": hi, "esclude_zero": not (lo <= 0 <= hi), "B": B,
+        })
 
     # Tasso di prevalenza del prior sotto P2 (sezione 5.1 del progetto, Proprietà 3.2 della tesi):
     # frazione di celle in cui il modello restituisce il valore originale (vero nel mondo reale)
