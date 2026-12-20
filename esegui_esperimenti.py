@@ -10,7 +10,7 @@ Esempi:
     python esegui_esperimenti.py --model llama3.1:70b --max-rows 2 --reps 1
 
     # esperimento aggiuntivo con una sola riga di contesto (solo condizione con contesto)
-    python esegui_esperimenti.py --model llama3.1:8b mistral:latest --k-context 1
+    python esegui_esperimenti.py --model llama3.1:8b mistral:latest --righe-contesto 1
 
     # analisi aggiuntiva sulla temperatura
     python esegui_esperimenti.py --model llama3.1:8b --temperature 0.3 0.8
@@ -41,8 +41,10 @@ def main() -> None:
                         help="Versioni da eseguire; per l'originale usare orig")
     parser.add_argument("--max-rows", type=int, default=0, help="0 = tutte le celle (consigliato)")
     parser.add_argument("--num-thread", type=int, default=th.NUM_THREADS)
-    parser.add_argument("--k-context", type=int, default=th.K_CONTEXT_ROWS,
-                        help="Righe di contesto (3 = esperimento principale; 1 = esperimento aggiuntivo)")
+    parser.add_argument("--righe-contesto", "--k-context", dest="k_context", type=th.righe_contesto,
+                        default=th.K_CONTEXT_ROWS, metavar="N",
+                        help=f"Righe di contesto per cella: da {th.K_CONTEXT_MIN} a {th.K_CONTEXT_MAX} "
+                             f"(default {th.K_CONTEXT_ROWS} = esperimento principale)")
     args = parser.parse_args()
 
     prefixes = ["" if p in ("orig", "''", '""') else p for p in args.prefixes]

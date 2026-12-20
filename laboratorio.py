@@ -6,7 +6,8 @@ Funziona su Windows, macOS e Linux. Va lanciato dalla cartella del repository (c
     python laboratorio.py                # 2) esperimento completo + analisi (molte ore)
     python laboratorio.py --analisi      # 3) solo l'analisi dei risultati già salvati
     python laboratorio.py --temperature  # 4) dopo: analisi aggiuntiva a temperatura 0,3 e 0,8
-    python laboratorio.py --k1           # 5) esperimento aggiuntivo: una sola riga di contesto
+    python laboratorio.py --righe-contesto 1   # 5) esperimento aggiuntivo: numero di righe di contesto
+                                               #    da 0 a 5 (default 3 = esperimento principale)
 
 Se l'esperimento si interrompe, rilanciando lo stesso comando riparte dalle celle mancanti.
 """
@@ -25,6 +26,17 @@ HERE = Path(__file__).resolve().parent
 PY = sys.executable
 MODELLI = ["llama3.1:8b", "mistral:latest"]
 LIBRERIE = ["numpy", "pandas", "pydantic", "tqdm", "ollama"]
+
+
+def righe_contesto_arg(valore: str) -> int:
+    """Intero tra 0 e 5 (stessi limiti di test_hospitals.py)."""
+    try:
+        k = int(valore)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"deve essere un numero intero, non {valore!r}")
+    if not 0 <= k <= 5:
+        raise argparse.ArgumentTypeError(f"deve essere compreso tra 0 e 5 (valore dato: {k})")
+    return k
 
 
 def titolo(testo: str) -> None:
@@ -77,8 +89,11 @@ def main() -> None:
     ap.add_argument("--prova", action="store_true", help="Solo controlli e stima dei tempi")
     ap.add_argument("--analisi", action="store_true", help="Solo analisi dei risultati salvati")
     ap.add_argument("--temperature", action="store_true", help="Analisi aggiuntiva a temperatura 0,3 e 0,8")
-    ap.add_argument("--k1", action="store_true",
-                    help="Esperimento aggiuntivo con una sola riga di contesto (solo condizione con contesto)")
+    ap.add_argument("--righe-contesto", type=righe_contesto_arg, default=3, metavar="N",
+                    help="Righe di contesto per cella: da 0 a 5 (default 3 = esperimento principale). "
+                         "Con un valore diverso da 3 si esegue solo la condizione con contesto e i risultati "
+                         "vanno in una cartella separata (es. t0.0_k1)")
+    ap.add_argument("--k1", action="store_true", help="Scorciatoia per --righe-contesto 1")
     ap.add_argument("--modelli", nargs="+", default=MODELLI, help="Modelli Ollama (default: llama3.1:8b mistral:latest)")
     ap.add_argument("--num-thread", type=int, default=None, help="Thread CPU per Ollama (default dello script)")
     args = ap.parse_args()
@@ -97,8 +112,10 @@ def main() -> None:
     if args.prova:
         titolo("4. Prova veloce per stimare i tempi (2 righe per versione, 1 ripetizione)")
         inizio = time.time()
-        esegui([PY, "esegui_esperimenti.py", "--model", args.modelli[0], "--max-rows", "2", "--reps", "1"] + extra,
-               "Prova con il primo modello")
+        righe_prova = 1 if args.k1 else args.righe_contesto
+        k_prova = ["--righe-contesto", str(righe_prova)] if righe_prova != 3 else []
+        esegui([PY, "esegui_esperimenti.py", "--model", args.modelli[0], "--max-rows", "2", "--reps", "1"]
+               + k_prova + extra, "Prova con il primo modello")
         minuti = (time.time() - inizio) / 60
         print(f"\nProva completata in {minuti:.1f} minuti.")
         print("L'esperimento completo fa circa 13.650 richieste per modello: lancialo la sera con")
@@ -108,8 +125,9 @@ def main() -> None:
         return
 
     temperature = ["0.3", "0.8"] if args.temperature else ["0"]
-    k = ["--k-context", "1"] if args.k1 else []
-    descr = "una sola riga di contesto, " if args.k1 else ""
+    righe = 1 if args.k1 else args.righe_contesto
+    k = ["--righe-contesto", str(righe)] if righe != 3 else []
+    descr = f"{righe} righe di contesto (solo condizione con contesto), " if righe != 3 else "3 righe di contesto, "
     titolo(f"4. Esperimento: modelli {', '.join(args.modelli)}, {descr}temperatura {', '.join(temperature)}, "
            f"3 ripetizioni")
     print("Può richiedere molte ore. Se si interrompe, rilancia lo stesso comando: riparte da dove era rimasto.")

@@ -137,14 +137,15 @@ rilanciando lo stesso comando si riparte dalle celle mancanti.
 python esegui_esperimenti.py --model llama3.1:8b --temperature 0.3 0.8
 ```
 
-### 7b. Esperimento aggiuntivo con una sola riga di contesto
+### 7b. Esperimenti aggiuntivi sul numero di righe di contesto
 
 ```
-python esegui_esperimenti.py --model llama3.1:8b mistral:latest --k-context 1
+python esegui_esperimenti.py --model llama3.1:8b mistral:latest --righe-contesto 1
 ```
 
-Solo condizione con contesto; risultati in `risultati/<modello>/t0.0_k1/`. L'analisi lo confronta
-con l'esperimento principale (3 righe) sulle stesse celle.
+`--righe-contesto` accetta valori da 0 a 5 (default 3, l'esperimento principale). Con un valore diverso
+da 3 si esegue solo la condizione con contesto e i risultati vanno in `risultati/<modello>/t0.0_k<N>/`;
+l'analisi li confronta con l'esperimento principale sulle stesse celle.
 
 ### 8. Analisi statistica
 

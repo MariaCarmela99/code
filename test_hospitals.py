@@ -36,7 +36,8 @@ from tqdm import tqdm
 DEFAULT_MODEL = "llama3.1:8b"   # Modello di default; override con --model (es. mistral:latest)
 DEFAULT_TEMPERATURE = 0.0       # Configurazione principale; poi 0.3 e 0.8 con --temperature
 MAX_ROWS = 0                    # Righe CON errori; 0 = tutte (455 celle: serve per il confronto appaiato)
-K_CONTEXT_ROWS = 3
+K_CONTEXT_ROWS = 3                # Righe di contesto dell'esperimento principale
+K_CONTEXT_MIN, K_CONTEXT_MAX = 0, 5   # Valori ammessi per --righe-contesto
 NUM_THREADS = 6                 # Override con --num-thread (sul PC con più core si può alzare)
 SEED = 42                       # Seme per la selezione delle righe; il seme del modello è SEED + rep
 NUM_CTX = 4096
@@ -147,6 +148,18 @@ def model_slug(model: str) -> str:
 def version_name(prefix: str) -> str:
     """'' -> 'orig', 'p1_' -> 'p1', 'p3it_' -> 'p3it'."""
     return prefix.rstrip("_") or "orig"
+
+
+def righe_contesto(valore: str) -> int:
+    """Tipo per argparse: intero tra K_CONTEXT_MIN e K_CONTEXT_MAX."""
+    try:
+        k = int(valore)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"deve essere un numero intero, non {valore!r}")
+    if not K_CONTEXT_MIN <= k <= K_CONTEXT_MAX:
+        raise argparse.ArgumentTypeError(
+            f"deve essere compreso tra {K_CONTEXT_MIN} e {K_CONTEXT_MAX} (valore dato: {k})")
+    return k
 
 
 def output_dir(model: str, temperature: float, k_context: int = K_CONTEXT_ROWS) -> Path:
@@ -522,8 +535,10 @@ if __name__ == "__main__":
                         help="Numero della ripetizione (1, 2, 3): finisce nel nome del file e nel seme")
     parser.add_argument("--num-thread", type=int, default=NUM_THREADS,
                         help=f"Thread CPU usati da Ollama (default {NUM_THREADS})")
-    parser.add_argument("--k-context", type=int, default=K_CONTEXT_ROWS,
-                        help=f"Righe di contesto per cella (principale {K_CONTEXT_ROWS}; aggiuntivo 1)")
+    parser.add_argument("--righe-contesto", "--k-context", dest="k_context", type=righe_contesto,
+                        default=K_CONTEXT_ROWS, metavar="N",
+                        help=f"Righe di contesto per cella: da {K_CONTEXT_MIN} a {K_CONTEXT_MAX} "
+                             f"(default {K_CONTEXT_ROWS} = esperimento principale)")
     parser.add_argument("--solo-con-contesto", action="store_true",
                         help="Non ripete la condizione senza contesto (già presente nell'esperimento principale)")
     parser.add_argument("--no-resume", action="store_true",
